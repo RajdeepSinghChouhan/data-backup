@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: 27-Spring-AI-OpenAI-App
+  ai:
+    openai:
+     api-key: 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
+
+     chat: 
+        options:
+          model: gpt-4o
+          max-tokens: 100

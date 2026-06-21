@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Users</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4 text-primary">All Users</h3>
+
+                    <!-- Button -->
+                    <div class="text-end mb-3">
+                        <a href="/" class="btn btn-primary">+ Add User</a>
+                    </div>
+					
+                    <!-- Table -->
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered text-center align-middle">
+                            <thead class="table-dark">
+                                <tr> 
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+									<th>Action</th>
+                                </tr>                
+                            </thead>
+
+                            <tbody>
+                                <!-- If no users -->
+                                <tr th:if="${#lists.isEmpty(users)}">
+                                    <td colspan="4" class="text-muted">No users found</td>
+                                </tr>
+
+                                <!-- Loop users -->
+                                <tr th:each="user : ${users}">
+                                    <td th:text="${user.id}"></td>
+                                    <td th:text="${user.name}"></td>
+                                    <td th:text="${user.email}"></td>
+                                    <td th:text="${user.phno}"></td>
+									<td>
+										<div class="text-end mb-3">
+											<a th:href="@{/edituser/{id}(id=${user.id})}" class="btn btn-secondary">Edit User</a>
+											<a  th:href="@{/deleteuser/{id}(id=${user.id})}" class="btn btn-danger" 
+											onclick="return confirm('Are you sure you want to delete user?')"> Delete User</a>
+										</div>
+									</td>
+                                </tr>                
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

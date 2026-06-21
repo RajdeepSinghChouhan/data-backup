@@ -1,0 +1,5 @@
+package in.ssf.review.service;
+
+public class ReviewService {
+
+}

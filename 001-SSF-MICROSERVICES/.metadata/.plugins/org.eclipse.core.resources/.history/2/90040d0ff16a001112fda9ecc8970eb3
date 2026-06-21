@@ -1,0 +1,24 @@
+package in.ssf.review.producer;
+
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.stereotype.Service;
+
+import in.ssf.review.dto.BookingCreatedEvent;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class KafkaProducerService {
+
+    private final KafkaTemplate<String,Object> kafkaTemplate;
+
+    public void publishBookingCreatedEvent(
+            BookingCreatedEvent event) {
+
+        kafkaTemplate.send(
+                "booking-created",
+                event);
+
+    }
+
+}

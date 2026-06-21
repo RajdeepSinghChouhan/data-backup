@@ -1,0 +1,5 @@
+package in.ssf.review.config;
+
+public class KafkaProducerConfig {
+
+}

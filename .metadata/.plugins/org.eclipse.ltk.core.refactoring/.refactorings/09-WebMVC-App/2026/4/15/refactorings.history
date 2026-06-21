@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;09-WebMVC-App/src/main/resources/templates/home.html&apos; to &apos;greet.html&apos;" description="Rename resource &apos;home.html&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/resources/templates/home.html" name="greet.html" stamp="1775722454733" updateReferences="true"/>
+</session>

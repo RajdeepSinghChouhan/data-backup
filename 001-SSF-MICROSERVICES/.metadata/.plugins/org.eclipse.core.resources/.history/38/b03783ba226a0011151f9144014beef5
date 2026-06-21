@@ -1,0 +1,89 @@
+package in.ssf.booking.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ssf.booking.client.ProviderClient;
+import in.ssf.booking.client.ServiceClient;
+import in.ssf.booking.enums.BookingStatusEnum;
+import in.ssf.booking.model.Booking;
+import in.ssf.booking.repo.BookingRepo;
+
+@Service
+public class BookingService {
+
+	@Autowired
+	private BookingRepo bookingRepo;
+	
+	@Autowired
+	private ServiceClient serviceClient;
+	
+	@Autowired
+	private ProviderClient providerClient;
+	
+	
+	public String addBooking(Booking request,Long userId)
+	{
+		request.setUserId(userId);
+
+		Long providerId =
+		        serviceClient.getProviderIdByServiceId(
+		                request.getServiceId());
+
+		request.setProviderId(providerId);
+
+		bookingRepo.save(request);
+		return "Booking saved";
+	}
+	
+	public List<Booking> getAllBookings()
+	{
+		return bookingRepo.findAll();
+	}
+	
+	public List<Booking> getBookingOfUser(Long userId)
+	{
+		List<Booking> allBookingsOfUser = bookingRepo.findByUserId(userId);
+		return allBookingsOfUser;
+	}
+	
+	public List<Booking> getBookingOfProvider(Long userId)
+	{
+	    Long providerId = providerClient.getProviderIdByUserId(userId);
+
+	    return bookingRepo.findByProviderId(providerId);
+	} 
+	
+	//accept by provider
+	public String acceptBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.ACCEPTED);
+		return "Booking ACCEPTED";
+	}
+	
+	//rejected by provider
+	public String rejectBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.REJECTED);
+		return "Booking REJECTED";
+	}
+	
+	//cancel by user
+	public String cancelBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.CANCELLED);
+		return "Booking CANCELLED";
+	}
+	
+
+}
+

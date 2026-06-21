@@ -1,0 +1,5 @@
+package in.ssf.notification.service.impl;
+
+public class EmailServiceImpl {
+
+}

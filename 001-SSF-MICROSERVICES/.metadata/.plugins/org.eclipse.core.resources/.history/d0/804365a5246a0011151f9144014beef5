@@ -1,0 +1,5 @@
+package in.ssf.review.dto;
+
+public class ReviewResponse {
+
+}

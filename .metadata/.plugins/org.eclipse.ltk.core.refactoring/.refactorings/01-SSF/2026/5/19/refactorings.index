@@ -1,0 +1,13 @@
+1778154706157	Delete element
+1778154895901	Rename compilation unit 'Users.java'
+1778154932927	Rename compilation unit 'SBUsers.java'
+1778156317967	Delete element
+1778156586429	Rename compilation unit 'SBUser.java'
+1778247219786	Rename package 'in.ashokit.service'
+1778247242334	Rename compilation unit 'UserService.java'
+1778247509944	Rename compilation unit 'UserUtil.java'
+1778326863478	Rename type 'LoginResponse'
+1778327021365	Rename compilation unit 'SearchResponseDto.java'
+1778331187396	Extract local variable 'orElse'
+1778331196640	Extract local variable 'orElse2'
+1778331791015	Delete element

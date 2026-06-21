@@ -1,0 +1,23 @@
+package in.ssf.review.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+public class ReviewResponse
+{
+    private Long reviewId;
+
+    private Long userId;
+
+    private Long providerId;
+
+    private Long serviceId;
+
+    private Integer rating;
+
+    private String comment;
+
+    private LocalDateTime createdAt;
+}

@@ -1,0 +1,159 @@
+package in.ssf.booking.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ssf.booking.client.ProviderClient;
+import in.ssf.booking.client.ServiceClient;
+import in.ssf.booking.dto.BookingCreatedEvent;
+import in.ssf.booking.enums.BookingStatusEnum;
+import in.ssf.booking.model.Booking;
+import in.ssf.booking.producer.KafkaProducerService;
+import in.ssf.booking.repo.BookingRepo;
+
+@Service
+public class BookingService {
+
+	@Autowired
+	private BookingRepo bookingRepo;
+	
+	@Autowired
+	private KafkaProducerService kafkaService;
+	
+	@Autowired
+	private ServiceClient serviceClient;
+	
+	@Autowired
+	private ProviderClient providerClient;
+	
+	
+	public String addBooking(Booking request,Long userId)
+	{
+		request.setUserId(userId);
+
+		Long providerId =
+		        serviceClient.getProviderIdByServiceId(
+		                request.getServiceId());
+
+		request.setProviderId(providerId);
+
+		Booking booking = bookingRepo.save(request);
+		
+		BookingCreatedEvent event =
+		        BookingCreatedEvent.builder()
+		                .bookingId(booking.getId())
+		                .userId(userId)
+		                //i dont have any kind of email id i need to add this email id work
+		                .email(userEmail)
+		                .title("Booking Confirmed")
+		                .message("Your booking has been confirmed.")
+		                .build();
+
+		kafkaService.publishBookingCreatedEvent(event);
+		
+		return "Booking saved";
+	}
+	
+	public List<Booking> getAllBookings()
+	{
+		return bookingRepo.findAll();
+	}
+	
+	public List<Booking> getBookingOfUser(Long userId)
+	{
+		List<Booking> allBookingsOfUser = bookingRepo.findByUserId(userId);
+		return allBookingsOfUser;
+	}
+	
+	public List<Booking> getBookingOfProvider(Long userId)
+	{
+	    Long providerId = providerClient.getProviderIdByUserId(userId);
+
+	    return bookingRepo.findByProviderId(providerId);
+	} 
+	
+	//accept by provider
+	public String acceptBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.ACCEPTED);
+		return "Booking ACCEPTED";
+	}
+	
+	//rejected by provider
+	public String rejectBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.REJECTED);
+		
+		Booking save = bookingRepo.save(booking);
+		
+		BookingCreatedEvent event =
+		        BookingCreatedEvent.builder()
+		                .bookingId(booking.getId())
+		                .userId(save.getUserId())
+		                //i dont have any kind of email id i need to add this email id work
+		                .email(userEmail)
+		                .title("Booking Rejected")
+		                .message("Your booking has been Rejected.")
+		                .build();
+
+		kafkaService.publishBookingCreatedEvent(event);
+		
+		return "Booking REJECTED";
+	}
+	
+	//cancel by user
+	public String cancelBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		booking.setStatus(BookingStatusEnum.CANCELLED);
+		
+		Booking save = bookingRepo.save(booking);
+		
+		BookingCreatedEvent event =
+		        BookingCreatedEvent.builder()
+		                .bookingId(booking.getId())
+		                .userId(save.getUserId())
+		                //i dont have any kind of email id i need to add this email id work
+		                .email(userEmail)
+		                .title("Booking Cancelled")
+		                .message("Your booking has been Cancelled.")
+		                .build();
+
+		kafkaService.publishBookingCreatedEvent(event);
+		
+		return "Booking CANCELLED";
+	}
+	
+	//complete marked by provider
+	public String completeBooking(Long bookingId)
+	{
+		Booking booking = bookingRepo.findById(bookingId).orElseThrow(
+				()-> new RuntimeException("No booking found for booking id "+bookingId));
+		
+		booking.setStatus(BookingStatusEnum.COMPLETED);
+		
+		Booking save = bookingRepo.save(booking);
+		
+		BookingCreatedEvent event =
+		        BookingCreatedEvent.builder()
+		                .bookingId(booking.getId())
+		                .userId(save.getUserId())
+		                //i dont have any kind of email id i need to add this email id work
+		                .email(userEmail)
+		                .title("Booking Completed")
+		                .message("Your booking has been Completed.")
+		                .build();
+
+		kafkaService.publishBookingCreatedEvent(event);
+		
+		return "Booking COMPLETED";
+	}
+}
+

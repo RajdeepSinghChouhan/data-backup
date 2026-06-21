@@ -1,0 +1,401 @@
+
+===================
+Spring Core module
+===================
+
+=> Base module of Spring Framework.
+
+=> Providing fundamental concepts of spring framework
+
+		1) IOC
+
+		2) Dependency Injection
+
+		3) Auto Wiring
+
+###### Spring Core module is used to manage our classes in the project. ######		
+
+=> In a project we will have several classes
+
+		1) Controller classes (handle request & response)
+
+		2) Service classes (handle business logic)
+
+		3) DAO classes (handle DB Operations)
+
+=> In project execution process, One java class should call another java class method
+
+		1) Controller class method should call service class method
+
+		2) Service class method should call DAO class method
+
+=> We have 2 options to access one java class method in another java class
+
+		1) Inheritence (IS-A)
+
+		2) Composition (HAS-A)
+
+===============
+IS-A Relation	
+===============		
+
+=> Extending the properties from one class to another class.
+
+=> Super class methods we can access directley in sub class.
+
+Ex : Car & Engine classes
+
+		Engine -----------> start ( ) method
+
+		Car --------------> drive ( ) method
+
+Note: If we want to drive the car then we need to start the Engine first. That means Car class functionality is depending on Engine class functionality.
+
+=> Car class drive ( ) method should call Engine class start ( ) method.		
+
+------------------------------------------
+
+package in.ashokit;
+
+public class Engine {
+	
+	public boolean start() {
+		// logic
+		return true;
+	}
+
+}
+---------------------------------------
+
+package in.ashokit;
+
+public class Car extends Engine {
+
+	public void drive() {
+
+		boolean isStarted = start();
+
+		if (isStarted) {
+			System.out.println("Journey Started..");
+		} else {
+			System.out.println("Engine Trouble...");
+		}
+	}
+}
+
+------------------------------------------------------------------------
+
+=> In the above approach car is extending properties from Engine class.
+
+=> In future car can't extend props from other classes bcz java doesn't support multiple inheritence.
+
+=> With IS-A relationship our classes will become tightly coupled.
+
+=> To overcome problems of IS-A relation we can use HAS-A relation.
+
+
+================
+HAS-A relation
+================
+
+=> Create object and call the method
+
+=> Inside car class create object for Engine class and call eng class method.
+
+-----------------------------------------------------
+
+public class Car {
+
+	Engine eng = new Engine();
+
+	public void drive() {		
+
+		boolean status = eng.start();
+		if (status) {		
+			System.out.println("Journey started...");
+		} else {
+			System.out.println("Engine having trouble...");
+		}
+	}
+}
+
+-----------------------------------------------------
+
+=> If someone modify Engine class constructor then Car class will get effected...
+
+=> with HAS-A relation also our java classes becoming tightly coupled.
+
+=> To make our classes loosely coupled, we should not extend properties and we should not create object directley.
+
+
+Note: We need to use Interface as a mediator to make our classes loosely coupled.
+
+----------------------------------------------------
+
+package in.ashokit;
+
+public class Car {
+
+	private IEngine eng;
+
+	public Car() {
+	}
+
+	// Constructor Injection
+	public Car(IEngine eng) {
+		this.eng = eng;
+	}
+
+	// setter injection
+	public void setEng(IEngine eng) {
+		this.eng = eng;
+	}
+
+	public void drive() {
+
+		boolean status = eng.start();
+
+		if (status) {
+			System.out.println("Journey started..");
+		} else {
+			System.out.println("Engine Trouble...");
+		}
+	}
+}
+------------------------------------------------------------
+
+
+=============================
+What is Dependency Injection
+=============================
+
+=> The process of injecting one class object into another class object is called as dependency injection.
+
+=> We can perform Dependency Injection in 3 ways
+
+		1) Construtor Injection
+
+		2) Setter Injection
+
+		3) Field Injection
+
+
+===================================
+What is Constructor Injection ?		
+===================================		
+
+=> Injecting dependent obj into target obj using target class parameterized constructor is called Constructor injection (C.I).		
+
+// param constructor with dependent obj as constructor arg.
+public Car(IEngine eng) {
+	this.eng = eng;
+}
+
+===================================
+What is Setter Injection ?		
+===================================
+
+=> Injecting dependent obj into target obj using target class setter method is called as setter injection (S.I).
+
+// SETTER METHOD with dependent obj as parameter
+public void setEng(Engine eng) {
+	this.eng = eng;
+}
+
+
+
+-------------------------------------------------
+package in.ashokit;
+
+public class App {
+
+	public static void main(String[] args) {
+
+		Car c = new Car(new PetrolEngine()); // CI
+
+		c.setEng(new DieselEngine()); // SI
+
+		c.drive();
+	}
+
+}
+--------------------------------------------------
+
+Note: If we perform both constructor injection and setter injection at a time then SI will override CI value.
+
+Note: In the above program we are performing Dependency Injection manully.
+
+********* Instead of we are performing Dependency Injection, we can use IOC Container to perform D.I *********
+
+======================
+What is IOC Container
+======================
+
+=> IOC stands for Inversion of control.
+
+=> IOC is used to manage & colloborate the classes and objects available in the application.
+
+=> IOC will perform Dependency Injection in our application.
+
+=> Injecting Dependent class object into target class object is called as Dependency Injection.
+
+=> By using IOC and DI we can achieve Loosely coupling among the classes in our application.
+
+Note: We need to provide input for IOC regarding our target classes and dependent classes to perform Dependency Injection.
+
+Note: We can do configuration in 3 ways
+
+		1) XML Based (outdated --> springboot will not support)
+
+		2) JAVA Based
+
+		3) Annotation based (Trending)
+
+=========================================
+First App development using Spring IOC
+=========================================
+
+## Step-1 : Create maven project using IDE (Eclipse/ STS / IntelliJ)
+
+	- select simple project (standalone)
+	- groupId : in.ashokit
+	- artifactId : 01-Spring-App
+
+## Step-2 : Configure Spring dependency in project pom.xml file to download required libraries.
+
+	@@@ URL : https://mvnrepository.com/
+
+--------------------------------------------------------
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>6.2.10</version>
+		</dependency>
+	</dependencies>
+--------------------------------------------------------
+
+## Step-3 :: Create Required java classes	
+
+(IEngine.java, PetrolEngine.java, DieselEngine.java, Car.java)
+
+## Step-4 :: Create Spring Bean Configuration file and configure java classes as spring beans.
+
+			File Location : src/main/resources/spring-beans.xml
+
+
+-----------------------------------------------------------------------
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- bean definitions here -->
+
+	<bean id="pe" class="in.ashokit.PetrolEngine" />
+
+	<bean id="de" class="in.ashokit.DieselEngine" />
+
+	<bean id="c" class="in.ashokit.Car">
+		<constructor-arg name="eng" ref="de" />
+		<property name="eng" ref="pe" />
+	</bean>
+
+</beans>
+-------------------------------------------------------------------			
+
+## Step-5 :: Create Main class to test our application.	
+
+------------------------------------------------------------------			
+
+package in.ashokit;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class App {
+
+	public static void main(String[] args) {
+
+		// starting IOC Container
+
+		ApplicationContext ctxt = new ClassPathXmlApplicationContext("spring-beans.xml");
+
+		// getting target bean obj
+		Car car = ctxt.getBean(Car.class);
+
+		car.drive();
+	}
+
+}
+--------------------------------------------------
+
+
+===============================================================================
+Q) For single variable if we perform both CI and SI then what will happen ?
+===============================================================================
+
+<bean id="pe" class="in.ashokit.PetrolEngine" />
+
+<bean id="de" class="in.ashokit.DieselEngine" />
+
+<bean id="c" class="in.ashokit.Car">
+
+	<constructor-arg name="eng" ref="de" />
+
+	<property name="eng" ref="pe" />
+
+</bean>
+
+Note: To call setter method, first object should be created. When object is created constructor will get executed then CI will happen. After constructor execution setter method will be called and it will perform setter injection, hence SI will override CI value.
+
+
+=========================
+IOC with DI Example
+==========================
+
+Requirement : When we withdraw amount from ATM then it should print reciept using Printer.
+
+Step-1 : Create Maven project and add 'spring-context' dependency (www.mvnrepository.com)
+
+Step-2 : Create Iprinter interface & it's impl classes (HpPrinter.java & SonyPrinter.java)
+
+Step-3 : Create ATM class
+
+Step-4 : Configure classes as spring beans in beans configuration xml file
+
+Step-5 : Create main class to test the application.
+
+
+==========
+Summary
+==========
+
+1) Core JAVA vs Adv. JAVA
+
+2) Frameworks Introduction
+
+3) Spring vs hibernate
+
+4) Spring Introduction
+
+5) Spring Architecture
+
+6) Spring Modules overview
+
+7) Maven Build Tool
+
+8) Spring Core Module
+
+9) IOC Container
+
+11) Constructor Injection
+
+12) Setter Injection
+
+13) Application Development with IOC & DI
+
+		-- Car & Engine
+
+		-- ATM & Printer

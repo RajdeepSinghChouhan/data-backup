@@ -1,0 +1,3 @@
+jwt:
+	secret: zqPVYdF8Mq3wcshocJaLZV6EkDkEPJ18NhJ/7IHb34U=
+  expiration: 550000

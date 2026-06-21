@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;08-Data-JPA-Mapping-App&apos;" deleteContents="true" description="Delete resource &apos;08-Data-JPA-Mapping-App&apos;" element1="/08-Data-JPA-Mapping-App" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1775382052371"/>&#x0A;<refactoring comment="Delete resource &apos;10-WebMVC-Form-Assignment&apos;" deleteContents="true" description="Delete resource &apos;10-WebMVC-Form-Assignment&apos;" element1="/10-WebMVC-Form-Assignment" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1775808092669"/>
+</session>

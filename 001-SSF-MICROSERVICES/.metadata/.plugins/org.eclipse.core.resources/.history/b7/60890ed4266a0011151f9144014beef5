@@ -1,0 +1,5 @@
+package in.ssf.review.rest;
+
+public class ReviewRestController {
+
+}

@@ -1,0 +1,18 @@
+package in.ssf.notification.service;
+
+import in.ssf.notification.dto.BookingCancelledEvent;
+import in.ssf.notification.dto.BookingCreatedEvent;
+import in.ssf.notification.dto.PasswordResetEvent;
+import in.ssf.notification.dto.ReviewCreatedEvent;
+
+public interface NotificationService {
+
+    void handleBookingCreated(BookingCreatedEvent event);
+
+    void handleBookingCancelled(BookingCancelledEvent event);
+
+    void handleReviewCreated(ReviewCreatedEvent event);
+
+    void handlePasswordReset(PasswordResetEvent event);
+
+}

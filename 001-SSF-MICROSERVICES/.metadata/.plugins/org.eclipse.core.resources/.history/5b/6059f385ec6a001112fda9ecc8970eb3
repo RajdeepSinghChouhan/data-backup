@@ -1,0 +1,5 @@
+package in.ssf.notification.service;
+
+public interface EmailService {
+
+}

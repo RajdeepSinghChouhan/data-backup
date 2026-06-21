@@ -1,0 +1,255 @@
+
+============================
+Spring JDBC / Spring DAO
+============================
+
+=> Spring JDBC is part of the Spring Framework
+
+=> It is used to simplify DB operations in our java applications.
+
+=> Spring JDBC handles resource management, exception handling, and reduces boilerplate code.
+
+=> Spring JDBC provided predefined components and methods to simplify DB operations
+
+		Ex: JdbcTemplate, RowMapper, DataSource
+
+
+----------------------------- Normal JDBC Code----------------------------
+
+Connection conn = DriverManager.getConnection(url, user, pass);
+
+PreparedStatement stmt = conn.prepareStatement("SELECT * FROM students");
+
+ResultSet rs = stmt.executeQuery();
+
+Student s = new Student();
+
+while(rs.next()) {   
+    s.setId(rs.getInt("id"));
+    s.setName(rs.getString("name"));
+}
+
+rs.close();
+stmt.close();
+conn.close();		
+
+------------------------- Spring JDBC -----------------------------------
+
+String query = "SELECT * FROM students";
+
+List<Student> students = jdbcTemplate.query(query, new StudentRowMapper());
+
+--------------------------------------------------------------------------
+
+
+===============================
+Key Components of Spring JDBC
+===============================
+
+=> We have 3 important components here
+
+	1) Data Source (I)
+
+	2) JdbcTemplate (C)
+
+	3) RowMapper (I)	
+
+
+=> DataSource is an interface it is used to represent Database Connection Pooling.
+
+=> JdbcTemplate is a core class of spring jdbc, which is providing methods to execute SQL queries.	
+
+=> RowMapper is used to convert resultset data to java objects.
+
+=========================================
+Developing First Spring JDBC Application
+=========================================
+
+## Step-1 : Setup MySQL DB Server and MySQL Workbench ( DB Client )
+
+    @@ Reference Video : https://www.youtube.com/watch?v=EsAIXPIsyQg
+
+
+## Step-2 : Create Database & Database table     
+
+
+```
+create database sbms87;
+use sbms87;
+show tables;
+
+CREATE TABLE student (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    city VARCHAR(100)
+);
+
+select * from student;
+
+```    
+
+## Step-3 : Create SpringBoot Application with below dependencies
+
+		-- spring-boot-starter-jdbc
+		-- mysql-connector
+
+
+## Step-4 : Configure datasource properties in application.properties file
+
+```
+spring.datasource.url=jdbc:mysql://localhost:3306/sbms87
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+```
+
+## Step-5 : Create a POJO class to represent data
+
+```
+public class Student {
+
+    private int id;
+    private String name;
+    private String city;
+
+    // Getters & Setters
+}
+```
+
+## Step-6 : Create a repository/dao to perform DB Operations
+
+
+```
+@Repository
+public class StudentRepository {
+
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
+
+	public int save(Student s) {
+
+		String sql = "insert into student values(?,?,?)";
+
+		return jdbcTemplate.update(sql, s.getId(), s.getName(), s.getCity());
+	}
+}
+
+````
+
+## Step-7 : Create a service to call repo methods
+
+```
+@Service
+public class StudentService {
+
+	@Autowired
+	private StudentRepository studentRepository;
+
+	public void saveStudent() {
+
+		Student s = new Student();
+		s.setId(102);
+		s.setName("Raju");
+		s.setCity("Pune");
+
+		int save = studentRepository.save(s);
+
+		System.out.println("No.of rows effected : " + save);
+	}
+}
+
+
+```
+
+## Step-8 : call service method from start class
+
+```
+@SpringBootApplication
+public class Application {
+
+	public static void main(String[] args) {
+
+		ConfigurableApplicationContext context = SpringApplication.run(Application.class, args);
+
+		StudentService studentService = context.getBean(StudentService.class);
+
+		studentService.saveStudent();
+
+	}
+}
+
+```
+
+=====================
+RowMapper Class
+=====================
+
+public class StudentRowMapper implements RowMapper<Student> {
+
+	@Override
+	public Student mapRow(ResultSet rs, int rowNum) throws SQLException {
+
+		System.out.println("mapRow() called");
+
+		Student s = new Student();
+
+		s.setId(rs.getInt("id"));
+		s.setName(rs.getString("name"));
+		s.setCity(rs.getString("city"));
+
+		return s;
+	}
+
+}
+
+----------------------------------------------------------------
+
+@Repository
+public class StudentRepository {
+
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
+
+	public int save(Student s) {
+		String sql = "insert into student values(?,?,?)";
+		return jdbcTemplate.update(sql, s.getId(), s.getName(), s.getCity());
+	}
+
+	public int update(Student s) {
+		String sql = "update student set name=?, city=? where id=?";
+		return jdbcTemplate.update(sql, s.getName(), s.getCity(), s.getId());
+	}
+
+	public void delete(Integer id) {
+		String sql = "delete from student where id=?";
+		jdbcTemplate.update(sql, id);
+	}
+
+	public Student findById(Integer id) {
+		String sql = "select * from student where id=?";
+		return jdbcTemplate.queryForObject(sql, new StudentRowMapper(), id);
+	}
+
+	public List<Student> findAll() {
+		String sql = "select * from student";
+		return jdbcTemplate.query(sql, new StudentRowMapper());
+	}
+}
+----------------------------------------------------------------------
+
+
+
+Student_TBL ===> Student.java  + StudentRowMapper.java + StudentRepository.java + StudentService.java
+
+Product_TBL ===> Product.java  + ProductRowMapper.java + ProductRepository.java + ProductService.java
+
+------------------------------------------------------------------------
+
+
+
+Assignment : 
+=============
+
+=> Develop a SpringBoot application to Read the data from Excel file and insert into DB table using Spring JDBC.

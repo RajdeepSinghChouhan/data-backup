@@ -1,0 +1,12 @@
+package in.ssf.booking.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@FeignClient("06-ALL-SERVICES-API")
+public class ProviderClient {
+
+	@GetMapping("/provider/getId")
+    Long getProviderIdByUserId(Long userId);
+	
+}

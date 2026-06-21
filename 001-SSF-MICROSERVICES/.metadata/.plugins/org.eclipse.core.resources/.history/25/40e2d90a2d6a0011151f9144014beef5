@@ -1,0 +1,65 @@
+package in.ssf.review.rest;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import in.ssf.review.dto.ReviewRequest;
+import in.ssf.review.dto.ReviewResponse;
+import in.ssf.review.service.ReviewService;
+
+@RestController
+@RequestMapping("/reviews")
+public class ReviewRestController
+{
+    private ReviewService service;
+
+    @PostMapping
+    public String createReview(@RequestHeader("X-User-Id")Long userId,
+    			@RequestBody ReviewRequest request)
+    {
+        return service.createReview(userId,request);
+    }
+    
+    @GetMapping("/provider/{providerId}")
+    public ResponseEntity<List<ReviewResponse>> getProviderReviews(@PathVariable Long providerId)
+    {
+    	return ResponseEntity.ok(service.getReviewForProvider(providerId));
+    }
+    
+   
+    @GetMapping("/my")
+    public ResponseEntity<List<ReviewResponse>> getUserReviews(@RequestHeader("X-User-Id")Long userId)
+    {
+    	return ResponseEntity.ok(service.getReviewForUser(userId));
+    }
+    
+    
+    @GetMapping("/service/{serviceId}")
+    public ResponseEntity<List<ReviewResponse>> getServiceReview(@PathVariable Long serviceId)
+    {
+    	return ResponseEntity.ok(service.getReviewsOfService(serviceId));
+    }
+    
+//    review.getUserId().equals(userId)
+    
+    
+    @PutMapping("/update/{reviewId}")
+    public ResponseEntity<ReviewResponse> updateReview(@RequestHeader("X-User-Id")Long userId,
+    						   @PathVariable Long serviceId,
+    						   @RequestBody ReviewRequest request)
+    {
+    	
+    	return service.updateReviewByReviewId(serviceId, userId, request);
+    	
+    }
+    
+}

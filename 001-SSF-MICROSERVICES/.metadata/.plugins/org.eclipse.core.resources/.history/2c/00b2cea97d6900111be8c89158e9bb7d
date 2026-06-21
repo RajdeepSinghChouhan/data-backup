@@ -1,0 +1,48 @@
+package in.ssf.booking.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import in.ssf.booking.client.ProviderServiceClient;
+import in.ssf.booking.model.Booking;
+import in.ssf.booking.repo.BookingRepo;
+
+@Service
+public class BookingService {
+
+	@Autowired
+	private BookingRepo bookingRepo;
+	
+	@Autowired
+	private ProviderServiceClient providerClient;
+	
+	
+	public String addBooking(Booking request,Long userId)
+	{
+		request.setUserId(userId);
+		Long providerId = providerClient.getProviderIdByUserId(userId); 
+		request.setProviderId(providerId);
+		bookingRepo.save(request);
+		return "Booking Saved";
+	}
+	
+	public List<Booking> getAllBookings()
+	{
+		return bookingRepo.findAll();
+	}
+	
+	public List<Booking> getBookingOfUser(Long userId)
+	{
+		List<Booking> allBookingsOfUser = bookingRepo.findAllByUserId(userId);
+		return allBookingsOfUser;
+	}
+	
+	public List<Booking> getBookingOfProvider(Long userId)
+	{
+		Long providerId = providerClient.getProviderIdByUserId(userId);
+		List<Booking> allByProviderId = bookingRepo.findAllByProviderId(providerId);
+		return allByProviderId;
+	}
+}

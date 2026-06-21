@@ -1,0 +1,5 @@
+package in.ssf.booking.config;
+
+public class KafkaProducerConfig {
+
+}

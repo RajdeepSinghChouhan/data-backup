@@ -1,0 +1,59 @@
+package in.ssf.review.service;
+
+import java.time.LocalDateTime;
+
+import org.springframework.stereotype.Service;
+
+import in.ssf.review.client.ServiceClient;
+import in.ssf.review.dto.ReviewRequest;
+import in.ssf.review.dto.ReviewResponse;
+import in.ssf.review.model.Review;
+import in.ssf.review.repo.ReviewRepository;
+
+@Service
+
+public class ReviewService
+{
+    private final ReviewRepository repository;
+
+    private final ServiceClient serviceClient;
+
+    public ReviewResponse createReview(
+            Long userId,
+            ReviewRequest request)
+    {
+        Long providerId =
+                serviceClient
+                        .getProviderIdByServiceId(
+                                request.getServiceId());
+
+        Review review =
+                Review.builder()
+                        .userId(userId)
+                        .providerId(providerId)
+                        .serviceId(request.getServiceId())
+                        .rating(request.getRating())
+                        .comment(request.getComment())
+                        .createdAt(LocalDateTime.now())
+                        .build();
+
+        Review saved =
+                repository.save(review);
+
+        return map(saved);
+    }
+
+    private ReviewResponse map(
+            Review review)
+    {
+        return ReviewResponse.builder()
+                .reviewId(review.getReviewId())
+                .userId(review.getUserId())
+                .providerId(review.getProviderId())
+                .serviceId(review.getServiceId())
+                .rating(review.getRating())
+                .comment(review.getComment())
+                .createdAt(review.getCreatedAt())
+                .build();
+    }
+}

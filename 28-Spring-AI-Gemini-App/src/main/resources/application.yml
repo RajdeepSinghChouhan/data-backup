@@ -1,0 +1,5 @@
+spring:
+  ai:
+    google:
+      genai:
+        api-key: AQ.Ab8RN6I5fvG5oXTXBzsk7mmJIL8gJ9e2xwjnlY7B3kILH0FnjA

@@ -1,0 +1,5 @@
+package in.ssf.notification.dto;
+
+public class NotificationResponse {
+
+}

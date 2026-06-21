@@ -1,0 +1,38 @@
+# Conversion to YAML from Properties formar report
+# Errors:
+# - Direct assignment 'spring=' can not be combined with sub-property assignment 'spring.application...'. Direct assignment is dropped!
+# Warnings:
+# - Multiple values [8087, 587] assigned to 'port'. Values are merged into a yaml sequence node.
+# - Multiple values [root, your-email@gmail.com] assigned to 'username'. Values are merged into a yaml sequence node.
+# - Multiple values [root, app-password] assigned to 'password'. Values are merged into a yaml sequence node.
+spring:
+  application:
+    name: 09-Notification-API
+server: ''
+port:
+- 8087
+- 587
+datasource: ''
+url: jdbc:mysql://localhost:3306/notification_db
+username:
+- root
+- your-email@gmail.com
+password:
+- root
+- app-password
+jpa: ''
+hibernate: ''
+ddl-auto: update
+show-sql: true
+kafka: ''
+bootstrap-servers: localhost:9092
+consumer: ''
+group-id: notification-group
+auto-offset-reset: earliest
+mail: ''
+host: smtp.gmail.com
+properties: ''
+smtp: ''
+auth: true
+starttls: ''
+enable: true
