@@ -1,0 +1,148 @@
+Question 1 — Find employees with salary > 50,000
+================================================
+
+SELECT * 
+FROM emp
+WHERE salary>50000;
+
+
+Question 2 — Find employees from IT department
+==============================================
+
+SELECT * 
+FROM emp
+WHERE department='IT';
+
+Question 3 — Find top 5 salaries 🔴
+===================================
+
+SELECT salary
+FROM emp
+ORDER BY salary DESC
+LIMIT 5;
+
+Question 4 — Find unique departments
+====================================
+
+SLECT DESTINCT departments
+FROM emp;
+
+
+Question 5 — Sort employees by salary
+=====================================
+
+SELECT * 
+FROM emp
+ORDER BY salary ASC;
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+TOUGH QUESTIONS
+===============
+
+1. Find the top 3 highest-paid employees and display only their name and salary.
+================================================================================
+
+SELECT name, salary
+FROM emp
+ORDER BY salary DESC
+LIMIT 3;
+
+
+2. Find the 2 lowest-paid employees from the IT department.
+===========================================================
+
+SELECT * 
+FROM emp
+WHERE department='IT'
+ORDER BY salary ASC
+LIMIT 2;
+
+
+3. Find all employees who are from Indore and have a salary greater than 3000. Display only name, salary, and city.
+===================================================================================================================
+
+SELECT name, salary, city
+FROM emp
+WHERE city='Indore'
+AND salary>3000;
+
+4. Find the top 5 highest-paid employees, but display the salary column as monthly_salary.
+==========================================================================================
+
+SELECT id, name, city, department, salary AS monthly_salary
+FROM emp
+ORDER BY salary DESC
+LIMIT 5;
+
+
+5. Find all employees whose salary is between 2500 and 4500. Sort them from highest salary to lowest salary.
+============================================================================================================
+
+SELECCT * 
+FROM emp
+WHERE salary>=2500 
+AND salary=<4500
+ORDER BY salary DESC;
+
+or 
+
+SELECCT * 
+FROM emp
+WHERE salary BETWEEN 2500 AND 4500
+ORDER BY salary DESC;
+
+
+
+6. Find all unique cities where employees belong to the IT department.
+=====================================================================
+
+SELECT DISTINCT city
+FROM emp
+WHERE department='IT';
+
+
+7. Find the highest-paid employee from the HR department. Display only name, department, and salary.
+====================================================================================================
+
+SELECT name, department, salary
+FROM emp
+WHERE department='HR'
+ORDER BY salary DESC
+LIMIT 1;
+
+
+8. Find the 3 highest-paid employees from either IT or HR department. Display name, department, and salary.
+===========================================================================================================
+
+
+SELECT name, department, salary
+FROM emp
+WHERE department='IT'
+OR department='HR'
+ORDER BY salary DESC
+LIMIT 3;
+
+
+
+9. Find employees whose salary is greater than 3000, sort them by salary from highest to lowest, and return only the top 2.
+===========================================================================================================================
+
+
+SELECT *
+FROM emp
+WHERE salary>3000
+ORDER BY salary DESC
+LIMIT 2;
+
+
+10. 🔴 Challenge: Find the top 3 highest-paid employees from Dewas, but display only name and salary, with salary renamed as employee_salary.
+=============================================================================================================================================
+
+SELECT name, salary AS employee_salary
+FROM emp
+WHERE city='Dewas'
+ORDER BY salary DESC
+LIMIT 3;
+

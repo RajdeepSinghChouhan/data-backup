@@ -1,0 +1,332 @@
+Data Types - MySQL
+
+When creating a table, every column needs an appropriate data type.
+
+Example 
+age INT
+salary DECIMAL(10,2)
+joining_date DATE
+
+Choosing the correct data type is important for:
+storage
+validation
+performance
+correctness
+sorting/comparison
+database design
+____________________________________________________________________________________________________________________________________________________________
+
+21. INT
+=======
+INT is used for whole numbers.
+Examples: 10, 25, 100, -50, 0
+age INT;
+or:
+id INT;
+
+MySQL INT range
+
+For signed INT:
+-2147483648 to 2147483647 (same as java)
+
+For unsigned: 
+0 to 4294967295 (double of int range)
+
+"INT is an integer numeric data type used to store whole numbers, such as IDs, ages, quantities, or counts."
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+22. BIGINT
+==========
+
+BIGINT is also an integer type, but it can store much larger values than INT.
+
+Example:
+id BIGINT;
+
+Range => (-2⁶³) to (2⁶³-1) => 8 Bytes
+
+Useful when the number can become very large.
+For example:
+
+large IDs
+large counters
+very large numeric values
+
+"BIGINT is an integer data type used when values can exceed the range of INT. It provides a significantly larger integer range, so it's useful for very large identifiers or counters."
+
+____________________________________________________________________________________________________________________________________________________________
+
+23. DECIMAL
+===========
+DECIMAL stores exact fixed-point numeric values.
+Example:
+100.50
+9999.99
+25.75
+
+Syntax:
+
+DECIMAL(10,2)
+
+means:
+10 = total number of digits
+2  = digits after decimal
+
+Therefore:
+
+DECIMAL(10,2) can represent values with up to:
+8 digits before decimal
+2 digits after decimal
+
+Example:
+12345678.99
+
+
+"DECIMAL is an exact fixed-point numeric data type. It is commonly used for monetary values such as salary, price, and transaction amounts because exact decimal precision is important."
+
+____________________________________________________________________________________________________________________________________________________________
+
+25. VARCHAR
+===========
+
+VARCHAR stores variable-length strings.
+
+Example:
+
+name VARCHAR(100)
+
+It can store strings up to the declared maximum length.
+
+Examples:
+
+Rajdeep
+Java Developer
+
+"VARCHAR is a variable-length character data type used to store strings such as names, emails, addresses, and descriptions. The declared length is the maximum length allowed for the value."
+
+____________________________________________________________________________________________________________________________________________________________
+
+26. VARCHAR vs CHAR
+===================
+VARCHAR
+Variable-length string:
+name VARCHAR(100)
+
+CHAR
+Fixed-length string:
+code CHAR(6)
+If you have values that are consistently fixed-length, CHAR can be appropriate.
+
+Examples: country code, fixed-length codes  
+
+For normal names/emails/addresses:
+VARCHAR is usually more appropriate.
+
+___________________________________________________________________________________________________________________________________________________________
+
+27. CHAR
+========
+CHAR is a fixed-length character string.
+Example:
+country_code CHAR(2)
+
+Possible values:
+IN
+US
+UK
+
+"CHAR is a fixed-length character data type, whereas VARCHAR is variable-length. I would typically use CHAR for fixed-size values such as standardized codes and VARCHAR for variable-length text."
+
+___________________________________________________________________________________________________________________________________________________________
+
+28. TEXT
+========
+TEXT is used for larger text values.
+Example:
+description TEXT
+
+Useful for:
+long descriptions
+comments
+articles
+large textual content
+
+Instead of:
+description VARCHAR(100)
+if the content may be substantially larger.
+
+Don't use TEXT for everything.
+For normal fields like:
+name
+email
+phone
+city
+use an appropriate VARCHAR.
+
+
+"TEXT is a MySQL string type intended for larger text values, such as descriptions, comments, or article content. For normal bounded strings such as names or emails, VARCHAR is generally more appropriate."
+
+___________________________________________________________________________________________________________________________________________________________
+
+29. DATE
+========
+DATE stores a calendar date.
+Format:
+YYYY-MM-DD
+
+Example:
+2026-09-18
+
+SQL:
+joining_date DATE;
+
+Example:
+INSERT INTO employee
+VALUES (1, 'Raj', '2026-09-18');
+
+Use DATE when you only care about the date.
+Examples:
+birth date
+joining date
+delivery date
+holiday date
+
+You don't need time.
+
+🎯 Interview Answer
+
+"DATE stores a calendar date in MySQL, typically in YYYY-MM-DD format. I would use it when the time component is not required, such as a birth date or joining date."
+
+___________________________________________________________________________________________________________________________________________________________
+
+30. DATETIME
+============
+DATETIME stores:
+Date + Time
+
+Example:
+2026-09-18 14:30:45
+
+Example:
+created_at DATETIME;
+
+Useful for:
+appointment time
+order creation time
+event time
+meeting time
+
+
+"DATETIME stores both date and time. I use it when the application needs the exact date and time of an event, such as order creation or appointment time."
+
+___________________________________________________________________________________________________________________________________________________________
+
+32. TIMESTAMP
+=============
+TIMESTAMP also stores date and time.
+Example:
+created_at TIMESTAMP;
+
+At first glance:
+DATETIME
+TIMESTAMP
+look very similar.
+
+33. DATETIME vs TIMESTAMP
+=========================
+
+For a fresher interview, remember these key differences:
+
+DATETIME
+stores date and time
+larger range than TIMESTAMP
+generally represents the date/time value directly
+
+TIMESTAMP
+stores date and time
+has a more limited range
+MySQL can automatically convert between the session time zone and UTC for TIMESTAMP
+
+This timezone behavior is an important distinction.
+
+
+Example
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+This is very common for:
+created_at
+updated_at
+
+
+34. Why TIMESTAMP is common in backend applications?
+====================================================
+Suppose your Java Spring Boot application creates an order.
+You want: created_at
+to automatically contain the creation time.
+
+You can use:
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+Then MySQL can automatically populate the timestamp when the row is inserted.
+
+"TIMESTAMP stores date and time and has timezone conversion behavior in MySQL, unlike DATETIME. It's commonly used for audit fields such as created_at and updated_at, especially when we want MySQL to automatically assign the current timestamp."
+
+___________________________________________________________________________________________________________________________________________________________
+
+35. BOOLEAN
+===========
+This one is slightly interesting in MySQL.
+You can write:
+is_active BOOLEAN
+
+But MySQL treats:
+BOOLEAN
+as a synonym for:
+TINYINT(1)
+
+Conceptually:
+0 → false
+1 → true
+
+Example:
+is_active BOOLEAN;
+
+Possible values:
+TRUE
+FALSE
+
+MySQL stores them as numeric values under the hood.
+
+"BOOLEAN is used to represent true/false values. In MySQL, BOOLEAN is effectively an alias for TINYINT(1), where 0 represents false and 1 represents true."
+
+___________________________________________________________________________________________________________________________________________________________
+
+36. Complete Data Type Cheat Sheet
+==================================
+
+Type		Used for					Example
+
+INT		Whole numbers					25
+
+BIGINT		Very large integers				Large IDs
+
+DECIMAL(10,2)	Exact decimal					999.99
+
+VARCHAR(100)	Variable text					"Rajdeep"
+
+CHAR(2)		Fixed text					"IN"
+
+TEXT		Large text					Description
+
+DATE		Date only					2026-09-18
+
+DATETIME	Date + time					2026-09-18 14:30:00
+
+TIMESTAMP	Date + time with timezone conversion behavior	Audit timestamps
+
+BOOLEAN		True/false					TRUE
+
+
+

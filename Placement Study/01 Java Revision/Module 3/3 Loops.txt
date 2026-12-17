@@ -1,0 +1,125 @@
+	LOOPS
+==================
+What is a loop?
+
+A loop repeatedly executes a block of code while a specified condition is satisfied.
+
+Java has:
+for
+while
+do-while
+enhanced for
+____________________________________________________________________________________________________________________________________________________________
+
+	for loop
+======================
+Syntax:
+for (initialization; condition; update) {
+    // body
+}
+Example:
+for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+Execution:
+
+initialization
+      ↓
+   condition
+      ↓
+     body
+      ↓
+    update
+      ↓
+   condition
+
+____________________________________________________________________________________________________________________________________________________________
+
+	while loop
+=======================
+Used when the number of iterations isn't necessarily known beforehand.
+
+while (condition) {
+    // body
+}
+Example:
+int i = 1;
+while (i <= 5) {
+    System.out.println(i);
+    i++;
+}
+
+Important
+The condition is checked before executing the body.
+Therefore, it can execute zero times.
+____________________________________________________________________________________________________________________________________________________________
+
+	do-while
+=========================
+do {
+    // body
+} while (condition);
+
+Example:
+
+int i = 1;
+do {
+    System.out.println(i);
+    i++;
+} while (i <= 5);
+
+
+Biggest difference
+do-while executes its body at least once because the condition is checked after the body.
+
+Example:
+
+int i = 10;
+
+do {
+    System.out.println(i);
+} while (i < 5);
+
+Output:
+10
+____________________________________________________________________________________________________________________________________________________________
+
+	while vs do-while
+====================================
+
+while				do-while
+Condition checked first		Condition checked after body
+May execute 0 times		Executes at least once
+Entry-controlled		Exit-controlled
+
+Interview answer
+A while loop checks the condition before execution, so it may execute zero times. A do-while checks the condition after execution, so its body executes at least once.
+
+____________________________________________________________________________________________________________________________________________________________
+
+31. Enhanced for loop/ For Each loop
+
+Also called the for-each loop.
+
+Used mainly to iterate over arrays and collections.
+
+int[] numbers = {10, 20, 30};
+
+for (int number : numbers) {
+    System.out.println(number);
+}
+
+Interview answer
+The enhanced for loop provides a simpler way to iterate through arrays and iterable collections without explicitly managing an index.
+
+Traditional:
+for (int i = 0; i < numbers.length; i++) {
+    System.out.println(numbers[i]);
+}
+
+Enhanced:
+for (int number : numbers) {
+    System.out.println(number);
+}
+
+____________________________________________________________________________________________________________________________________________________________

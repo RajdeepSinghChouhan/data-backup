@@ -1,0 +1,127 @@
+Q1. Find employees whose salary is greater than 3000.
+
+SELECT * 
+FROM emp
+WHERE salary>3000;
+
+Q2. Find employees whose salary is less than or equal to 3000.
+
+SELECT * 
+FROM emp
+WHERE salary>=3000;
+
+
+Q3. Find employees who are not from IT.
+
+SELECT * 
+FROM emp
+WHERE department <> 'IT';
+
+or
+
+SELECT *
+FROM emp 
+WHERE department != 'IT';
+
+
+Q4. Find employees from IT with salary greater than 3000.
+
+SELECT * 
+FROM emp
+WHERE department = 'IT'
+AND salary>3000;
+
+
+Q5. Find employees from IT or CS.
+
+SELECT * 
+FROM emp
+WHERE department = 'IT' 
+OR department = 'CS';
+
+or
+
+SELECT * 
+FROM emp
+WHERE department IN ('IT','CS');
+
+
+Q6. Find employees from Indore or Bhopal using IN.
+
+SELECT *
+FROM emp
+WHERE city IN ('Indore', 'Bhopal');
+
+
+
+Q7. Find employees with salary between 2000 and 4000.
+
+SELECT *
+FROM emp
+WHERE salary BETWEEN 2000 AND 4000;
+
+
+Q8. Find employees whose name starts with R.
+
+SELECT *
+FROM emp
+WHERE name LIKE 'R%';
+
+
+Q9. Find employees whose name ends with a.
+
+SELECT *
+FROM emp
+WHERE name LIKE '%a';
+
+
+Q10. Find employees whose name contains oh.
+
+SELECT *
+FROM emp
+WHERE name LIKE '%oh%';
+
+Q11. Find employees whose city is NULL.
+
+SELECT *
+FROM emp
+WHERE city IS NULL;
+
+
+
+Q12. Find employees whose city is not NULL.
+
+SELECT *
+FROM emp
+WHERE city IS NOT NULL;
+
+
+
+Q13. Find employees who are NOT from HR.
+
+SELECT *
+FROM emp
+WHERE NOT department = 'HR';
+
+Alternative:
+
+SELECT *
+FROM emp
+WHERE department <> 'HR';
+
+
+Q14. Find IT employees whose salary is between 3000 and 6000.
+
+SELECT *
+FROM emp
+WHERE department = 'IT'
+AND salary BETWEEN 3000 AND 6000;
+
+
+Q15. Find employees who are from IT or CS and have salary greater than 3000.
+
+SELECT *
+FROM emp
+WHERE department IN ('IT', 'CS')
+AND salary > 3000;
+

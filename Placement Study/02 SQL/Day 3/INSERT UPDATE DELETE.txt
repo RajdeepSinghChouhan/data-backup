@@ -1,0 +1,557 @@
+🟢 SQL Day 3 — INSERT, UPDATE, DELETE
+======================================
+DML stands for Data Manipulation Language. It is used to manipulate the data stored in database tables. The main DML commands are INSERT, UPDATE, and DELETE.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Let's create our employee table
+===============================
+
+CREATE TABLE employee(
+			id int PRIMARY KEY,
+			name VARCHAR(50), 
+			department VARCHAR(50),
+			salary decimal(10,2), 
+			city VARCHAR(20)
+);
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+What is INSERT?
+================
+
+INSERT is used to add new rows/records to a table.
+
+Basic syntax: INSERT INTO table_name VALUES (...);
+
+INSERT INTO employee VALUES(1,'Rajdeep','CS',5000,'Dewas');
+
+Now:
+
+id	name	department	salary		city
+1	Raj	IT		50000		Dewas
+
+We inserted one complete row.
+
+🎯 Interview answer
+
+INSERT is a DML command used to add new records or rows into a table.
+
+📝 Sticky note
+
+INSERT → Adds new rows/records
+
+____________________________________________________________________________________________________________________________________________________________
+
+INSERT with column names
+========================
+
+INSERT INTO employee(id,name,department,salary,city) 
+	      VALUES(2,'Rohit','IT',4500,'Indore');
+
+
+Why specify column names?
+Because it makes the query clearer and safer.
+
+You are explicitly saying:
+
+id          → 2
+name        → Amit
+department  → HR
+salary      → 45000
+city        → Indore
+
+
+Result:
+
+id	name	department	salary	city
+1	Raj	IT		50000	Dewas
+2	Amit	HR		45000	Indore
+
+____________________________________________________________________________________________________________________________________________________________
+
+*********Why is specifying columns recommended?***************
+==============================================================
+
+Suppose the table later gets another column.
+
+Explicitly mentioning columns makes your intention clearer and prevents accidentally depending on the table's physical column order.
+
+🎯 Interview answer
+
+We can specify column names in an INSERT statement to explicitly define which columns receive which values. It improves readability and makes the query safer and easier to maintain.
+
+📝 Sticky note
+
+INSERT INTO table (columns) VALUES (values) → clear & maintainable
+
+____________________________________________________________________________________________________________________________________________________________
+
+Can we insert multiple rows?
+============================
+Yes.
+
+You can insert multiple records in one statement:
+
+INSERT INTO employee
+(id,name,department,salary,city)
+VALUES
+(3,'Neha','IT',6000,'Bhopal'),
+(4, 'Ravi', 'Sales', 40000, 'Indore'),
+(5, 'Priya', 'HR', 55000, 'Dewas');
+
+
+Now,
+
+id	name	department	salary	city
+1	Raj	IT		50000	Dewas
+2	Amit	HR		45000	Indore
+3	Neha	IT		60000	Bhopal
+4	Ravi	Sales		40000	Indore
+5	Priya	HR		55000	Dewas
+
+
+🎯 Interview answer
+
+Yes, SQL allows multiple rows to be inserted using a single INSERT statement by providing multiple sets of values.
+
+📝 Sticky note
+
+One INSERT → multiple rows possible
+____________________________________________________________________________________________________________________________________________________________
+
+What happens if we don't provide all columns?
+=============================================
+
+Suppose:
+employee
+
+has:
+id
+name
+department
+salary
+city
+
+We can write:
+INSERT INTO employee
+(id, name, department)
+VALUES
+(6, 'Karan', 'IT');
+
+What about salary and city?
+If those columns allow NULL and don't have a default value, they can become NULL.
+
+Result:
+
+id	name	department	salary	city
+6	Karan	IT		NULL	NULL
+
+But if a column is defined as NOT NULL and has no suitable default, the insert will fail.
+Example:
+name VARCHAR(50) NOT NULL  (while defining or modifying the table)
+you cannot omit name   (OMIT = छोड़ देना)
+  
+🎯 Interview answer
+If we omit a column during INSERT, the database uses its default value if one is defined; otherwise, if the column allows NULL, it can receive NULL. If the column is NOT NULL and has no default, the INSERT fails.
+
+📝 Sticky note
+Omitted column → DEFAULT, otherwise NULL if allowed; NOT NULL can cause error
+
+____________________________________________________________________________________________________________________________________________________________
+
+What is NULL?
+=============
+NULL means:
+The value is unknown, missing, or not provided.
+
+It does not mean:
+0, '', false
+
+
+For example:
+salary = NULL
+means salary has no known value.
+
+Whereas:
+salary = 0 means salary is explicitly zero.
+
+🎯 Interview answer
+NULL represents the absence or unknown value of data. It is different from zero, an empty string, or false.
+
+📝 Sticky note
+
+NULL ≠ 0 ≠ '' ≠ false
+
+____________________________________________________________________________________________________________________________________________________________
+
+What is UPDATE?
+===============
+
+UPDATE is used to modify existing records.
+Basic syntax:
+UPDATE table_name
+SET column = value
+WHERE condition;
+
+Example:
+UPDATE employee
+SET salary=8000
+WHERE id=1;
+
+Meaning:
+Find employee whose id is 1 and change their salary to 50000.
+
+Before:
+id	name	salary
+1	Raj	45000
+
+After:
+id	name	salary
+1	Raj	80000
+
+
+🎯 Interview answer
+UPDATE is a DML command used to modify existing records in a table. We generally use WHERE to specify which records should be updated.
+
+📝 Sticky note
+UPDATE → modifies existing rows
+
+____________________________________________________________________________________________________________________________________________________________
+
+Why is WHERE extremely important with UPDATE?
+=============================================
+Consider:
+UPDATE employee
+SET salary = 50000;
+
+Notice something?
+There is no WHERE.
+
+This means:
+Update the salary of every row in the employee table.
+
+Suppose:
+id	name	salary
+1	Raj	45000
+2	Amit	40000
+3	Neha	60000
+4	Ravi	35000
+
+After:
+UPDATE employee
+SET salary = 50000;
+
+you get:
+id	name	salary
+1	Raj	50000
+2	Amit	50000
+3	Neha	50000
+4	Ravi	50000
+
+
+Every employee's salary changed.
+That's why blindly executing an UPDATE without WHERE can be dangerous.
+
+Correct:
+UPDATE employee
+SET salary = 50000
+WHERE id = 1;
+
+Only employee 1 is affected.
+
+
+
+🎯 Interview answer
+WHERE is important in UPDATE because it determines which rows should be modified. If WHERE is omitted, the UPDATE can affect every row in the table.
+
+📝 Sticky note
+⚠️ UPDATE without WHERE → all rows may be updated
+
+____________________________________________________________________________________________________________________________________________________________
+
+UPDATE multiple columns
+=======================
+You can update multiple columns at once.
+
+UPDATE employee
+SET salary = 60000,
+    city = 'Indore'
+WHERE id = 1;
+
+This changes both:
+salary → 60000
+city   → Indore
+
+for employee 1.
+
+🎯 Interview answer
+We can update multiple columns in a single UPDATE statement by separating column assignments with commas.
+
+📝 Sticky note
+SET salary=60000, city='Indore'
+
+____________________________________________________________________________________________________________________________________________________________
+
+UPDATE using a condition other than ID
+======================================
+WHERE doesn't have to use the primary key.
+Example:
+
+UPDATE employee
+SET salary = 55000
+WHERE department = 'IT';
+
+This updates all IT employees.
+If there are 10 IT employees, all 10 can be updated.
+
+That's not necessarily dangerous—it may be exactly what we want.
+The important thing is to understand how many rows the condition matches.
+
+🎯 Interview answer
+The WHERE clause can use any valid condition, not only the primary key. If multiple rows satisfy the condition, all matching rows can be updated.
+
+📝 Sticky note
+WHERE condition → every matching row is affected
+
+____________________________________________________________________________________________________________________________________________________________
+
+What is DELETE?
+===============
+DELETE is used to remove existing rows from a table.
+
+Example:
+DELETE FROM employee
+WHERE id = 1;
+
+This means:
+Find employee with ID 1 and remove that row.
+
+Before:
+id	name
+1	Raj
+2	Amit
+2	Amit
+3	Neha
+
+After:
+id	name
+2	Amit
+3	Neha
+
+
+🎯 Interview answer
+DELETE is a DML command used to remove records from a table. The WHERE clause determines which rows are deleted.
+
+📝 Sticky note
+DELETE → removes rows
+
+____________________________________________________________________________________________________________________________________________________________
+
+Why is WHERE dangerous with DELETE?
+==================================
+
+Exactly the same problem exists.
+Suppose:
+DELETE FROM employee;
+
+There is no WHERE.
+
+That means:
+Delete all rows from the table.
+
+Example:
+Before:
+id	name
+1	Raj
+2	Amit
+3	Neha
+
+Execute:
+
+DELETE FROM employee;
+
+After:
+id	name
+
+
+id	name
+
+All rows are gone.
+
+
+🎯 Interview answer
+If WHERE is omitted from DELETE, all rows in the table can be deleted. Therefore, WHERE must be used carefully when we only want to delete specific records.
+
+📝 Sticky note
+⚠️ DELETE without WHERE → deletes all rows
+
+____________________________________________________________________________________________________________________________________________________________
+
+DELETE vs UPDATE without WHERE
+==============================
+Remember this very clearly:
+
+UPDATE employee
+SET salary = 50000;
+➡️ Changes all rows
+
+while:
+DELETE FROM employee;
+➡️ Removes all rows
+
+This is why experienced developers are extremely careful when executing these commands.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Can DELETE remove multiple rows?
+================================
+Yes.
+
+Example:
+DELETE FROM employee
+WHERE department = 'HR';
+
+If five employees belong to HR, all five matching rows are deleted.
+Again:
+
+WHERE condition
+        ↓
+Which rows match?
+        ↓
+Those rows are affected
+
+🎯 Interview answer
+Yes, DELETE can remove multiple rows when multiple records satisfy the WHERE condition.
+
+📝 Sticky note
+DELETE + condition → all matching rows removed
+
+____________________________________________________________________________________________________________________________________________________________
+
+DELETE vs TRUNCATE
+==================
+This is a very common interview question.
+
+DELETE
+DELETE FROM employee
+WHERE id = 1;
+Removes selected rows.
+
+
+You can also do:
+DELETE FROM employee;
+to remove all rows.
+
+
+TRUNCATE
+TRUNCATE TABLE employee;
+Removes all rows from the table.
+
+But you cannot use WHERE with TRUNCATE.
+
+So:
+
+TRUNCATE TABLE employee
+WHERE id = 1;
+
+❌ Invalid.
+
+Basic comparison
+
+DELETE				TRUNCATE
+DML				Commonly classified as DDL in MySQL
+Can use WHERE			Cannot use WHERE
+Can delete selected rows	Removes all rows
+Row-level deletion semantics	Empties the table
+More flexible			Faster for clearing a table in typical use
+
+For interviews, don't oversimplify transaction behavior because it can depend on the database engine and transaction context.
+
+🎯 Interview answer
+DELETE is used to remove selected rows and supports a WHERE clause. TRUNCATE removes all rows from a table and does not support WHERE. TRUNCATE is generally used when we want to empty the entire table.
+
+📝 Sticky note
+DELETE → selected rows + WHERE
+TRUNCATE → all rows + no WHERE
+
+____________________________________________________________________________________________________________________________________________________________
+
+DELETE vs DROP
+==============
+Another common interview question.
+
+DELETE
+DELETE FROM employee;
+Removes all the rows.
+The table still exists.
+
+DROP
+DROP TABLE employee;
+Removes the entire table structure and its data.
+
+After:
+DROP TABLE employee;
+the employee table itself no longer exists.
+
+🎯 Interview answer
+DELETE removes rows from a table, while DROP removes the entire table, including its structure and data.
+
+📝 Sticky note
+DELETE → data
+DROP → table itself
+____________________________________________________________________________________________________________________________________________________________
+
+VERY IMPORTANT: Always check before UPDATE/DELETE
+=================================================
+🎯 Interview answer
+Before performing an important UPDATE or DELETE, I can first run a SELECT with the same WHERE condition to verify which rows will be affected. This helps prevent accidental data modification.
+
+📝 Sticky note
+Before UPDATE/DELETE → SELECT same WHERE → verify → execute
+
+____________________________________________________________________________________________________________________________________________________________
+
+What if WHERE condition matches no rows?
+=======================================
+🎯 Interview answer
+If no row satisfies the WHERE condition, UPDATE or DELETE affects zero rows. The statement can still execute successfully because there is no matching record to modify.
+
+📝 Sticky note
+No matching row → 0 rows affected
+
+____________________________________________________________________________________________________________________________________________________________
+
+What happens with duplicate ID during INSERT?
+=============================================
+
+if we already have:
+id = 1
+Then:
+INSERT INTO employee
+VALUES (1, 'Aman', 'IT', 50000, 'Dewas');
+
+this INSERT will fail because the primary key must be unique.
+
+
+🎯 Interview answer
+If we try to insert a duplicate value into a primary key column, the database rejects the operation because primary key values must be unique.
+
+📝 Sticky note
+PRIMARY KEY → UNIQUE + NOT NULL → duplicate INSERT fails.
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,146 @@
+PART 1 — ARRAYS
+
+1. What is an array?
+===================
+
+An array is an indexed collection of fixed number of homogenous data elements.
+The main advantage is we can represent multiple values with the same name so that readability of the code will be improved.
+But the main disadvantage is :-
+Fixed in size that is once we created an array there is no chance of increasing or decreasing the size based on our requirement that is to use arrays concept compulsory we should know the size in advance which may not possible always.
+We can resolve this problem by using collections.
+
+____________________________________________________________________________________________________________________________________________________________
+
+2. Why do we use arrays?
+========================
+
+Arrays allow us to store and process multiple values of the same data type using a single variable and indexed access.
+
+____________________________________________________________________________________________________________________________________________________________
+
+3. How do you declare an array?
+==============================
+
+Two common forms:
+int[] arr;
+or
+int arr[];
+
+If we declare the size here then we got compile time error.
+
+At this point, no array object has been created.
+You only declared a reference variable.
+
+____________________________________________________________________________________________________________________________________________________________
+
+4. How do you create an array?
+=============================
+int[] arr = new int[5];
+
+Compulosry we need to specify the size otherwise we got CE.
+
+This creates an array capable of storing 5 integers.
+
+____________________________________________________________________________________________________________________________________________________________
+
+5. How do you initialize an array?
+=================================
+Method 1
+int[] arr = {10, 20, 30};
+
+Method 2
+int[] arr = new int[]{10, 20, 30};
+
+Method 3
+int[] arr = new int[3];
+arr[0] = 10;
+arr[1] = 20;
+arr[2] = 30;
+
+6. What are the default values of an array?
+===========================================
+When you create:
+
+int[] arr = new int[5];
+
+Java automatically initializes elements.
+
+Type		Default
+int		0
+long		0L
+float		0.0f
+double		0.0d
+char		'\u0000'
+boolean		false
+
+Important
+Local variables don't get default values automatically.
+But array elements do, because the array is initialized when created.
+
+7. What is the size of an array?
+================================
+arr.length
+
+8. Are arrays fixed-size?
+========================
+Yes.
+
+int[] arr = new int[5];
+You cannot make that same array become size 10.
+
+If you need another size:
+int[] newArr = new int[10];
+
+or use a dynamic collection such as:	ArrayList<Integer>
+
+Interview answer
+Java arrays have a fixed length because their size is determined when the array object is created. If we need a dynamically growing collection, we normally use classes such as ArrayList.
+
+
+9. Why are arrays fixed-size?
+=============================
+Because the array object allocates storage for a predetermined number of elements when created.
+
+
+
+10. What happens if we access an invalid index?
+==============================================
+int[] arr = {10, 20, 30};
+System.out.println(arr[5]);
+
+You get:
+ArrayIndexOutOfBoundsException
+
+
+11. What is a 2D array?
+======================
+A two-dimensional array can be thought of as an array of arrays.
+Example:-
+int[][] matrix = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+matrix[1][2] 
+
+12. What is a multidimensional array?
+=====================================
+An array can have more than two dimensions.
+Example:
+int[][][] arr = new int[2][3][4];
+
+
+13. What is a jagged array?
+==========================
+A jagged array is a 2D array where different rows can have different lengths.
+int[][] arr = {
+    {1, 2},
+    {3, 4, 5},
+    {6}
+};
+
+Interview answer:-
+Java supports jagged arrays because a multidimensional array is actually an array of arrays. Therefore, each inner array can have a different length.
+
+
+
+

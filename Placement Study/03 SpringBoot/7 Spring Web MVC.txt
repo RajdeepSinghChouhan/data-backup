@@ -1,0 +1,263 @@
+
+=================
+Spring Web MVC
+=================
+
+=> One of the most famous & important module in spring framework.
+
+=> Using Spring Web MVC module we can develop 2 types of applications.
+
+			1) Web Applications (C 2 B)
+
+			2) Distributed Application (B 2 B)
+
+=================
+Web Application
+=================
+
+=> Web Applications are used for Customer to Business Communication.
+
+	Ex: flipkart, naukri, linkedin, ashokit
+
+
+Note: In Web application we will have 4 components
+
+		1) Presentation Components (UI)
+
+		2) Web Components (Controllers)
+
+		3) Business Components (Services)
+
+		4) Data Access Components (Repositories)
+
+
+Note-1 : To develop presentation (UI) components in Spring Web MVC based monolithic applications we can use JSP and Thymeleaf.
+
+Note-2 : In today's world Monolithic is outdated hence we are not using JSP and Thymeleaf.
+
+
+=================================
+What is Distributed application
+=================================
+
+=> Distributed applications are called as Webservices / Rest APIs.
+
+=> Webservices are used to communicate from one application to another application.
+		
+Ex: 
+
+		Angular app <---------------> JAVA 
+
+		React JS App <--------------> JAVA
+
+		Gpay <----------------> SBI Bank
+
+		MakeMyTrip <-------------> IRCTC		
+
+
+===============================
+Spring Web MVC Architecture
+===============================
+
+1) Dispatcher Servlet
+
+2) Handler Mapper
+
+3) Controller / Request Handler
+
+4) ModelAndView
+
+5) View Resolver
+
+6) View
+
+
+===================
+DispatcherServlet
+===================
+
+=> It is predefined class in spring web mvc.
+
+=> It acts as front controller (main gate of the house).
+
+=> It is responsible to recieve request and send the response to client.
+
+Note: It is also called as framework servlet class.
+
+Note: Request pre-processing and Post-processing logics will be taken care by DispatcherServlet.
+
+================
+Handler Mapper
+================
+
+=> It is predefined class in spring web mvc.
+
+=> It is responsible to identify controller class to handle the request based on url-pattern and give controller class details to dispatcher servlet.
+
+===========
+Controller
+===========
+
+=> Controllers are java classes which are used to handle the request (request processing).
+
+=> DispatcherServlet will call our controller class methods.
+
+=> After processing request, controller method will return ModelAndView object to dispatcher servlet.
+
+		Model -> It is a map to represent data in key-value format 
+
+		View -> It represents view page name
+
+~~~~~~ Note: To represent java class as a spring mvc controller we will use @Controller annotation. ~~~~~
+
+
+===============
+View Resolver
+===============	
+
+=> It is used to identify view files location.
+
+=> Dispatcher Servlet will give view name to View Resolver then it will identify the view file location and give it to Dispatcher Servlet.
+
+========
+View
+========
+
+=> It is responsible to render model data on the view page and give it to dispatcher servlet.
+
+Note: DispatcherServlet will send final response to client.
+
+
+===========================================
+Developing First Spring Web MVC Based App
+===========================================
+
+Step-1 : Create boot app with below dependencies
+
+		a) web-starter
+
+		b) Thymeleaf
+
+		c) devtools
+
+Step-2 : Create Controller class with required http methods
+
+Step-3 : Create View Page and access Model data in view page
+
+	Views Location : src/main/resources/templates/		
+
+Step-4 : Run the application and test it using browser
+
+
+```
+@Controller
+public class MsgController {
+
+	@GetMapping("/welcome")
+	public ModelAndView getWelcomeMsg() {
+
+		ModelAndView mav = new ModelAndView();
+
+		mav.addObject("msg", "Welcome to Spring Web MVC");
+		mav.setViewName("index");
+
+		return mav;
+	}
+
+	@GetMapping("/greet")
+	public ModelAndView getGreetMsg() {
+
+		ModelAndView mav = new ModelAndView();
+
+		mav.addObject("msg", "Good Morning");
+		mav.setViewName("index");
+
+		return mav;
+	}
+	
+	
+	@GetMapping("/quote")
+	public String getQuote(Model model) {
+		
+		model.addAttribute("msg", "â€œSuccess doesnâ€™t come from what you do occasionally, it comes from what you do consistently.â€ ðŸ’¡");
+		
+		return "index";
+	}
+
+}
+```	
+
+------------------------------------------------
+Q) What is Model object in Spring Web MVC ?
+------------------------------------------------
+
+Ans) In Spring MVC, Model is used to pass data from Controller â†’ View (UI) in key-value format.
+
+ðŸ‘‰ Model = A container to store data that you want to send to the view.
+
+Controller = Delivery Boy
+Model = Parcel (data)
+View = Customer (UI Page)
+
+ðŸ‘‰ Controller packs data into Model and delivers it to the View.
+
+
+
+========================
+What is Form Binding ? 
+========================
+
+=> In Servlets, programmer is responsible to capture form data and store that in object manually.
+
+// capture form data
+String name = request.getParameter("name");
+String email = request.getParameter("email");
+String phno = request.getParameter("phno");
+
+// store in object
+User user = new User();
+user.setName(name);
+user.setEmail(email);
+user.setPhn(Long.parseLong(phno));
+
+Note: The above is logic common for every form and in every project.
+
+
+=> To avoid above problems, Spring Web MVC introduced Form Binding concept.
+
+=> The process of binding Java object to form fields is called as Form Binding.
+
+=> With the help of form binding we can map java object to form fields and form 
+fields data to java object.
+
+Note: If we use form binding concept then DispatcherServlet will take care of capturing form data and mapping form data to java object.
+
+
+=> To do form binding to java object we will use below properties in thymeleaf
+
+		th:object : ====> To represent which object mapping to form
+
+		th:field : =====> To represent which field is mapped to which variable in java obj
+
+===================================
+Developing Form Based Application
+===================================
+
+Step-1 : Create Springboot starter project with below dependencies
+
+		- web-starter
+		- thymleaf
+		- devtools
+		- lombok
+
+Step-2 : Create DTO class to map form data (Form Binding class)
+
+Step-3 : Create Controller class with required methods to handle request and response
+
+		Method-1 : To load empty form
+
+		Method-2 : To handle form submission
+
+Step-4 : Create View files using Thymeleaf & bootstrap
+
+Step-5 : Run the application and test it.			

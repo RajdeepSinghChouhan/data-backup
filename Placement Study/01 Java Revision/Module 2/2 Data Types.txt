@@ -1,0 +1,126 @@
+PART 2 — PRIMITIVE DATA TYPES
+
+Java has 8 primitive data types:
+
+byte
+short
+int
+long
+float
+double
+char
+Boolean
+
+____________________________________________________________________________________________________________________________________________________________
+
+1. byte
+=======
+Size: 8 bits = 1 byte
+
+Range: -128 to 127
+Why? 8 bits → 256 possible values.
+
+____________________________________________________________________________________________________________________________________________________________
+
+2. short
+========
+Size: 16 bits = 2 bytes
+
+Range: -32,768 to 32,767
+
+____________________________________________________________________________________________________________________________________________________________
+
+3. int
+======
+Size: 32 bits = 4 bytes
+
+Range: -2³¹ to 2³¹ - 1
+
+Approximately:
+
+-2147483648 to +2147483647 
+
+Important :- int is Java's default integral type for integer literals.
+
+____________________________________________________________________________________________________________________________________________________________
+
+4. long
+========
+Size: 64 bits = 8 bytes
+
+Range: -2⁶³ to 2⁶³ - 1
+
+Important interview point -> Use L for a long literal when needed: -> means when it exceeds the int range then use L or l mandatory 
+
+long x = 10000000000L;
+
+____________________________________________________________________________________________________________________________________________________________
+
+5. float
+========
+Size: 32 bits = 4 bytes
+
+Important: Java decimal literals are double by default.
+
+Therefore: float x = 10.5;   // ❌
+
+Use: float x = 10.5f;  // ✅
+
+____________________________________________________________________________________________________________________________________________________________
+
+6. double
+=========
+Size: 64 bits = 8 bytes
+
+It provides greater precision than float.
+
+Important :- Decimal literals are double by default.
+
+double x = 10.5; // ✅
+
+____________________________________________________________________________________________________________________________________________________________
+
+7. char
+=======
+Size: 16 bits = 2 bytes
+
+Range :- 0 to 65,535
+
+Java char represents a UTF-16 code unit.
+
+Example: char ch = 'A';
+
+Character literals use single quotes.
+
+'A'  // char
+
+while:
+
+"A"  // String
+
+Q: Is char signed or unsigned?
+==============================
+
+Java's char is an unsigned 16-bit type, with values from 0 to 65535.
+____________________________________________________________________________________________________________________________________________________________
+
+8. boolean
+==========
+Possible values: true false
+Important
+Don't say: boolean is exactly 1 byte.
+Say : boolean represents a logical value, either true or false; Java does not specify a fixed memory size for it.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Primitive vs Reference Type
+==========================
+Primitive
+int age = 21;
+Stores a primitive value.
+
+Reference
+Student s = new Student();
+s is a reference variable referring to an object.
+
+____________________________________________________________________________________________________________________________________________________________

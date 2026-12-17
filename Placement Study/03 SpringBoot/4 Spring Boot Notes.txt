@@ -1,0 +1,777 @@
+
+=============
+Spring Boot 
+=============
+
+=> Framework is a semi developed software.
+
+=> Frameworks are providing common logics for software application development.
+
+=> If we use frameworks then we can focus only on business logics development.
+
+=> Using frameworks we can do more work in less time (productivity).
+
+Note: Framework means they will provide set of classes and interfaces.
+
+		Ex: jdbcTemplate.update(sql);
+
+============================
+What is Spring Framework ?
+============================		
+
+** Spring is free & open source java based framework.
+
+** Spring is called as Application Development Framework.
+
+** By using spring framework we can develop entire application.
+
+** Spring framework provides commong logics required for application development.
+
+** Spring framework developed by "Interface 21" company
+
+** The author of spring framework is "Rod Johnson".
+
+** The first version of spring released in the year of 2003-2004.
+
+** The current version of spring is 7.x
+
+** Now spring framework is under license of "VMWare" company.
+
+
+########### Note: SpringBoot is an extension for Spring Framework. ###########
+
+** SpringBoot came into picture to automate common configurations in projects development.
+
+** Spring Boot 1.x released in the year of 2015
+
+** The current version of springboot is 4.x
+
+
+=============
+Spring Boot 
+=============
+
+=> Spring Boot is an extension for spring framework.
+
+=> Spring Boot is an approach to develop spring based applications with less configurations.
+
+=> Using springboot we can develop several types of applications.
+
+		1) Console based application (stand-alone)
+
+		2) web applications
+
+		3) distributed applications
+
+		4) Microservices
+
+=> If we develop project using spring then we need to manage configurations on our own.
+
+=> If we develop project using springboot then we will get Auto Configuration support.
+
+=> Using springboot we can achieve rapid application development (quickly we can develop and we can run).
+
+
+===========================
+Advantages with springboot
+===========================
+
+1) POM Starters
+
+2) Auto Configuration
+
+3) Embedded Containers
+
+4) Actuators
+
+
+## pom starters (dependencies) :: Simplifying dependencies configuration in pom.xml
+
+			** webmvc-starter
+			** data-jpa-starter
+			** security-starter
+			** mail-starter
+			** actuator-starter
+
+Note: pom starters are used to enable auto-configurations in boot application.
+
+## Auto Configuration :: Based on pom starters springboot will identify configurations required for the project and boot will manage those configurations in the runtime.
+
+		** spring-boot-starter ----------> It will start IOC container
+
+		** data-jpa-starter -------------> It will create database connection pool
+
+		** webmvc-starter ---------------> It will start tomcat server
+
+		** security-starter -------------> Default Login page will come for authentication
+
+## Embedded Servers/Containers :: Springboot will take care of servers to run our web applications (we no need to download & install)			
+
+=> Springboot will support 3 embedded containers		
+
+			1) tomcat (default)
+
+			2) jetty
+
+			3) netty
+
+## Actuators :: Production Ready Features
+
+=> Actuators are used to monitor and manage our applications.	
+
+		** Check App Health
+		** Check beans loaded
+		** Check URL patterns
+		** Env Props
+		** Check Metrics
+		** Thread Dump
+		** Heap Dump	
+
+==========================
+How to install STS IDE
+==========================
+
+1) Download STS IDE jar file
+
+STS Download Link : https://cdn.spring.io/spring-tools/release/STS4/4.24.0.RELEASE/dist/e4.32/spring-tool-suite-4-4.24.0.RELEASE-e4.32.0-win32.win32.x86_64.self-extracting.jar
+
+2) Run that jar file from cmd
+
+	syntax : java -jar <file-name>
+
+3) Go to sts folder and open "SpringToolSuite4.exe" file (double click).
+
+
+=============================
+How to install IntelliJ IDE
+=============================
+
+1) Download IntelliJ community version (free of cost)
+
+Download Link : https://www.jetbrains.com/idea/download/download-thanks.html?platform=windows&code=IIC
+
+2) Once .exe file is downloaded double click on that and install it.	
+
+
+=====================================
+How to create springboot project ?
+=====================================
+
+## Approach-1 : Create boot application using "spring intializer website" then download it and extract it and import into "Eclipse / STS / intelliJ" IDE.
+
+		URL : www.start.spring.io
+
+## Approach-2 : Use "STS" ide to create springboot application directley.	
+
+Note-1 : In Eclipse we can't create springboot project directley.
+
+Note-2 : In IntelliJ Community Edition (Free) we can't create springboot project directley.
+
+Note-2 : In IntelliJ Enterprise Edition (Licensed) we can create springboot project directley.
+
+
+======================================
+Springboot project folder structure
+======================================
+
+sb-app
+
+	- src/main/java --------------------> project source code folder
+
+		- Application.java -----------> Start class of springboot app (entry point for execution)
+
+	- src/main/resources ---------------> config files location (xml, yml, properties)
+
+		- application.properties --------> config file (datasource, smtp, server-port etc..)
+
+	- src/test/java --------------------> Junit classes here (unit testing)
+
+	- Maven Dependencies ---------------> Downloaded jar files (libs)
+
+	- target ---------------------------> .class files location
+
+	- pom.xml --------------------------> Maven Configuration file
+
+
+==================================
+What is dev-tools in springboot ?
+==================================	
+
+=> Devtools is a maven dependency that we can add in springboot app "pom.xml" file..
+
+=> It is used to auto restart our embedded servers when there is a code change in our application.
+
+<dependency>
+	<groupId>org.springframework.boot</groupId>
+	<artifactId>spring-boot-devtools</artifactId>
+</dependency>
+
+
+======================
+What is IOC Container
+======================
+
+=> IOC stands for inversion of control.
+
+=> IOC is used to manage and collaborate the classes and objects available in the application.
+
+=> IOC will perform Dependency Injection in our application.
+
+=> Injecting Dependent class object into target class object is called as Dependency Injection.
+
+
+			Controller ----> Service -----> DAO
+
+
+Note: If we represent our java class as a spring bean then IOC container will manage that class object.			
+
+==================================================
+Q) How to represent java class as Spring Bean ?
+==================================================
+
+=> We have several annotations to represent our java class as Spring bean.
+
+		1) @Component 	-----> Utility classes
+
+		2) @Service 	-----> Business layer classes
+
+		3) @Repository  -----> DAO Classes
+
+		4) @Configuration  ---> Represents java class as config class (custom configs)
+
+		5) @Bean		-----> Method Level Annotation (Custom Beans)
+
+		6) @Controller  -----> Spring Controller to handle req and res
+
+		7) @RestController ---> Distributed component (B 2 B)
+
+
+==============================================================
+Q) What is component scanning and how it works internally ?
+==============================================================		
+
+=> It is the process of identifying spring beans available in the project.
+
+=> Component Scanning will start from base pacakge name
+
+Note: The package which contains springboot start class is called as base package.
+
+	Ex: in.ashokit
+
+=> Once base package scanning completed, then it will go for sub packages of base package.
+
+Note: package name which is starting with base package name is considered as sub package.
+
+		in.ashokit ----------> base package
+
+		in.ashokit.dao --------> will be scanned bcz it is starting with base package name
+
+		in.ashokit.service ----> will be scanned bcz it is starting with base package name
+
+		in.ashokit.config -----> will be scanned bcz it is starting with base package name		
+
+		com.tcs.utils -----> will not scan bcz it is not starting with base package name
+
+
+Note: We can configure multiple base packages like below
+
+
+```
+@SpringBootApplication
+@ComponentScan(basePackages = { "in.ashokit", "com.tcs" })
+public class Application {
+
+	public static void main(String[] args) {
+		ConfigurableApplicationContext context = SpringApplication.run(Application.class, args);
+	}
+
+}		
+
+```
+
+=====================================
+What is start class in springboot ?
+=====================================
+
+@SpringBootApplication
+public class Application {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Application.class, args);
+	}
+}
+
+=> This start class will be created by default when boot app got created.
+
+=> Start class is also called as main class of springboot application.
+
+=> It is entrypoint for boot application execution. Execution will start from here only.
+
+================================================
+Q) What is @SpringBootApplication annotation ?
+================================================
+
+=> This is used at start class of the springboot.
+
+=> This annotation is equal to below 3 annotations
+
+			1) @SpringBootConfiguration
+
+			2) @EnableAutoConfiguration
+
+			3) @ComponetScan
+
+
+@SpringBootConfiguration :	Indicates that this class provides Spring Boot application configuration.		
+
+@EnableAutoConfiguration : Tells Spring Boot to automatically configure your application based on the dependencies you have in your classpath.
+
+@ComponentScan : Automatically discovers and registers spring beans available in the application.
+
+**** Note: SpringBoot will consider start class package as base package.
+
+
+=====================================================
+How Start class run () method works internally ???
+=====================================================
+
+=> It is a static method available in "SpringApplication" class.
+
+=> This method perform below activities...
+
+@@ start the timer :: Records the application start time
+
+@@ createBootstrapContext()  : Creates a lightweight context used for early initialization tasks.
+
+@@ Load Application Listeners : Loads all Spring Boot listeners like ApplicationListener, ApplicationContextInitializer
+
+@@ Prepare Environment :: Reads properties from "application.properties/yml" & System Properties & Env Variables
+
+@@ Print Banner : Displays the ASCII banner "Banner.txt" or default Spring Boot banner.
+
+@@ Create Application Context :: Creates the Spring IoC container based on app type
+
+		Stand-alone App :: AnnotationConfigApplicationContext
+
+		Web MVC : AnnotationConfigServletWebServerApplicationContext					 
+
+		WebFlux : AnnotationConfigReactiveWebServerApplicationContext
+
+
+@@ Prepare and Refresh Context :: 
+
+			- Register Beans
+			- Create beanFactory
+			- Dependency Injection
+			- Auto Configuration
+			- Start Embedded Containers
+
+@@ Stop Timer & Print Time Taken :: Stops the startup timer	Prints + startup time		
+
+@@ Call Runners :: Executes ApplicationRunner & CommandLineRunners (Good place to run startup logic)
+
+@@ Return ApplicationContext Object : Finally returns the IOC container reference.
+
+
+====================================
+What is Dependency Injection ?
+====================================
+
+=> The process of injecting one class obj into another class obj is called as dependency injection (DI).
+
+
+		Ex: 
+		controller class method should call service class method
+		(inject service obj into controller
+
+		Service class method should call dao class method
+		(inject dao obj into service)		
+
+
+=> Dependency Injection we can perform in 3 ways
+
+		1) Constructor injection
+
+		2) Setter injection
+
+		3) Field injection
+
+==================================
+What is Constructor injection ?
+==================================
+
+=> Injecting dependent bean object into target bean object by using target class parameterized constructor is called as constructor injection.
+
+=> To perform constructor injection we will use @Autowired annotation at constructor level.
+
+
+
+```
+@Component
+public class UserService {
+
+	private UserDao userDao;
+
+	//@Autowired
+	public UserService(UserDao userDao) {
+		System.out.println("param constructor");
+		this.userDao = userDao;
+	}
+	
+	public void printName(int id) {
+		String nameById = userDao.findNameById(id);
+		System.out.println(nameById);
+	}
+}
+```
+
+Note: When we are having only one parameterized constructor in target class then writing @Autowired annotation is optional.
+
+==============================
+What is setter injection ?
+==============================		
+
+=> Injecting dependent obj into target obj using target class setter method is called as setter injection (S.I).
+
+=> To perform setter injection we will use @Autowired annotation at setter method level.
+
+```
+@Service
+public class UserService {
+
+	private UserDao userDao;
+
+	@Autowired
+	public void setUserDao(UserDao userDao) {
+		System.out.println("setDao() method called...");
+		this.userDao = userDao;
+	}
+
+	public void printName(int id) {
+		String name = userDao.findById(id);
+		System.out.println(name);
+	}
+}
+```
+
+
+
+==================================
+What is Field injection ?
+==================================
+
+=> Injecting dependent bean object into target bean object by using target class variable is called as Field injection.
+
+=> To perform field injection we will use @Autowired annotation at variable level.
+
+```
+@Service
+public class UserService {
+
+	@Autowired
+	private UserDao userDao;
+
+	public void printName(int id) {
+		String nameById = userDao.findNameById(id);
+		System.out.println(nameById);
+	}
+}
+```
+
+Note: In this scenario IOC will use Reflection API to access private variables outside of the class.
+
+
+========================
+What is Auto Wiring ?
+========================
+
+=> It is used to enable automatic dependency injection in the application.
+
+=> Instead of manually defining and injecting dependencies in your configuration, Spring can automatically resolve and inject dependent beans into your target class.
+
+=> To Enable Autowiring we will use @Autowired annotation
+
+=> We can use @Autowired annotation at 3 places
+
+		1) constructor level (constructor injection)
+
+		2) setter level (setter injection)
+
+		3) field level (field injection)
+
+~~~~~~~~~~~~~~~ Autowiring works based on "byName" and "byType" modes ~~~~~~~~~~~~~~~~~~~
+
+@@@ byName : It will try to identify dependent bean obj based on variable name matching with bean name.
+
+Note: If we don't assign name for bean, it will consider class name as bean name.
+
+
+======================
+What is @Qualifier ?
+======================
+
+=> It is used to specify which dependent bean obj should be injected into target based on give name.
+
+
+```
+
+@Service
+public class UserService {
+
+	@Autowired
+	@Qualifier("mysql")
+	private IUserDao userDao;
+
+	public void printName(int id) {
+		String name = userDao.findById(id);
+		System.out.println(name);
+	}
+}
+```
+
+Note: As per above configuration, it will identify the bean which name is 'mysql' and that bean will be injected here.
+
+
+Note: with byName if dependent bean obj not found then Ioc will search for dependent bean obj using byType.
+
+@@@ byType : It will try to identify dependent obj based on variable data type.
+
+
+Note-1 : If variable data type is class then it will inject that class obj as dependent obj.
+
+Note-2 : If variable data type is interface it will identify impl class obj of that interface.
+
+Note-3 : If interface having more than one impl class then Ioc will get confused. It throws exception. This is called Ambiguity problem.
+
+~~~~~~~~~~~~~~ Note: By using @Primary annotation we can resolve byType ambiguity. ~~~~~~~~~~~~~~~~~
+
+
+===============================
+What is Bean Scope in Spring ?
+===============================
+
+=> Bean scope will decide how many objects should be created for spring bean class in IOC container.
+
+=> We have 4 types of bean scopes
+
+		1) singleton (default)
+
+		2) prototype
+
+		3) request
+
+		4) session
+
+=> Singleton is default scope for the bean. Singleton means only one obj will be created. Even if we call getBean() method for multiple times also IOC will return same existing object.
+
+Note: IOC will apply Eager loading for singleton beans. When IOC starts immediatley it will create objs for singleton beans.
+
+=> Prototype scope means everytime IOC will create new object when we call getBean () method.
+
+Note: IOC will apply lazy loading for prototype beans. When we call getBean ( ) method then only IOC will create object.
+
+### Note: request and session scopes will be used in spring web mvc module. ##
+
+
+```
+@Service
+@Scope("prototype")
+public class UserService {
+
+		//  logic
+
+}
+
+
+Ex :
+
+TickerGenerator.java ---------> This is common for every customer so one obj sufficient (singleton).
+
+Ticket.java ----------> This is unique for every customer so everytime new object (prototype).
+
+
+=================================
+What is banner in springboot ?
+=================================
+
+=> When we run boot application, by default spring logo will be printed on console that is called as banner in springboot.
+
+Note: run ( ) method contains logic to print the banner.
+
+
+=> We can customize banner text by creating "banner.txt" file under "src/main/resources" folder
+
+** We can keep ASCII Art text in banner file.
+
+=> springboot banner works based on modes. We have 3 types of modes here
+
+				1) console (default) ----------> it prints banner on console
+
+				2) log ---------------> it prints banner in log file (no console display)
+
+				3) off ---------------> Don't print banner
+
+=> We can change banner mode using below property in "application.properties" file	
+
+				spring.main.banner-mode=off
+
+
+================================
+What is SpringBean Life cycle ?
+================================				
+
+-> The java class which is managed by ioc container is called as spring bean.
+
+-> IOC container will take care of bean life cycle 
+
+		- create bean obj
+
+		- manage bean obj
+
+		- destroy bean obj
+
+=> When iOC container managing bean life cycle we can execute life cycle methods using below annotations
+
+		- @PostConstruct (after obj creation)
+
+		- @PreDestroy (before obj deletion)
+
+
+```
+@Component
+public class Motor {
+
+	@PostConstruct
+	public void init() {
+		System.out.println("**** Motor Started... (init)");
+	}
+
+	public void doWork() {
+		System.out.println("Motor is working...");
+	}
+
+	@PreDestroy
+	public void destroy() {
+		System.out.println("**** Motor stopped.. (destroy)");
+	}
+
+}
+```		
+
+=================================
+What is runner in springboot ?
+=================================
+
+-> Runners are used to execute any logic only once when the boot application got started.
+
+-> Runners will be called by SpringApplication.run () method.
+
+## Real-Time usecases :
+
+1) To delete temp tables data when application got started..
+
+2) Load static tables data into cache memory when app got started..
+
+3) Send an email to management team when application got started..
+
+
+=> We have 2 types of runners in springboot
+
+		1) ApplicationRunner
+
+		2) CommandLineRunner
+
+Note: Both are functional interfaces, having only abstract method i.e run (..)		
+
+		Ex : java -jar myapp.jar --name=Ashok --age=34 file1.txt file2.txt
+
+	--name=Ashok and --age=34 are option arguments (key-value style)		
+
+	file1.txt and file2.txt are non-option arguments (just raw strings)
+
+## CommandLineRunner Output : 
+
+--name=Ashok
+--age=34
+file1.txt
+file2.txt
+
+## ApplicationRunner Output : 
+
+Name: [Ashok]
+Age: [34]
+Non-option args: [file1.txt, file2.txt]
+
+
+==========
+Summary
+==========
+
+1) What is Framework & Why
+
+2) Spring Framework Introduction
+
+3) Spring Architecture / Modules
+
+		- Spring Core
+		- Spring Context
+		- Spring AOP
+		- Spring JDBC
+		- Spring ORM
+		- Spring Data
+		- Spring Web MVC
+		- Spring REST
+		- Spring Security
+		- Spring Cloud
+		- Spring Batch
+		- Spring AI
+
+4) Spring vs SpringBoot		
+
+5) Spring Boot Introduction
+
+6) Advantages with SpringBoot
+
+		- POM Starters
+		- Auto Configuration
+		- Embedded Containers
+		- Actuators
+
+7) SpringBoot project setup & structure
+
+8) What is start class in springboot
+
+9) Internals of run() method
+
+10) What is @SpringBootApplication annotation
+
+11) IOC Container & Dependency Injection
+
+12) Spring Bean and Spring Annotations
+
+		- @Component
+		- @Service
+		- @Repository
+		- @Configuration
+		- @Bean
+		- @Controller
+		- @RestController
+
+13) CI vs SI vs FI
+
+14) Autowiring (byName & byType)		
+
+		- @Autowired
+		- @Qualifier
+		- @Primary
+
+15) Bean Scopes (@Scope)
+
+16) Bean Life Cycle Methods
+
+		- @PostConstruct
+		- @PreDestroy
+
+17) Banner Customization
+
+18) Runners (ApplicationRunner & CommandLineRunner)

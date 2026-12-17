@@ -1,0 +1,629 @@
+TOPIC: Inheritance
+1. Definition
+=============
+
+Inheritance is an OOP mechanism where a child class acquires properties and methods of a parent class.
+
+Java uses the extends keyword for class inheritance.
+
+class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking");
+    }
+}
+
+Here, Dog inherits eat() from Animal.
+
+
+2. Why?
+=======
+Code reusability
+Avoid duplicate code
+Create parent-child relationships
+Supports method overriding
+Helps achieve runtime polymorphism
+
+3. Types
+========
+
+Java class inheritance supports:
+
+Single inheritance
+Multilevel inheritance
+Hierarchical inheritance
+
+Java does not support multiple inheritance through classes.
+
+Single:
+Animal → Dog
+
+Multilevel:
+Animal → Dog → Puppy
+
+Hierarchical:
+        Animal
+        /    \
+      Dog    Cat
+
+Example:-
+
+class Animal 
+{
+    void eat() 
+    {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal 
+{
+    void bark() {
+        System.out.println("Barking");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+
+        d.eat();   // inherited
+        d.bark();  // own method
+    }
+}
+
+Eating
+Barking
+
+
+
+5. Real-world example
+=====================
+
+Vehicle
+   ↓
+Car
+
+A Car IS-A Vehicle.
+
+Common vehicle behavior such as start() can be defined in Vehicle and inherited by Car.
+
+
+6. Difference/comparison
+
+Inheritance 		vs	Composition
+
+Inheritance			Composition
+IS-A relationship		HAS-A relationship
+extends				Object reference
+Strong coupling			Usually more flexible
+Example: Dog IS-A Animal	Car HAS-A Engine
+
+
+
+
+7. Common interview questions
+=============================
+
+Q1. What is inheritance?
+A: Mechanism where a child class acquires properties and methods from a parent class.
+
+Q2. What keyword is used?
+A: extends.
+
+Q3. What is IS-A relationship?
+A: It represents inheritance. For example, Dog IS-A Animal.
+
+Q4. What are the types of inheritance supported by Java classes?
+A: Single, multilevel and hierarchical inheritance.
+
+Q5. Does Java support multiple inheritance?
+A: Not with classes. Java supports multiple inheritance of type/behavior through interfaces.
+
+Q6. Why doesn't Java support multiple inheritance with classes?
+A: Mainly to avoid ambiguity, especially the diamond problem, where the compiler may not know which inherited method implementation to use.
+
+
+8. My 60-second answer
+======================
+
+"Inheritance is an OOP principle in which a child class acquires properties and methods from a parent class. In Java, we use the extends keyword for class inheritance. It mainly provides code reusability and helps establish an IS-A relationship. For example, if Dog extends Animal, then Dog IS-A Animal and can use Animal's methods. Java supports single, multilevel and hierarchical inheritance through classes, but it doesn't support multiple inheritance with classes because it can create ambiguity, such as the diamond problem. Java can achieve multiple inheritance of behavior through interfaces."
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+TOPIC: extends
+==============
+1. Definition
+=============
+
+extends is the Java keyword used to establish inheritance between a child class and a parent class.
+
+2. Why?
+=======
+To allow the child class to inherit accessible members of the parent class.
+
+3. Types
+========
+Used with class inheritance and also with interface-to-interface inheritance.
+
+4. Java example
+===============
+class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+}
+
+5. Real-world example
+=====================
+Animal → Dog
+Dog extends Animal.
+
+6. Project connection
+=====================
+A specialized class could extend a common base class when there is a genuine IS-A relationship.
+
+7. Difference/comparison
+========================
+class Dog extends Animal
+means Dog IS-A Animal.
+
+Whereas:
+class Car {
+    Engine engine;
+}
+means Car HAS-A Engine → composition.
+
+
+8. Common interview questions
+=============================
+Which keyword is used for class inheritance? → extends
+Can a class extend multiple classes? → No.
+Can an interface extend multiple interfaces? → Yes.
+
+9. My 60-second answer
+======================
+"extends is a Java keyword used to establish inheritance. When a class extends another class, the child can access the inherited accessible members of the parent. For example, Dog extends Animal means Dog IS-A Animal."
+
+
+
+
+
+TOPIC: Parent Class & Child Class
+=================================
+1. Definition
+=============
+
+The class being inherited from is the parent/superclass.
+The class that inherits is the child/subclass.
+
+2. Why?
+=======
+It organizes common and specialized functionality.
+
+3. Types
+========
+Parent → common functionality
+Child → inherited + specialized functionality
+
+4. Java example
+===============
+class Animal {       // Parent
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {   // Child
+    void bark() {
+        System.out.println("Barking");
+    }
+}
+
+5. Real-world example
+=====================
+Animal = Parent
+Dog    = Child
+
+6. Project connection
+=====================
+A common parent can contain shared functionality while child classes add specialized behavior.
+
+7. Difference/comparison
+========================
+Parent			child
+Superclass		Subclass
+Provides functionality	Inherits functionality
+General			More specific
+
+8. Common interview questions
+=============================
+What is a superclass?
+What is a subclass?
+Can a child access private members directly? → No.
+
+9. My 60-second answer
+
+"The parent class is the class whose members are inherited, while the child class is the class that inherits them. The parent generally contains common functionality and the child can add its own specialized functionality."
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+TOPIC: IS-A Relationship
+========================
+1. Definition
+=============
+An IS-A relationship represents inheritance.
+Dog IS-A Animal
+
+2. Why?
+=======
+It helps determine whether inheritance is logically appropriate.
+
+3. Types
+========
+It can occur whenever a subclass represents a specialized form of its superclass.
+
+4. Java example
+===============
+class Animal {
+}
+
+class Dog extends Animal {
+}
+
+Dog IS-A Animal.
+
+5. Real-world example
+=====================
+Car IS-A Vehicle
+Dog IS-A Animal
+Manager IS-A Employee
+
+6. Project connection
+=====================
+If Provider extends User, then:
+Provider IS-A User
+
+But inheritance should only be used if that relationship makes sense for the domain.
+
+7. Difference/comparison
+=======================
+IS-A  → Inheritance
+HAS-A → Composition
+
+8. Common interview questions
+=============================
+
+Q: How do you identify inheritance?
+A: Ask: "Is the child a type of the parent?"
+
+9. My 60-second answer
+======================
+"IS-A represents an inheritance relationship. If Dog extends Animal, Dog IS-A Animal. It is useful for deciding whether inheritance is logically appropriate. HAS-A is different and represents composition."
+
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+
+TOPIC: Types of Inheritance
+===========================
+1. Definition
+=============
+Types describe different structures in which classes inherit from each other.
+
+2. Why?
+=======
+To understand how classes can be organized using inheritance.
+
+3. Types
+========
+Single
+-------
+Animal → Dog
+
+Multilevel
+----------
+Animal → Dog → Puppy
+
+Hierarchical
+------------
+       Animal
+       /    \
+     Dog    Cat
+
+Multiple
+--------
+A + B → C
+
+❌ Not supported with Java classes.
+
+4. Java example
+===============
+class Animal {}
+
+class Dog extends Animal {}
+class Cat extends Animal {}
+
+This is hierarchical inheritance.
+
+5. Real-world example
+=====================
+Vehicle
+ /    \
+Car   Bike
+
+6. Project connection
+=====================
+You may have a common base type with multiple specialized implementations, but composition/interfaces are often preferable depending on the design.
+
+7. Difference/comparison
+========================
+Type			Structure
+
+Single			A → B
+Multilevel		A → B → C
+Hierarchical		A → B and A → C
+Multiple		A+B → C — ❌ classes in Java
+
+8. Common interview questions
+=============================
+Which inheritance types does Java support? => Single, Multilevel, Hierarchical
+Does Java support multiple inheritance? For classes No but for Interfaces Yes
+How can Java achieve multiple inheritance-like behavior? → Interfaces.
+
+9. My 60-second answer
+"Java supports single, multilevel and hierarchical inheritance through classes. Java does not support multiple inheritance through classes because it can cause ambiguity. Multiple inheritance of behavior can be achieved using interfaces.
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+
+TOPIC: super
+============
+1. Definition
+=============
+super refers to the immediate parent class object/member context.
+
+2. Why?
+=======
+It is mainly used to:
+
+Access parent fields
+Call parent methods
+Call parent constructor
+
+3. Types
+========
+super.variable -> access fields
+super.method() -> access methods
+super()        -> access constructor
+
+4. Java example
+===============
+class Animal {
+    String name = "Animal";
+
+    void sound() {
+        System.out.println("Animal sound");
+    }
+}
+
+class Dog extends Animal {
+    String name = "Dog";
+
+    void print() {
+        System.out.println(super.name);
+        super.sound();
+    }
+}
+
+5. Real-world example
+=====================
+A child class wants to use the parent's version of a field or method.
+
+6. Project connection
+=====================
+When overriding a method, a child class can still execute the parent's implementation:
+
+@Override
+void save() {
+    super.save();
+    // additional logic
+}
+
+7. Difference/comparison
+========================
+this  → current object
+super → parent class
+
+8. Common interview questions
+=============================
+Q: What is super()?
+A: It calls the parent class constructor.
+
+Q: Can super() be used anywhere?
+A: In a constructor, and when used explicitly it must be the first statement.
+
+Q: Can super access private parent fields directly?
+A: No.
+
+9. My 60-second answer
+======================
+
+"super is used to refer to the immediate parent class. We can use super to access a parent field, call a parent method, or call a parent constructor using super(). For example, when a child overrides a method but still wants the parent's implementation, it can call super.method()."
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+
+TOPIC: Constructor Behavior in Inheritance
+==========================================
+1. Definition
+=============
+When a child object is created, the parent constructor executes before the child constructor.
+
+2. Why?
+=======
+The parent part of the object must be initialized before the child-specific part.
+
+3. Types
+========
+Implicit parent constructor call
+Explicit super(...) call
+
+4. Java example
+===============
+class Animal 
+{
+    Animal() {
+        System.out.println("Animal constructor");
+    }
+}
+
+class Dog extends Animal {
+    Dog() {
+        System.out.println("Dog constructor");
+    }
+}
+Dog d = new Dog();
+
+Output:
+
+Animal constructor
+Dog constructor
+
+Java implicitly inserts:
+super();
+
+if you don't explicitly call a parent constructor.
+
+5. Real-world example
+=====================
+Before creating a specialized Dog, the common Animal part must be initialized.
+
+6. Difference/comparison
+========================
+Parent constructor
+       ↓
+Child constructor
+
+Not the other way around.
+
+8. Common interview questions
+=============================
+Q: Are constructors inherited?
+A: No.
+
+Q: Does the parent constructor execute when creating a child object?
+A: Yes.
+
+Q: What if the parent has only a parameterized constructor?
+A: The child must explicitly call it using super(arguments).
+
+9. My 60-second answer
+======================
+"Constructors are not inherited, but when a child object is created, the parent constructor executes first. If we don't explicitly call a parent constructor, Java tries to insert super() automatically. If the parent only has a parameterized constructor, the child must explicitly call the appropriate constructor using super(arguments)."
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+
+TOPIC: Method Inheritance
+=========================
+1. Definition
+=============
+A child class can use accessible methods inherited from its parent class.
+
+2. Why?
+=======
+It provides code reuse and allows the child to use common behavior.
+
+3. Types
+========
+Two important concepts:
+
+Inherited method
+Overridden method
+
+4. Java example
+===============
+class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+}
+Dog d = new Dog();
+d.eat();
+
+Dog inherits eat().
+
+5. Real-world example
+=====================
+Every Dog can perform common Animal behavior such as eating.
+
+6. Project connection
+=====================
+A child service/class can reuse common methods from a base class where inheritance is appropriate.
+
+7. Difference/comparison
+========================
+Inheritance:
+class Dog extends Animal
+
+Overriding:
+class Dog extends Animal {
+    @Override
+    void eat() {
+        System.out.println("Dog eating");
+    }
+}
+
+Inheritance gives the method; overriding provides a new implementation.
+
+8. Common interview questions
+=============================
+
+Are private methods inherited? → They are not accessible/inherited by the subclass in the normal sense.
+Can static methods be overridden? → No, they are hidden.
+Can final methods be overridden? → No.
+Can constructors be inherited? → No.
+
+9. My 60-second answer
+======================
+"Method inheritance means a child class can use accessible methods defined in its parent class. This provides code reuse. The child can also override an inherited method to provide its own implementation. However, constructors are not inherited, and final methods cannot be overridden."
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+
+
+this  → current object
+super → parent
+
+IS-A  → inheritance
+HAS-A → composition
+
+Constructors → NOT inherited
+Parent constructor → runs first
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

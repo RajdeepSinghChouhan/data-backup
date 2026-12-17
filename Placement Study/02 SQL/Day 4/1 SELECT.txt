@@ -1,0 +1,644 @@
+SQL Day 4 — SELECT 🔴
+=====================
+We'll use this emp table throughout:
+
+CREATE TABLE emp(
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    city VARCHAR(50)
+);
+
+Example data:
+
+id	name	department	salary	city
+1	Raj	IT		2000	Indore
+2	Rohit	CS		3000	Dewas
+3	Mohit	IT		4000	Bhopal
+4	Aman	HR		2500	Indore
+5	Rahul	IT		5000	Dewas
+6	Neha	HR		3500	Indore
+
+
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+1. SELECT *
+===========
+SELECT is used to retrieve/read data from a table.
+
+Basic syntax:
+SELECT column_name
+FROM table_name;
+
+For example:
+SELECT name
+FROM emp;
+
+This retrieves only the name column.
+
+What does SELECT * mean?
+=======================
+* means all columns.
+
+SELECT *
+FROM emp;
+
+means:
+"Give me all columns and all rows from the emp table."
+
+🎤 Interview answer
+"SELECT * is used to retrieve all columns from a table. For example, SELECT * FROM emp returns every column and every row from the emp table."
+
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+2. SELECT Specific Columns
+==========================
+Usually, we don't need every column.
+Suppose we only want employee names and salaries.
+
+SELECT name, salary
+FROM emp;
+
+Result:
+name   salary
+------------
+Raj    2000
+Rohit  3000
+Mohit  4000
+Aman   2500
+Rahul  5000
+Neha   3500
+
+You can select any number of columns:
+
+SELECT name, department
+FROM emp;
+
+SELECT name, department, salary, city
+FROM emp;
+
+
+Order matters
+=============
+If you write:
+
+SELECT salary, name
+FROM emp;
+
+the output columns will appear as:
+
+salary | name
+
+SQL returns the selected columns in the order you specify.
+
+
+Why prefer specific columns?
+============================
+Suppose a table has 20 columns but you need only:
+
+name
+salary
+
+Instead of:
+
+SELECT *
+FROM emp;
+
+use:
+
+SELECT name, salary
+FROM emp;
+
+This makes your query clearer and avoids retrieving unnecessary data.
+
+
+🎤 Interview answer
+"We use SELECT with specific column names when we only need particular columns from a table. For example, SELECT name, salary FROM emp returns only the employee name and salary."
+
+
+__________________________________________________________________________________________________________________________________________________________________________
+3. DISTINCT
+==========
+Suppose our employees are:
+Raj    IT
+Rohit  CS
+Mohit  IT
+Aman   HR
+Rahul  IT
+Neha   HR
+
+If we execute:
+SELECT department
+FROM emp;
+
+we get:
+IT
+CS
+IT
+HR
+IT
+HR
+
+There are duplicate departments.
+What if we want each department only once?
+
+Use:
+SELECT DISTINCT department
+FROM emp;
+
+Result:
+IT
+CS
+HR
+
+What does DISTINCT do?
+=====================
+DISTINCT removes duplicate rows from the selected result.
+
+Syntax:
+SELECT DISTINCT column_name
+FROM table_name;
+
+Example:
+
+SELECT DISTINCT city
+FROM emp;
+
+Result:
+
+Indore
+Dewas
+Bhopal
+
+
+Important interview concept: DISTINCT with multiple columns
+===========================================================
+Consider:
+
+SELECT DISTINCT department, city
+FROM emp;
+
+Here DISTINCT considers the combination of department + city.
+
+It does NOT mean:
+
+distinct department separately and distinct city separately.
+
+For example:
+
+IT  Indore
+IT  Dewas
+IT  Bhopal
+HR  Indore
+HR  Indore
+
+The duplicate:
+
+HR Indore
+
+would appear only once.
+
+🎤 Interview answer
+
+"DISTINCT is used to remove duplicate rows from the result set. When multiple columns are selected, DISTINCT considers the combination of those columns."
+
+📝 Sticky note
+DISTINCT → removes duplicate result rows.
+
+SELECT DISTINCT department
+FROM emp;
+
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+4. AS — Alias
+=============
+AS is used to give a temporary name (alias) to a column or table.
+For example:
+
+SELECT name AS employee_name
+FROM emp;
+
+Instead of output:
+name
+----
+Raj
+Rohit
+Mohit
+
+the output column is:
+employee_name
+-------------
+Raj
+Rohit
+Mohit
+
+The actual database column is still called name.
+AS does not rename the actual column.
+It only changes its name in the query result.
+
+Alias for multiple columns
+==========================
+SELECT
+    name AS employee_name,
+    salary AS employee_salary
+FROM emp;
+
+Result:
+employee_name | employee_salary
+------------------------------
+Raj           | 2000
+Rohit         | 3000
+...
+
+
+Alias can also be used with calculations
+========================================
+For example:
+SELECT salary * 12 AS annual_salary
+FROM emp;
+
+If salary is 5000:
+
+annual_salary
+-------------
+60000
+
+Again, this does not create a new database column.
+
+
+AS with table names
+===================
+You can also give a table an alias:
+
+SELECT e.name, e.salary
+FROM emp AS e;
+
+Here:
+emp → e
+
+So:
+e.name
+
+means:
+emp.name
+
+We'll use table aliases heavily when we learn JOINs.
+
+
+Is AS mandatory?
+===============
+Usually, no.
+
+You can write:
+SELECT name AS employee_name
+FROM emp;
+
+or:
+SELECT name employee_name
+FROM emp;
+
+Both can work in MySQL.
+
+But using AS is clearer and recommended for learning/readability.
+
+
+🎤 Interview answer
+===================
+"AS is used to assign an alias or temporary name to a column or table in a query. It improves readability and does not change the actual database structure."
+
+📝 Sticky note
+AS → gives temporary name/alias.
+
+SELECT name AS employee_name
+FROM emp;
+
+→ changes output heading, not actual column.
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+5. WHERE 🔴
+===========
+Now we start filtering data.
+
+Suppose we want only employees whose salary is greater than 3000.
+
+SELECT *
+FROM emp
+WHERE salary > 3000;
+
+Result:
+
+Mohit  4000
+Rahul  5000
+Neha   3500
+What does WHERE do?
+
+WHERE specifies a condition.
+Only rows satisfying that condition are returned.
+
+Think:
+Table
+  ↓
+WHERE condition
+  ↓
+Only matching rows
+
+
+Common WHERE operators
+======================
+You should know:
+
+Operator	Meaning
+=		equal to
+>		greater than
+<		less than
+>=		greater than or equal
+<=		less than or equal
+<>		not equal
+!=		not equal in MySQL
+
+Examples:
+
+WHERE salary = 3000
+WHERE salary > 3000
+WHERE salary < 3000
+WHERE salary >= 3000
+WHERE salary <= 3000
+WHERE salary != 3000
+
+
+WHERE with strings
+==================
+
+For text values, use quotes:
+
+SELECT *
+FROM emp
+WHERE department = 'IT';
+
+Result:
+
+Raj
+Mohit
+Rahul
+
+Remember:
+
+Numbers:
+WHERE salary > 3000
+
+Strings:
+WHERE department = 'IT'
+
+
+WHERE with AND
+==============
+
+You can have multiple conditions.
+
+SELECT *
+FROM emp
+WHERE department = 'IT'
+AND salary > 3000;
+
+Meaning:
+Employee must belong to IT AND salary must be greater than 3000.
+
+Both conditions must be true.
+
+WHERE with OR
+============
+SELECT *
+FROM emp
+WHERE department = 'IT'
+OR department = 'HR';
+
+Meaning:
+Employee can belong to IT OR HR.
+
+Only one condition needs to be true.
+
+
+🎤 Interview answer
+===================
+"WHERE is used to filter rows based on a specified condition. Only rows that satisfy the condition are returned."
+
+📝 Sticky note
+==============
+WHERE → filters rows.
+
+SELECT *
+FROM emp
+WHERE salary > 3000;
+
+→ returns only rows satisfying the condition.
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+6. ORDER BY 🔴
+==============
+ORDER BY is used to sort the result.
+
+Suppose salaries are:
+
+2000
+3000
+4000
+2500
+5000
+3500
+
+If we write:
+
+SELECT *
+FROM emp
+ORDER BY salary;
+
+the salaries will be sorted in ascending order by default:
+
+2000
+2500
+3000
+3500
+4000
+5000
+
+
+ASC
+===
+ASC means ascending.
+
+SELECT *
+FROM emp
+ORDER BY salary ASC;
+
+Small → large.
+
+2000
+2500
+3000
+3500
+4000
+5000
+
+
+DESC
+====
+DESC means descending.
+
+SELECT *
+FROM emp
+ORDER BY salary DESC;
+
+Large → small.
+
+5000
+4000
+3500
+3000
+2500
+2000
+
+Important: Default order
+========================
+If you don't specify ASC or DESC:
+
+ORDER BY salary
+
+MySQL uses ascending order by default.
+
+So:
+
+ORDER BY salary
+
+is effectively:
+
+ORDER BY salary ASC
+
+
+Sort by multiple columns
+========================
+This is an important interview concept.
+
+SELECT *
+FROM emp
+ORDER BY department ASC, salary DESC;
+
+Meaning:
+First sort by department.
+If employees have the same department, sort those employees by salary descending.
+
+For example:
+
+CS  3000
+HR  3500
+HR  2500
+IT  5000
+IT  4000
+IT  2000
+
+🎤 Interview answer
+====================
+"ORDER BY is used to sort the result set based on one or more columns. By default the sorting is ascending, and we can use DESC for descending order."
+
+📝 Sticky note
+==============
+ORDER BY → sorts result.
+
+ASC  → low → high
+DESC → high → low
+
+ORDER BY salary DESC;
+
+__________________________________________________________________________________________________________________________________________________________________________
+
+7. LIMIT 🔴
+===========
+LIMIT is used to restrict the number of rows returned.
+
+Suppose we want only 5 employees:
+
+SELECT *
+FROM emp
+LIMIT 5;
+
+Only 5 rows are returned.
+
+LIMIT + ORDER BY
+===============
+This is where LIMIT becomes very useful.
+
+Suppose we want the top 5 highest salaries.
+
+Don't write just:
+
+SELECT *
+FROM emp
+LIMIT 5;
+
+That simply gives the first 5 rows according to the current result order.
+
+Instead:
+
+SELECT *
+FROM emp
+ORDER BY salary DESC
+LIMIT 5;
+
+First:
+
+ORDER BY salary DESC
+
+sorts highest → lowest.
+
+Then:
+
+LIMIT 5
+
+takes the first five rows.
+
+Logical idea:
+=============
+All employees
+     ↓
+ORDER BY salary DESC
+     ↓
+Highest salary first
+     ↓
+LIMIT 5
+     ↓
+Top 5 employees
+
+
+LIMIT with OFFSET
+=================
+You may also see:
+
+LIMIT 5 OFFSET 10;
+
+Meaning:
+Skip the first 10 rows and return the next 5 rows.
+
+This becomes useful for pagination.
+
+We'll study this later in more detail.
+
+🎤 Interview answer
+====================
+"LIMIT restricts the number of rows returned by a query. It is commonly used with ORDER BY, for example to retrieve the top 5 highest-paid employees."
+
+📝 Sticky note
+LIMIT → restricts number of rows.
+
+SELECT *
+FROM emp
+LIMIT 5;
+
+→ returns maximum 5 rows.
+__________________________________________________________________________________________________________________________________________________________________________
+
+

@@ -1,0 +1,143 @@
+
+==============
+Apache kafka
+==============
+
+=> Kafka is used as a message broker (mediator between applications).
+
+=> Kafka is used as distributed streaming platform.
+
+=> Kafka is used for real-time data processing.
+
+=> Kafka helping us to send data from one application to another application.
+
+=> Kafka extremely fast, scalable, and reliable.
+
+=> Kafka Can process millions of messages per second.
+
+=> Kafka software is free and open source, developed by Apache org.
+
+Note: Apache Kafka is a distributed, high-throughput, fault-tolerant event streaming platform used to handle real-time data.
+
+=> Kafka works based on pub-sub model.
+
+	publisher : The application which stores msg in kafka.
+
+	subscriber : The application which reads msg from kafka.
+
+===============
+Kafka usecases
+===============	
+
+1) swiggy & zomoto orders processing
+
+2) ola, uber and rapido cabs booking
+
+3) Flights journey data processing
+
+===================
+Kafka Architecture
+===================
+
+1) Publisher : Any application that publishes messages to a Kafka topic
+
+2) Topic :  A named feed or category of messages. Think of it like a database table but append-only. Topics are split into partitions for parallelism and scalability.
+
+3) Partition  : 
+
+
+Kafa Topic Name: orders
+
+Topic Partitions : 3
+
+	orders-0
+	orders-1
+	orders-2
+
+** Parallel processing
+
+** High Throughput
+
+** Load Distributed
+
+** Scalability
+
+
+### Consumer Group : order-mservice
+
+Consumer-1 -> orders-0
+Consumer-2 -> orders-1
+Consumer-3 -> orders-2
+
+
+4) Replication factor : Replication Factor means how many copies of each partition Kafka maintains.
+
+Topic: orders
+Partitions: 3
+Replication Factor: 2
+
+orders-0 -> 2 copies
+orders-1 -> 2 copies
+orders-2 -> 2 copies
+
+3 partitions Ã— 2 replication factor = 6 replicas
+
+** High Availability
+** Fault Tolerance
+** Date Safety
+
+==============
+Kafka Setup
+==============
+
+-> We can setup kafka in multiple ways
+
+	1) Manual Setup
+
+	2) Using Docker Compose
+
+	3) Setup in Cloud (Ex: AWS Kinesis)
+
+
+Note: In real-time project, kafka admin team will be available to manage kafka setup, kafka topics and kafka security.	
+
+======================================
+Apache Kafka Manual Setup In Windows
+======================================	
+
+## Step-1 : Download Zookeeper from below URL
+
+   URL : https://dlcdn.apache.org/zookeeper/
+
+
+## Step-2 : Download Apache Kafka from below URL
+
+	URL : https://downloads.apache.org/kafka/     
+
+
+## Step-3 : Set Path to ZOOKEEPER in Environment variables upto bin folder.
+
+	Ex=> E:\softwares\apache-zookeeper-3.9.2-bin\bin   
+
+
+### Note: Copy "zookeeper.properties" and "server.properties" files from "kafka/config" folder to "kafka/bin/windows" folder. ###
+
+
+## Step-4 : Start Zookeeper server using below command from "kafka/bin/windows" folder
+
+    Command : $ zookeeper-server-start.bat zookeeper.properties	
+
+
+## Step-5: Start Kafka Server using below command from "kafka/bin/windows" folder
+
+    Command : $ kafka-server-start.bat server.properties    
+
+
+## Step-6 : Create Kakfa Topic using below command from "kafka/bin/windows" folder
+
+Command : $ kafka-topics.bat --create --bootstrap-server localhost:9092 --replication-factor 1 --partitions 1 --topic ashokit_orders_topic
+
+
+## Step-7 : View created Topics using below command
+
+   Command : kafka-topics.bat --list --bootstrap-server localhost:9092    

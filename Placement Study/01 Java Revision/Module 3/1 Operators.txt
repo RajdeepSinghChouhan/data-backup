@@ -1,0 +1,264 @@
+1. What is an operator?
+=======================
+
+An operator is a special symbol that performs an operation on one or more operands. For example, + performs addition, == compares values, and && performs logical AND.
+
+Types of operators in Java
+
+1) Arithmetic
+2) Relational
+3) Logical
+4) Assignment
+5) Unary
+6) Ternary
+7) Bitwise
+8) Shift
+9) instanceof
+
+____________________________________________________________________________________________________________________________________________________________
+
+Arithmetic Operators
+====================
+
+Used for mathematical operations.
+
++   -   *   /   %
+
+What does % do?
+% returns the remainder after division.
+
+10 % 3 = 1
+
+____________________________________________________________________________________________________________________________________________________________
+
+Relational Operators
+=======================
+
+Used to compare two values.
+>, <, >=, <=, ==, !=
+
+Result is always:- Boolean
+
+What is the difference between = and ==?
+= → assignment
+int x = 10;
+
+== → comparison
+x == 10
+
+____________________________________________________________________________________________________________________________________________________________
+
+Logical Operators
+====================
+Java has: &&, ||, !
+
+i) && — Logical AND
+Both conditions must be true.
+
+
+ii) || — Logical OR
+At least one condition must be true.
+
+iii) ! — Logical NOT
+Reverses a boolean.
+
+boolean active = true;
+System.out.println(!active);
+
+Output: false
+
+____________________________________________________________________________________________________________________________________________________________
+
+Assignment Operators
+=======================
+Basic: =
+Compound: +=, -=, *=, /=, %=, &=, |=, ^=, <<=, >>=, >>>=
+
+Example:
+
+int x = 10;
+
+x += 5;
+
+Equivalent to:
+
+x = x + 5;
+
+____________________________________________________________________________________________________________________________________________________________
+
+Unary Operators
+===================
+Operate on a single operand.
+
+Common unary operators:++, --, !, ~
+
+Example:
+int x = 10;
+x++;
+Now: x = 11;
+
+Pre-increment vs Post-increment 🔥 
+----------------------------------
+
+Pre-increment => First increments, then uses the value.
+example:-
+int x = 5;
+int y = ++x;
+x = 6
+y = 6
+
+
+Post-increment => First uses the current value, then increments.
+Example:-
+int x = 5;
+int y = x++;
+x = 6
+y = 5
+
+Pre-increment increments the variable before its value is used, while post-increment uses the current value first and increments afterward.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Ternary Operator
+====================
+Syntax:
+condition ? value1 : value2
+
+Example:
+int age = 20;
+String result = age >= 18 ? "Adult" : "Minor";
+
+Interview answer
+The ternary operator is a shorthand for a simple if-else condition. It takes three operands: a condition, the value when true, and the value when false.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Bitwise Operators
+=====================
+Used primarily with integral types.
+
+& -> bitwise AND
+| -> bitwise OR
+^ -> bitwise XOR
+~ -> bitwise NOT / bitwise Compliment
+
+____________________________________________________________________________________________________________________________________________________________
+
+Shift Operators
+===================
+Java has:
+<< left shift
+>> Signed right shift  
+>>> Unsigned right shift
+
+____________________________________________________________________________________________________________________________________________________________
+
+instanceof
+==========
+Used to check whether an object is an instance of a particular class or compatible type.
+
+Example:
+String name = "Rajdeep";
+System.out.println(name instanceof String);
+
+Output:
+true
+
+Interview answer
+instanceof is a type-checking operator. It checks whether an object is an instance of a specified class, subclass, or interface implementation and returns a boolean result.
+
+____________________________________________________________________________________________________________________________________________________________
+
+5. && vs &   🔥
+===============
+&& is Logical AND with short-circuit evaluation.
+
+false && something
+If the first condition is false, Java does not evaluate the second condition.
+
+Example:
+int x = 10;
+if (false && ++x > 10) {
+}
+
+++x is never executed.
+So x remains:
+10
+
+
+& is For boolean operands, & performs logical AND but does not short-circuit.
+
+false & ++x > 10
+The second expression is still evaluated.
+
+Interview answer
+
+&& is short-circuit logical AND, so if the first operand is false, the second isn't evaluated. & can also operate on booleans, but it evaluates both operands. & is additionally used as a bitwise AND operator for integral types.
+
+____________________________________________________________________________________________________________________________________________________________
+
+6. || vs |  🔥 
+==============
+|| is Short-circuit OR.
+
+If the first condition is true, Java doesn't evaluate the second.
+true || ++x > 10
+
+
+| -> Both operands are evaluated when used with booleans.
+
+Interview answer
+
+|| is short-circuit OR, while | evaluates both operands when used with boolean expressions. | is also a bitwise OR operator for integral types.
+
+____________________________________________________________________________________________________________________________________________________________
+
+== vs .equals()
+================
+This is extremely important in Java interviews.
+
+   ==
+-----------
+For primitives:
+compares actual values.
+int a = 10;
+int b = 10;
+a == b // true
+
+For objects:
+compares references — whether both references point to the same object.
+String a = new String("Java");
+String b = new String("Java");
+System.out.println(a == b);
+Output:
+false
+because they are different objects.
+
+
+.equals()
+----------
+Used for logical/content equality when the class overrides it appropriately.
+System.out.println(a.equals(b));
+Output:
+true
+
+Interview answer
+== compares primitive values directly, but for objects it compares references. equals() is a method used for logical equality, and classes such as String override it to compare content.
+
+Important
+----------
+equals() does not universally mean content equality.
+Its behavior depends on the class's implementation.(for content comparision we need to override it).
+
+
+
+
+
+
+
+
+
+
+
+
+

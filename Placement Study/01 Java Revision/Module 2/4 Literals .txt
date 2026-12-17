@@ -1,0 +1,164 @@
+PART 4 — LITERALS
+
+What is a literal?
+=================
+Interview answer
+A literal is a fixed value written directly in Java source code to represent a value of a particular type.
+
+Examples: 10, 10.5, 'A', "Hello", true, null
+
+____________________________________________________________________________________________________________________________________________________________
+
+1. Integer Literals
+===================
+Examples: 10, 100, -50
+By default, an integer literal is an int if it fits.
+
+int x = 100;
+
+For long:
+long x = 100L;
+
+
+2. Binary Literals
+==================
+Prefix: 0b
+Example:
+int x = 0b1010;
+
+which is Decimal: 10
+
+3. Octal Literals
+=================
+Prefix: 0
+Example:
+int x = 012;
+
+This is octal.
+
+012 octal = decimal 10.
+
+
+Important interview trap
+------------------------
+int x = 010;
+This is not decimal 10.
+It is octal:
+010₈ = 8₁₀
+
+4. Hexadecimal Literals
+=======================
+Prefix: 0x
+
+Example: int x = 0xFF;
+
+0xFF = decimal 255.
+
+5. Floating-Point Literals
+==========================
+
+Examples: 10.5, 10.5f, 10.5d
+
+By default:
+10.5
+is double.
+
+For float:
+10.5f
+
+6. Character Literals
+====================
+
+Use single quotes:
+
+char ch = 'A';
+
+Escape characters are also possible:
+
+'\n'
+'\t'
+'\''
+'\\'
+
+Unicode escape/code unit example:
+
+char ch = '\u0041';
+
+This represents A.
+
+
+7. String Literals
+==================
+
+Use double quotes:
+
+String name = "Rajdeep";
+
+Important:
+
+String is not a primitive data type.
+
+It is a class/reference type.
+
+8. Boolean Literals
+===================
+
+Only two:
+
+true
+false
+
+Example:
+
+boolean active = true;
+
+
+9. null Literal
+===============
+
+null represents the absence of an object reference.
+
+Example:
+
+String name = null;
+
+Here name does not currently refer to a String object.
+
+Very important
+
+You cannot assign null to primitive types:
+
+int x = null; // ❌
+
+But:
+
+Integer x = null; // ✅
+
+because Integer is a reference type.
+
+
+10. Underscores in Numeric Literals
+===================================
+
+Java allows underscores to improve readability.
+
+int salary = 1_00_000;
+
+Same value as:
+
+int salary = 100000;
+
+Also:
+
+long population = 1_000_000_000L;
+Important restrictions
+
+You cannot place underscores arbitrarily.
+Invalid:
+
+int x = _100;    // ❌
+int x = 100_;    // ❌
+
+Valid:
+
+int x = 1_000;   // ✅

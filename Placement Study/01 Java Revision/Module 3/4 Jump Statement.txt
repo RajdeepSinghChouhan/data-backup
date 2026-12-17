@@ -1,0 +1,103 @@
+
+JUMP STATEMENTS
+===============
+
+What are jump statements?
+-------------------------
+
+Jump statements alter the normal sequential flow of execution.
+
+Java has:
+break
+continue
+return
+____________________________________________________________________________________________________________________________________________________________
+
+	break
+====================
+Terminates the nearest loop or switch.
+
+for (int i = 1; i <= 10; i++) {
+
+    if (i == 5) {
+        break;
+    }
+
+    System.out.println(i);
+}
+
+Output:
+
+1
+2
+3
+4
+Interview answer
+
+break immediately terminates the nearest enclosing loop or switch statement.
+____________________________________________________________________________________________________________________________________________________________
+
+	continue
+=========================
+
+Skips the current iteration and moves to the next iteration.
+
+for (int i = 1; i <= 5; i++) {
+
+    if (i == 3) {
+        continue;
+    }
+
+    System.out.println(i);
+}
+
+Output:
+1
+2
+4
+5
+
+Interview answer
+continue skips the remaining statements of the current loop iteration and proceeds with the next iteration.
+
+break        vs 	continue
+break			continue
+Terminates loop		Skips current iteration
+Loop ends		Loop continues
+Used to exit		Used to skip
+____________________________________________________________________________________________________________________________________________________________
+
+	return
+=========================
+return exits from a method.
+
+Example:
+
+int add(int a, int b) {
+    return a + b;
+}
+
+It can also return from a void method:
+
+void check(int age) {
+
+    if (age < 18) {
+        return;
+    }
+
+    System.out.println("Eligible");
+}
+
+Interview answer
+return terminates the current method execution and optionally sends a value back to the caller.
+
+break vs continue vs return
+---------------------------
+
+Remember this:
+
+break     → exit loop/switch
+continue  → skip current iteration
+return    → exit method
+____________________________________________________________________________________________________________________________________________________________
+

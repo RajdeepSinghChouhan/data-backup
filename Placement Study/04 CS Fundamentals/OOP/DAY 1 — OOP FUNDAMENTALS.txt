@@ -1,0 +1,93 @@
+TOPIC: What is OOP?
+===================
+
+1) what is OOP
+2) what is object
+3) how it helps with advantages
+4) four main pillars
+5) project connection
+ 
+"OOP stands for Object-Oriented Programming. It is a programming paradigm where we design applications using classes and objects. An object represents a real-world entity and contains its state and behavior. OOP helps us organize large applications, reuse code, reduce duplication and make code easier to maintain and extend. The four main principles of OOP are encapsulation, inheritance, polymorphism and abstraction. For example, in a service-booking application, User, Provider and Booking can be represented as classes and their individual records can be represented as objects."
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Why do we need OOP?
+==========================
+
+1) why need
+2) helps in
+3) provides 4 concepts for this advantages
+
+"Without OOP, It is hard to maintain the large applications. So to reduce this complexity we need OOP. It helps us divide a system into objects that contain related data and behavior. OOP provides concepts such as encapsulation, inheritance, polymorphism and abstraction, which improve code reusability, maintainability, security and flexibility."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Class
+=============
+
+"A class is a blueprint or template for creating objects. It defines the properties and behaviors that its objects will have. For example, Booking is a class in which booking-related data and behavior can be defined. We can then create multiple Booking objects from that class."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Object
+=============
+
+"An object is an instance of a class. It represents a specific entity during program execution and has three important characteristics: state, behavior and identity. In Java, objects are commonly created using the new keyword. For example, if Student is a class, then Student s1 = new Student() creates a Student object."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: State, Behavior and Identity
+===================================
+"An object has three main characteristics: state, behavior and identity. State represents the object's data, behavior represents the actions it can perform, and identity represents its unique existence. In Java, state is generally represented using fields and behavior using methods."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Class vs Object
+======================
+"A class is a blueprint or template that defines properties and behaviors, whereas an object is an actual instance of that class. One class can be used to create multiple objects, and each object can have its own state. For example, Student is a class, while Rajdeep and Aman can be two different Student objects."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Procedural vs Object-Oriented Programming
+================================================
+
+"Procedural programming focuses mainly on functions or procedures, whereas object-oriented programming focuses on objects that combine data and behavior. Procedural programming can work very well for smaller programs, while OOP provides concepts such as encapsulation, inheritance and polymorphism that help manage large and complex applications."
+
+____________________________________________________________________________________________________________________________________________________________
+
+TOPIC: Advantages of OOP
+========================
+"The major advantages of OOP are code reusability, maintainability, modularity, security, scalability and flexibility. OOP helps organize a large application into separate objects and classes. Encapsulation provides controlled access to data, inheritance can provide reuse, polymorphism provides flexibility, and abstraction hides unnecessary implementation details."
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+SHORT NOTES:-
+
+OOP:
+Programming paradigm based on objects and classes.
+
+Class:
+Blueprint/template for creating objects.
+
+Object:
+Instance of a class.
+
+State:
+Data/properties of an object.
+
+Behavior:
+Actions an object can perform.
+
+Identity:
+Unique existence of an object.
+
+Four pillars:
+Encapsulation, Inheritance, Polymorphism, Abstraction.
+
+Main benefits:
+Reusability, maintainability, modularity, security, scalability and flexibility.
+
+
+
+
+

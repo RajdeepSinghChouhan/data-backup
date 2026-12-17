@@ -1,0 +1,94 @@
+PART 2 — Arrays UTILITY CLASS
+=============================
+Java provides:
+java.util.Arrays
+
+It contains useful static methods for working with arrays.
+
+
+14. Arrays.sort()
+=================
+int[] arr = {5, 2, 8, 1};
+Arrays.sort(arr);
+
+Now:
+1 2 5 8
+
+Interview answer
+Arrays.sort() sorts the elements of an array into ascending order for primitive arrays.
+
+
+
+
+15. Arrays.toString()
+====================
+If you do:
+System.out.println(arr);
+
+you won't get a useful representation of the elements.
+
+Use:
+System.out.println(Arrays.toString(arr));
+
+Example:
+int[] arr = {10, 20, 30};
+System.out.println(Arrays.toString(arr));
+
+Output:
+[10, 20, 30]
+
+For 2D arrays:
+***********************************Arrays.deepToString(matrix)**********************************************
+
+
+16. Arrays.equals()
+===================
+int[] a = {1, 2, 3};
+int[] b = {1, 2, 3};
+System.out.println(Arrays.equals(a, b));
+
+Output:
+true
+
+It compares corresponding elements.
+
+
+
+===================
+17. Arrays.copyOf()
+===================
+int[] a = {10, 20, 30};
+int[] b = Arrays.copyOf(a, 5);
+
+Result:
+[10, 20, 30, 0, 0]
+
+It creates a new array.
+
+
+
+18. Arrays.fill()
+=================
+int[] arr = new int[5];
+Arrays.fill(arr, 10);
+
+Result:
+[10, 10, 10, 10, 10]
+
+Useful for initialization.
+
+
+
+19. Arrays.binarySearch()
+=========================
+int[] arr = {10, 20, 30, 40};
+int index = Arrays.binarySearch(arr, 30);
+
+Result:
+2
+
+Important
+The array should generally be sorted before using binary search.
+
+
+

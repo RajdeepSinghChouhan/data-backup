@@ -1,0 +1,576 @@
+Day 5 — SQL Operators + Conditions
+==================================
+
+CREATE TABLE emp(
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    city VARCHAR(50)
+);
+
+Example data:
+============
+
+id	name	department	salary	city
+1	Raj	IT	2000	Indore
+2	Rohit	CS	3000	Dewas
+3	Mohit	IT	4000	Indore
+4	Aman	HR	2500	Bhopal
+5	Neha	CS	5000	Indore
+6	Priya	IT	3500	Bhopal
+7	Rahul	HR	1800	Dewas
+8	Sneha	IT	6000	Indore
+
+
+
+1. Comparison Operators
+=======================
+
+Comparison operators are used to compare two values.
+
+The main operators are:
+
+=       Equal to
+<>      Not equal to
+!=      Not equal to
+>       Greater than
+<       Less than
+>=      Greater than or equal to
+<=      Less than or equal to
+
+
+
+These operators are mainly used inside:
+
+WHERE
+
+
+
+2. = Equal To
+=============
+= checks whether two values are equal.
+
+Example
+
+Find employees whose department is IT.
+
+SELECT *
+FROM emp
+WHERE department = 'IT';
+
+Result:
+
+Raj
+Mohit
+Priya
+Sneha
+
+Another example
+
+SELECT *
+FROM emp
+WHERE salary = 4000;
+
+Returns:
+Mohit
+
+
+Interview answer
+
+"= is the equality comparison operator in SQL. It is used to check whether two values are equal, commonly inside a WHERE condition."
+
+
+3. <> Not Equal To
+==================
+<> means not equal to.
+
+Example
+
+Find employees who are not from IT.
+
+SELECT *
+FROM emp
+WHERE department <> 'IT';
+
+This returns employees from:
+
+CS
+HR
+
+Important
+<> is the standard SQL way of saying "not equal".
+
+
+4. != Not Equal To
+==================
+
+!= also means not equal to in MySQL.
+
+SELECT *
+FROM emp
+WHERE department != 'IT';
+
+It produces the same logical result as:
+
+WHERE department <> 'IT'
+
+
+<> vs !=
+========
+For MySQL:
+
+<> → Not equal
+!= → Not equal
+
+
+For interviews, I recommend remembering:
+========================================
+<> is the standard SQL operator, while != is also supported by MySQL.
+
+Interview answer
+"Both <> and != represent not equal in MySQL. <> is the standard SQL operator, while != is also commonly supported."
+
+
+
+5. > Greater Than
+=================
+Used when you want values greater than something.
+
+Example
+
+Find employees earning more than 3000.
+
+SELECT *
+FROM emp
+WHERE salary > 3000;
+
+Returns:
+
+Mohit   4000
+Neha    5000
+Priya   3500
+Sneha   6000
+
+
+Notice:
+
+3000 > 3000 → FALSE
+So salary 3000 isn't included.
+
+6. < Less Than
+==============
+Used for values smaller than something.
+
+SELECT *
+FROM emp
+WHERE salary < 3000;
+
+Returns:
+
+Raj      2000
+Aman     2500
+Rahul    1800
+
+Notice:
+
+3000 < 3000 → FALSE
+So salary 3000 isn't included.
+
+
+7. >= Greater Than or Equal To
+==============================
+This means:
+
+greater than OR equal to
+Example
+SELECT *
+FROM emp
+WHERE salary >= 3000;
+
+Now 3000 is included.
+
+Returns:
+Rohit   3000
+Mohit   4000
+Neha    5000
+Priya   3500
+Sneha   6000
+
+Difference
+> 3000
+
+means:
+3001, 3002, 3003...
+
+While:
+>= 3000
+
+means:
+3000 and above
+
+
+8. <= Less Than or Equal To
+===========================
+SELECT *
+FROM emp
+WHERE salary <= 3000;
+
+Includes:
+
+3000
+
+and everything below it.
+
+
+
+
+9. Logical Operator — AND
+=========================
+Now we move to logical operators.
+
+AND means:
+ALL conditions must be TRUE.
+
+Example
+Find employees from IT AND earning more than 3000.
+
+SELECT *
+FROM emp
+WHERE department = 'IT'
+AND salary > 3000;
+
+SQL checks both conditions:
+
+department = IT
+        AND
+salary > 3000
+
+For Priya:
+IT = TRUE
+3500 > 3000 = TRUE
+
+TRUE AND TRUE = TRUE
+So Priya is selected.
+
+For Raj:
+IT = TRUE
+2000 > 3000 = FALSE
+
+TRUE AND FALSE = FALSE
+Raj isn't selected.
+
+Interview answer
+"AND is a logical operator used when all specified conditions must be true for a row to be returned."
+
+
+
+10. Logical Operator — OR
+=========================
+OR means:
+At least ONE condition must be TRUE.
+
+Example
+Find employees who are either from IT OR CS.
+
+SELECT *
+FROM emp
+WHERE department = 'IT'
+OR department = 'CS';
+
+Employees from either department are returned.
+
+Think:
+IT = TRUE
+CS = FALSE
+
+TRUE OR FALSE = TRUE
+Still returned.
+
+Even:
+TRUE OR TRUE = TRUE
+
+
+Interview answer
+"OR is a logical operator that returns rows when at least one of the specified conditions is true."
+
+
+
+
+11. NOT
+=======
+NOT reverses a condition.
+
+Think:
+TRUE  → FALSE
+FALSE → TRUE
+
+Example
+Find employees who are not from IT.
+
+SELECT *
+FROM emp
+WHERE NOT department = 'IT';
+
+Equivalent to:
+SELECT *
+FROM emp
+WHERE department <> 'IT';
+
+
+Another example
+SELECT *
+FROM emp
+WHERE NOT salary > 3000;
+
+Conceptually this means:
+salary <= 3000
+
+Interview answer
+"NOT is a logical operator that negates or reverses a condition."
+
+
+12. IN
+======
+IN is extremely important.
+
+It is used when you want to check whether a value belongs to a list of values.
+
+Instead of:
+
+WHERE department = 'IT'
+OR department = 'CS'
+OR department = 'HR';
+
+You can write:
+
+SELECT *
+FROM emp
+WHERE department IN ('IT', 'CS', 'HR');
+
+Much cleaner.
+
+Example
+Find employees from Indore or Bhopal.
+
+SELECT *
+FROM emp
+WHERE city IN ('Indore', 'Bhopal');
+
+IN with numbers
+
+SELECT *
+FROM emp
+WHERE salary IN (2000, 4000, 6000);
+
+
+
+NOT IN
+======
+You can also use:
+
+SELECT *
+FROM emp
+WHERE department NOT IN ('IT', 'CS');
+
+This returns employees whose department isn't IT or CS.
+
+Interview answer
+"IN is used to compare a value against multiple possible values. It is a cleaner alternative to using multiple OR conditions."
+
+
+13. BETWEEN
+============
+BETWEEN checks whether a value falls within a range.
+
+Example
+Find employees whose salary is between 2000 and 4000.
+
+SELECT *
+FROM emp
+WHERE salary BETWEEN 2000 AND 4000;
+
+Important:
+BETWEEN is inclusive.
+
+So this includes:
+2000
+3000
+3500
+4000
+
+It means:
+>= 2000
+AND
+<= 4000
+
+So:
+salary BETWEEN 2000 AND 4000
+
+is logically similar to:
+salary >= 2000
+AND salary <= 4000
+
+
+NOT BETWEEN
+===========
+SELECT *
+FROM emp
+WHERE salary NOT BETWEEN 2000 AND 4000;
+
+Interview answer
+
+"BETWEEN is used to filter values within a range, and in MySQL the boundary values are included.
+
+
+
+14. LIKE
+========
+LIKE is used for pattern matching, especially with strings.
+
+This is very important in interviews.
+
+There are two major wildcards:
+%  → zero or more characters
+_  → exactly one character
+
+
+% Wildcard
+==========
+Names starting with R
+
+SELECT *
+FROM emp
+WHERE name LIKE 'R%';
+
+Matches:
+Raj
+Rohit
+Rahul
+
+Because:
+R + anything
+
+Names ending with a
+
+SELECT *
+FROM emp
+WHERE name LIKE '%a';
+
+Matches names ending in a.
+
+Names containing oh
+
+SELECT *
+FROM emp
+WHERE name LIKE '%oh%';
+
+
+% means anything can appear before or after oh.
+
+
+15. _ Wildcard
+==============
+_ represents exactly one character.
+
+Example:
+
+SELECT *
+FROM emp
+WHERE name LIKE 'R_j';
+
+This means:
+R
+one character
+j
+
+So:
+Raj
+
+matches:
+R + a + j
+
+But a four-character name wouldn't match this exact pattern.
+
+Interview answer
+"LIKE is used for pattern matching in SQL. % represents zero or more characters, while _ represents exactly one character."
+
+📝 Sticky Note
+LIKE → Pattern matching
+
+% → 0 or more characters
+_ → exactly 1 character
+
+'R%'   → starts with R
+'%a'   → ends with a
+'%oh%' → contains oh
+'R_j'  → R + one character + j
+
+
+
+
+16. IS NULL
+===========
+This is a very important interview concept.
+Suppose an employee has no city:
+city = NULL
+
+You might think:
+WHERE city = NULL
+is correct.
+
+It is NOT correct.
+
+Use:
+WHERE city IS NULL;
+
+Why?
+NULL doesn't mean:
+0
+It doesn't mean:
+''
+
+It means:
+Missing / unknown / unavailable value.
+
+Therefore SQL provides:
+IS NULL
+to check for NULL.
+
+Example
+
+SELECT *
+FROM emp
+WHERE city IS NULL;
+
+Returns employees whose city hasn't been provided.
+
+Interview answer
+"IS NULL is used to check whether a column contains a NULL value. We don't use = NULL because NULL represents an unknown or missing value and is handled using NULL-specific operators."
+
+
+
+
+17. IS NOT NULL
+================
+Opposite of IS NULL.
+
+SELECT *
+FROM emp
+WHERE city IS NOT NULL;
+
+This returns employees where city has a value.
+
+Example
+Find employees whose salary is available:
+
+SELECT *
+FROM emp
+WHERE salary IS NOT NULL;
+
+Interview answer
+"IS NOT NULL checks whether a column contains a non-NULL value."
+
+📝 Sticky Note
+IS NULL      → value is missing
+IS NOT NULL  → value exists

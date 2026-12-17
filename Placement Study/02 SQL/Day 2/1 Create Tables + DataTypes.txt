@@ -1,0 +1,195 @@
+1. What is CREATE DATABASE?
+===========================
+
+Create Database used to create data base
+CREATE DATABASE users   
+
+How do we start using that database?
+------------------------------------
+USE users   -> now we can use that database 
+
+How to Check available databases?
+---------------------------------
+SHOW DATABASES;    -> Show all databases
+
+How to Check currently selected database?
+-----------------------------------------
+SELECT DATABASE();   -> it is a function to show which is selected database or in which database we are currently in.
+
+⚠️ Important: CREATE DATABASE vs CREATE SCHEMA
+---------------------------------------------
+CREATE DATABASE users;
+CREATE SCHEMA users;
+Both are same only in MySQL But not in all database systems.
+
+
+🎯 Interview Answer
+--------------------
+"CREATE DATABASE is a DDL command used to create a new database in MySQL. A database acts as a container for related tables and other database objects. After creating it, we can use the USE command to select it."
+
+____________________________________________________________________________________________________________________________________________________________
+
+2. CREATE TABLE
+================
+
+CREATE TABLE is used to create a new table and define its columns and their data types.
+Basic syntax
+CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype
+);
+Example:
+
+CREATE TABLE employee (
+    id INT,
+    name VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+
+🎯 Interview Answer
+---------------------
+"CREATE TABLE is a DDL command used to create a table by defining its columns, data types, and optionally constraints such as primary key, foreign key, NOT NULL and UNIQUE."
+
+
+
+A. Understanding a Column Definition
+------------------------------------
+Consider column definition 
+
+i) name VARCHAR(100)
+
+name       → column name
+VARCHAR    → data type
+(100)      → maximum length
+
+ii) salary DECIMAL(10,2)
+
+salary     → column name
+DECIMAL    → data type
+10         → total digits
+2          → digits after decimal
+
+
+B. IF NOT EXISTS
+----------------
+if the table users already exists, and we again perform create table users it will throws "table already exists" error.
+
+to overcome this problem IF NOT EXISTS came into the picture
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT,
+    name VARCHAR(100)
+);
+
+Now if the table already exists, MySQL doesn't throw the "table already exists" error.
+It does not recreate the table.
+It simply prevents an error if the table already exists.
+
+____________________________________________________________________________________________________________________________________________________________
+
+3. ALTER TABLE
+==============
+ALTER TABLE is used to modify the structure of an existing table.
+
+	A. ADD COLUMN => add new column to the existing table
+	----------------
+
+	Syntax:
+	ALTER TABLE table_name
+	ADD COLUMN column_name datatype;
+
+	Example:
+	ALTER TABLE employee
+	ADD COLUMN email VARCHAR(100);
+
+		i) Add Multiple Columns: 
+			Example:-
+
+			ALTER TABLE employee
+			ADD COLUMN phone VARCHAR(15),
+			ADD COLUMN salary DECIMAL(10,2);
+
+
+	B. MODIFY COLUMN => This changes the definition of an existing column. Changes datatype or size.
+	----------------
+	
+	Example:- 
+
+	ALTER TABLE employee
+	MODIFY COLUMN name VARCHAR(100);
+
+
+	C. CHANGE COLUMN => This can change the definition and column name of an existing column.
+	---------------- 
+	
+	Example:-
+	
+	ALTER TABLE employee
+	CHANGE COLUMN name full_name VARCHAR(100);
+
+	----------
+	Difference
+	----------
+
+	MODIFY COLUMN
+
+	→ changes definition/type
+
+	CHANGE COLUMN
+
+	→ can change name + definition
+
+	D. DROP COLUMN => This removes coloumn from the table.
+	--------------
+	⚠️ This also removes the data stored in that column.
+
+	ALTER TABLE employee
+	DROP COLUMN phone;
+
+	E. Rename Table => Used to rename the table name.
+	---------------
+
+	ALTER TABLE employee
+	RENAME TO employees;
+
+
+
+🎯 Interview Answer
+--------------------
+"ALTER TABLE is a DDL command used to modify the structure of an existing table. We can use it to add, modify, rename, or drop columns and also rename the table."
+
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+DROP TABLE IF EXISTS
+====================
+used when we are not sure that the table is there or not ...if present then dropped (completely), if not present then no error 
+DROP TABLE IF EXISTS employee;
+
+____________________________________________________________________________________________________________________________________________________________
+
+TRUNCATE vs DELETE
+==================
+"TRUNCATE removes all rows from a table while keeping the table structure intact. Unlike DROP, the table still exists after truncation. Unlike DELETE, TRUNCATE cannot be used with a WHERE condition."
+
+____________________________________________________________________________________________________________________________________________________________
+
+DROP:
+→ Remove table + structure + data
+
+TRUNCATE:
+→ Remove all rows, keep structure
+
+DELETE:
+→ Remove selected/all rows
+→ WHERE possible
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+
+
+
+

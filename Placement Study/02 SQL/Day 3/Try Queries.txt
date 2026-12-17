@@ -1,0 +1,101 @@
+1 => Create employee table
+
+CREATE TABLE emp(id INT PRIMARY KEY, name VARCHAR(50), department VARCHAR(50), salary DECIMAL(10,2), city VARCHAR(50));
+
+2 => Insert three employees in one query.
+
+INSERT INTO emp
+(id, name, department, salary, city)
+VALUES
+(1,'Raj','IT',2000,'Indore'),
+(2,'Rohit','CS',3000,'Dewas'),
+(3,'Mohit','IT',4000,'Sanawad')
+;
+
+3 => Update employee ID 2 salary to 60000.
+
+UPDATE emp 
+SET salary=60000
+WHERE id=2;
+
+4 => Update employee ID 3 city to Indore.
+
+UPDATE emp
+SET city='Indore'
+WHERE id=3;
+
+5 => Delete employee ID 4.
+
+DELETE FROM emp
+WHERE id=4;
+
+
+6 => Increase salary of all IT employees to 70000.
+
+UPDATE emp
+SET salary=70000
+WHERE department='IT';
+
+7 => Delete all employees from the Sales department.
+
+DELETE FROM emp
+WHERE department='Sales';
+
+8 => Update both salary and city of one employee.
+
+UPDATE emp
+SET salary=80000,
+	city='Bhopal'
+WHERE id=2;
+
+
+9 => Try an UPDATE without WHERE
+
+UPDATE emp
+SET department='CS';
+
+Note : it will affect all rows
+
+10 => Try a DELETE without WHERE
+
+DELETE FROM emp;
+
+Note : it will delete all the rows from the table.
+
+
+10 => What happens if WHERE id = 999 matches nothing?
+
+the query will execute but wont affect any row
+
+
+11 => Why is WHERE important?
+
+Without WHERE delete and update will executes on all the table 
+
+
+12 => What is the difference between NULL and 0?
+
+NULL means nothing while 0 means 0 
+example salary = NULL
+ means salary not defined 
+whereas salary = 0
+means the salary is 0 rupees
+
+
+13 => What is the difference between DELETE, TRUNCATE, and DROP?
+
+DELETE :- delete selected rows, if don't use where then all rows deleted
+TRUNCATE :- makes the table empty ;; structure still there 
+DROP :- Delete the entire table with structure
+
+
+14 => Why would you run a SELECT before a critical UPDATE or DELETE?
+
+To get the idea which and how many rows are going to affect 
+
+
+
+
+
+
+

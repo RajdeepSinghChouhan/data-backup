@@ -1,0 +1,105 @@
+PART 3 — STRINGS 🔴🔴🔴
+========================
+String is a class in Java used to represent a sequence of characters.
+String name = "Rajdeep";
+Important:
+String is a class, not a primitive data type.
+
+21. Is String mutable or immutable?
+==================================
+Immutable.
+Once a String object is created, its contents cannot be changed.
+if we make changes new object is created.
+
+String s = "Java";
+s.concat(" Developer");
+System.out.println(s);//Java
+
+Correct:
+s = s.concat(" Developer");
+
+Now:
+Java Developer
+
+
+22. What does immutable mean?
+=============================
+Interview answer
+An immutable object is an object whose state cannot be changed after it is created. In Java, String objects are immutable, so operations that appear to modify a String actually create a new String object.
+
+
+
+23. Why is String immutable?
+============================
+Strong interview answer
+
+String is immutable mainly because it provides safe sharing through the String pool, improves security, makes String objects inherently thread-safe, and allows reliable use as keys in hash-based collections.
+
+
+
+24. What is the String Pool?
+============================
+The String Pool is a special area associated with the JVM heap where Java maintains shared String literals.
+
+String a = "Java";
+String b = "Java";
+a ──┐
+     ├──> "Java"
+b ──┘
+a == b//true
+
+
+
+25. What happens here?
+=====================
+
+String a = "Java";
+String b = "Java";
+String c = new String("Java");
+
+a and b points to same value "Java" in spring pool
+String c = new String("Java");
+This explicitly creates a new String object.
+
+Therefore,
+a == c
+→ false
+
+But:
+a.equals(c)
+→ true
+
+
+26. == vs equals() for Strings
+==============================
+==
+Checks whether two references point to the same object.
+
+equals()
+Checks whether two Strings have the same content.
+
+Example:
+String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);
+System.out.println(a.equals(b));
+
+Output:
+false
+true
+
+Interview answer
+For Strings, == compares object references, while equals() compares String contents.
+
+
+27. What is equalsIgnoreCase()?
+===============================
+It compares String content without considering uppercase/lowercase differences.
+
+String a = "Java";
+String b = "JAVA";
+
+System.out.println(a.equalsIgnoreCase(b));
+Output:
+true

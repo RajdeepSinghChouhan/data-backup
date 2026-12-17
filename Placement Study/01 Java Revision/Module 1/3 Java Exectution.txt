@@ -1,0 +1,167 @@
+PART 3 — HOW JAVA CODE EXECUTES
+===============================
+
+Step 1 — Write source code 
+==========================
+Demo.java = This is human-readable Java source code.
+
+Step 2 — Compilation
+=====================
+Run: javac Demo.java
+The Java compiler convert demo.java to Demo.class 
+The .class contains bytecode.
+
+Step 3 — JVM starts
+===================
+Run: java Demo
+
+
+The JVM starts
+
+Step 4 — Class Loading
+======================
+The Class Loader loads the .class file into the JVM.
+
+Step 5 — Linking
+=================
+The loaded class is linked.
+
+Important conceptual phases:
+
+1-Verification
+2-Preparation
+3-Resolution
+
+
+Verification = "Is this bytecode valid and safe to execute?"
+Preparation = Allocates memory for class/static fields and gives them initial default values as part of class preparation.
+Resolution = Converts symbolic references into direct references when required; resolution can be lazy depending on the implementation.
+
+
+Step 6 — Initialization
+=======================
+Static initialization is performed. example :- static int x = 10;
+
+
+Step 7 — Runtime Data Areas
+===========================
+Now JVM uses runtime memory areas.
+
+JVM
+│
+├── Heap
+├── Java Stacks
+├── Method Area 
+├── PC Register
+└── Native Method Stacks
+
+
+Step 8 — Execution Engine
+=========================
+The JVM executes bytecode.
+Main concepts:
+
+Execution Engine
+│
+├── Interpreter
+├── JIT Compiler
+└── Garbage Collection support
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+#Interpreter
+============== 
+The interpreter is an translator which executes bytecode instructions line by line.
+
+Think: It reads a single line of code, translates it, and executes it immediately before moving to the next line. It does not create a separate executable file.
+
+"Read instruction → execute instruction → read next."
+
+Easy to start, but repeatedly interpreting frequently executed code isn't the most efficient approach.
+
+
+#JIT Compiler
+=============
+JIT = Just-In-Time Compiler
+
+It identifies frequently executed code and compiles it into native machine code during runtime. and that machine code (compiled by JIT) is executed by CPU.
+
+Interview Answer
+================
+"The interpreter executes bytecode instructions, while the JIT compiler improves performance by compiling frequently executed bytecode into native machine code at runtime. This allows the JVM to optimize hot code based on actual runtime behavior."
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+20. What is Garbage Collector?
+==============================
+
+Java automatically manages memory for objects that are no longer reachable.
+"When an object is no longer reachable, it becomes eligible for garbage collection. The JVM's garbage collector can reclaim its memory, but the exact timing is determined by the JVM."
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+PART 5 — JVM MEMORY / RUNTIME AREAS
+====================================
+
+21. Heap
+========
+
+The heap is the runtime area from which memory for objects and arrays is allocated.
+
+"Heap is used to store or allocate the memory for objects and arrays at runtime"
+
+for objects and arrays and dynamically created data structures 
+
+NOTE::::::::::
+
+object heap me rahega but uska refernce stack me jayega 
+like list<integer> list = new arraylist();
+yaha list = stack 
+new ArrayList = heap
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+22. Stack
+=========
+Each Java thread has its own JVM stack.
+Example:
+
+main()
+ ↓
+calculate()
+ ↓
+add()
+
+Conceptually:
+
+Thread Stack
+
+┌───────────────┐
+│ add() frame   │
+├───────────────┤
+│ calculate()   │
+├───────────────┤
+│ main() frame  │
+└───────────────┘
+
+When methods are called, stack frames are created.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+23. Heap vs Stack
+=================
+
+Extremely important.
+
+Heap					Stack
+Shared among JVM threads		Each thread has its own
+Objects/arrays				Method frames
+Garbage collection involved		Frames removed as methods complete
+Larger application data			Method execution data
+new objects associated here		Local variables/operands are represented in frames
+Interview answer:
+
+"The heap is shared across threads and is primarily used for dynamically allocated objects and arrays, while each thread has its own JVM stack containing frames for method execution. The heap is managed by garbage collection, whereas stack frames are created and removed as methods are invoked and completed."
+
+

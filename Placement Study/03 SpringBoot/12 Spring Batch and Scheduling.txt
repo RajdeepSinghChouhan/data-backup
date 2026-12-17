@@ -1,0 +1,177 @@
+
+================
+Spring Batch 
+================
+
+=> Spring Batch is a lightweight and powerful framework for processing large volumes of data.
+
+=> It is robust framework designed for building batch processing applications in Java.
+
+==========================
+What is Batch Processing?
+==========================
+
+=> Batch processing involves executing a series of automated jobs, it involves:
+
+	1) Reading large volumes of data
+
+	2) Processing data in chunks
+
+	3) Writing processed data somewhere (ex: file, database etc..)
+
+======================================
+Batch Processing Real-time Usecases
+======================================	
+
+1) Sending Bulk Msg and Bulk Email to Customers
+
+2) Sending salaries to all employees in a company
+
+3) Prepare and Send Bank Account Statement to Account Holders
+
+4) Sending bill payment reminder to credit card holders
+
+5) Sending Insurance or Medical Plan Renewal Reminders
+
+6) Read Millions of records from File then process it and store in database.
+
+
+====================================
+Spring Batch Framework Key Concepts
+====================================
+
+1) ItemReader
+
+2) ItemProcessor
+
+3) ItemWriter
+
+
+ItemReader : It is used to read data from the source 
+
+ItemProcessor : It is used to process the data
+
+ItemWriter : It is used to write the data to destination
+
+Step : It represents sequence of our batch execution (reader + processor + writer)
+
+Job : It is used to represent set of steps for batch processing
+
+Job Launcher : It is used to start the job execution.
+
+@@@@@@@ Spring Batch Example : https://spring.io/guides/gs/batch-processing
+
+=============================
+What is Spring Scheduling ?
+=============================
+
+=> Spring scheduling is a feature provided by the Spring Framework that allows you to schedule tasks or method to be executed at specific time intervals.
+
+Ex : 
+
+	** execute m1 ( ) method daily at 9:00 AM
+
+	** execute m2 ( ) method every monday @11:00 AM
+
+	** execute m3 ( ) method every Saturday @8:00 PM
+
+=> It provides a convenient way to automate repetitive tasks, background processing, or any other operations that need to be executed periodically.
+
+Spring scheduling is typically used in applications where you need to perform tasks at regular intervals, such as:
+
+1) Generating reports or performing data backups at specific times.
+
+2) Sending periodic notifications or reminders.
+
+3) Updating cache or performing data sync.
+
+4) Running Batch Jobs (hourly / daily / weekly / monthly / yearly)
+
+
+==========================================================
+How to implement Scheduling in Spring Based Application ?
+==========================================================
+
+=> By using @EnableScheduling and @Scheduled annotation we can implement scheduling in our spring application.
+
+
+@Scheduled(fixedRate=1000)
+public void m1(){
+	
+	// logic to generate report and send in email
+}
+
+fixedRate : This attribute specifies the interval between the start times of consecutive task executions. It means that the task will be executed at a fixed rate, regardless of the duration of the previous task execution.
+
+
+fixedDelay : This attribute specifies the delay between the completion of the previous task execution and the start of the next execution. It means that the task will be executed with a fixed delay after the completion of the previous execution.
+
+
+===========================
+What is cron expression ?
+===========================
+
+=> Cron expression is used to define scheduling patterns for our tasks.
+
+=> Cron expression provide a flexible and powerful way to specify the timing of task executions.
+
+=> A cron expression consists of six fields, representing different aspects of the schedule. The fields are separated by spaces:
+
+
+	Spring CRON Syntax : sec min hour day month weekday [YEAR]
+
+Position-1 : seconds (0 - 59)
+
+Position-2 : Minutes (0 - 59)
+
+Position-3 : Hours (0 - 23)
+
+Position-4 : Day of month (1 - 31)
+
+Position-5 : Month( 1 - 12 or JAN-DEC)
+
+Position-6 : Day of week (0 - 6 or SUN - SAT) (0 = sunday)
+
+Position-7 : Year (empty, or 1970-2099) (optional)	
+
+=========================================================
+
+Every Second : * * * * * *
+
+Every Minute : 0 0/1 * * * * (or) 0 * * * * * 
+
+Every Hour : 0 0 * * * * (Ex: 9:00 AM, 10:00 AM, 11:00 AM....)
+
+Every Day 9:00 AM : 0 0 9 * * *
+
+Every Day 11:30 AM : 0 30 11 * * *
+
+Every Monday 9:00 AM : 0 0 9 * * MON
+
+Every Mon to Fri 11:00 AM : 0 0 11 * * MON-FRI
+
+Dec 31st 12:00 AM : 0 0 0 31 12 *
+
+========================================================
+
+@Service
+public class SchedulingDemoService {
+
+	@Scheduled(fixedRate = 1000)
+	public void m1() {
+		System.out.println("m1() called...");
+	}
+
+	@Scheduled(fixedDelay = 1000)
+	public void m2() {
+		System.out.println("m1() called...");
+	}
+
+	@Scheduled(cron = "0 0 9 * * MON-FRI")
+	public void m3() {
+		System.out.println("m1() called...");
+	}
+
+}
+
+===========================================================

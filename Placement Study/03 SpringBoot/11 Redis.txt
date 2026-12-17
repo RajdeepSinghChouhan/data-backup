@@ -1,0 +1,205 @@
+
+================
+What is Cache 
+================
+
+=> Every application contains two types of tables in database.
+
+	1) Transactional Tables
+
+	2) Non-Transactional tables
+
+=> If our application is performing DML operations on the table then those tables are called as Tx tables.
+
+	ex: users_tbl, product_tbl, book_tbl, employee_tbl, address_tbl
+
+=> If our application is performing only DQL (Select) operations on the table then those tables are called as Non-Tx tables. These are also called as static tables.
+
+	ex: countries_tbl		
+
+=> It is not recommended to read static data from DB table everytime. Because DB call is costly operation which will reduce performance of the application.		
+
+	(driver loading + connection + query execution + data process + close connection)
+
+
+Note: To improve performance of the application we need to maintain cache.		
+
+=> A cache is a storage layer that temporarily holds frequently accessed data for faster retrieval.
+
+@@@@ Cache is like a quick-access memory that stores recently used information so it can be reused faster next time. @@@
+
+> It helps reduce the time and resources needed to fetch that data from the original source (like a database, API, or file system).	
+
+
+=> Cache we can implement in 2 ways
+
+		1) Local Cache
+
+		2) Distributed cache
+
+
+======================
+What is Local Cache ?
+======================			
+
+=> Local cache is stored within the application instance (in-memory).
+
+=> It is fast because data is kept in the same JVM / process.
+
+** Benefits of Local Cache **
+
+	-- Data Store in with in application memory
+
+	-- Performance is faster (no network calls)
+
+	-- Each instance maintains its own copy of data
+
+	-- Good for single node applications
+
+
+** Limitations of Local Cache **
+
+	-- Not shared multiple instances
+
+	-- Data is lost when we restart the app
+
+	-- Causes cache inconsistency in multi-instance deployments
+
+
+** Examples of Local Cache **
+
+	-- ConcurrentHashMap
+	-- EHCache		
+
+
+============================
+What is Distributed Cache ?	
+============================	
+
+=> Distributed cache is stored outside of the application, usually in a separate server or cluster.
+
+** Benefits **
+
+	-- shared across all application instances
+
+	-- consistent data across all microservices
+
+	-- Data is preserved even if application restarts
+
+	-- Suitable for cloud, microservices and applications with scaling
+
+
+** Limitations **
+
+	-- Slightly slower than local cache (network calls)
+
+	-- Requires Additional Infrastructure
+
+	-- Maintenence is required
+
+
+** Examples **
+
+	-- Redis
+	-- GemFire
+	-- HazleCast
+	-- InfiniSpan	
+
+
+=============================
+When to use which cache ?	
+=============================	
+
+==> Single server app ----------> Local cache is better
+
+==> Microservices -------------> Distributed cache is better	 
+
+==> App with multiple instances (scaling) ---------> Distributed cache is better
+
+==> Max Performance (ultra fast) -----------> Local cache is better
+
+==> Need shared state across instances --------> Distributed cache is better
+
+
+===============
+Redis Server
+===============
+
+=> Redis means Remote Dictionary Server.
+
+=> It is an open source in-memory data store.
+
+=> It is used as database, cache, message broker...
+
+=> The main purpose of REDIS Cache is used to improve performance of our application by simplifying read and write operations.
+
+=> Redis is known for its speed, flexibility, and ease of use.
+
+=> It is one stop solution when we want to perform quick read and write operations.
+
+==================================
+Redis Server Setup in Redis Cloud
+==================================
+
+=> Setup Redis DB Using Redis cloud
+
+	Login URL : https://cloud.redis.io/#/login
+
+	Note: Sign in with google
+
+
+=> Under free subscription, create redis db. After creating, note down below details
+
+	Redis Endpoint URL : redis-14835.c9.us-east-1-4.ec2.cloud.redislabs.com:14835
+
+	Redis Port : 14835
+
+	username : default
+
+	Password : zwm7Je0Mb5idI4ditBhXc
+
+Note: Our Redis Server is ready in cloud, now we can develop SpringBoot application to connect with Redis Server.	
+
+
+==================================
+SpringBoot with Redis Integration
+==================================
+
+@@@@ SpringBoot with Redis Server Integration Project :: https://github.com/ashokitschool/SpringBoot_Redis_Cloud_DB_App.git
+
+
+## Step-1 : Create springboot app with below dependencies
+
+		1) web-starter
+		2) starter-data-redis
+		3) jedis
+		4) devtools	
+
+<dependency>
+	<groupId>redis.clients</groupId>
+	<artifactId>jedis</artifactId>
+</dependency>
+
+## Step-2 :: Configure redis db server details in application.properties file			
+
+spring.data.redis.url=redis-14274.c14.us-east-1-3.ec2.redns.redis-cloud.com
+spring.data.redis.port=14274
+spring.data.redis.username=default
+spring.data.redis.password=mloJMznGT7DeTWisr8NCI32nHwkx8HKO
+
+
+## Step-3 :: Create RedisConfig class to establish connect with Redis Server
+
+## Step-4 :: Create Entity to represent data (@RedisHash)
+	
+## Step-5 :: Create Repository to perform CRUD operations
+
+## Step-6 :: Create REST Controller with HTTP methods
+
+## Step-7 :: Test the application from postman.	
+
+
+
+Spring Data
+     - jpa for db interaction
+     - redis for redis server interaction

@@ -1,0 +1,125 @@
+PART 1 — VARIABLES
+==================
+
+
+1. What is a variable?
+=====================
+
+"A variable is a named memory location used to store a value that can be changed during program execution. In Java, every variable has a data type, name, scope and lifetime."
+
+"Why do we need variables?"
+
+Variables allow us to store and manipulate data during program execution, we can give it a meaningful name and work with it.
+
+____________________________________________________________________________________________________________________________________________________________
+
+2. Types of Variables in Java
+=============================
+
+There are four commonly discussed types:
+
+Local variable
+Instance variable
+Static variable
+Parameter variable
+
+____________________________________________________________________________________________________________________________________________________________
+
+3. Local Variable
+=================
+
+A local variable is a variable declared inside a method, constructor, or block and also known as temporary variable, stack variable and automatic variable.
+
+Its scope and lifetime is limited to that particular method or block, 
+
+and for local variables JVM wont provide default values, compulsory we should perform initialization before we use it.
+
+They are stored on the stack.
+
+only accessed in the current method, block or constructor.
+____________________________________________________________________________________________________________________________________________________________
+
+4. Instance Variable
+====================
+
+An instance variable is a non-static variable declared inside a class but outside of any methods, constructors, and blocks and they are also known as object level variable or attributes.
+
+For every object a separate copy of instance variable is created. they are created at the time of object creation and destroyed at the same time of object destruction hence the scope of instance variable is exactly same as scope of objects.
+
+For Instance Variables it is not required to perform initialization JVM will always provide default values.
+
+They are stored on the heap as the part of object.
+
+Instance variables can be accessed directly from the instance area. But cannot be accessed directly from static area (static methods).But by using object reference we can access instance variable from static area.
+____________________________________________________________________________________________________________________________________________________________
+
+5. Static Variable
+==================
+A static variable is class level variable declared using static keyword inside a class but outside of any methods, constructors, and blocks and they are also know as class level variables or fields.
+
+For entire class only one copy of static variable is created and shared by every object of that class. they are created at the time of class loading and destroyed at the same time of class unloading hence the scope of static variable is exactly same as scope of .class file.
+
+For Static Variables it is not required to perform initialization JVM will always provide default value.
+
+They are stored on the Method area.
+
+Static variables can be accessed directly from Both instance area as well as from static area (static methods) using class name or object reference. But using class name is recommended.
+
+____________________________________________________________________________________________________________________________________________________________
+
+6. Parameter Variable
+=====================
+
+A parameter is a variable defined in a method or constructor declaration that receives a value when the method or constructor is called.
+
+____________________________________________________________________________________________________________________________________________________________
+
+7. Scope of Variables
+=====================
+What is scope?
+
+Scope defines the region of the program where a variable can be accessed.
+
+____________________________________________________________________________________________________________________________________________________________
+
+8. Lifetime of a Variable
+=========================
+
+Lifetime refers to how long a variable exists during program execution.
+For example, a local variable exists during execution of its method/block.
+whereas, A static field generally exists for the lifetime of the class's loaded runtime representation.
+
+____________________________________________________________________________________________________________________________________________________________
+
+9. Default Values
+
+This is a very common interview question.
+
+Instance/static fields get default values.
+
+Data type	Default
+byte		0
+short		0
+int		0
+long		0L
+float		0.0f
+double		0.0d
+char		'\u0000'
+Boolean		false
+Reference types	null
+
+Note :- Local Variables don't have default values
+____________________________________________________________________________________________________________________________________________________________
+
+10. Memory Location Concept
+===========================
+
+Local variable and Parameter variable are linked with the method -> and method execution uses Stack
+
+instance fields are associated with objects -> Objects are typically allocated on the heap
+
+and static fields are associated with the class ->  its lifetime is managed by the Java Virtual Machine (JVM) via Class Loading and Class Unloading.
+
+____________________________________________________________________________________________________________________________________________________________
+
+

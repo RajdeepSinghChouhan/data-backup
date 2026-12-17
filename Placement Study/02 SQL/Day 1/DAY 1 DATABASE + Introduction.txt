@@ -1,0 +1,119 @@
+1️⃣ What is a Database?
+======================
+
+"A database is an organized collection of data that is used to store, manage, retrieve and modify information efficiently. For example, in an e-commerce application, customer, product and order information can be stored in a database."
+
+2️⃣ What is DBMS?
+============
+
+"DBMS stands for Database Management System. It is software that allows us to create, store, manage, retrieve and manipulate data in a database. Examples include MySQL, Oracle and PostgreSQL."
+
+Think of it like this :- Imagine a library 
+Books = Data
+Library = Database
+
+Librarian/System managing books = DBMS
+
+DBMS
+= Database Management System
+= Software that manages databases
+
+3️⃣ What is RDBMS?
+=================
+RDBMS = Relational Database Management System
+It is a type of DBMS that stores data in the form of tables and establishes relationships between those tables.
+
+4️⃣ DBMS vs RDBMS
+=================
+"RDBMS is a type of DBMS that follows the relational model and stores data mainly in tables with relationships between them. Examples of RDBMS are MySQL, Oracle, PostgreSQL and SQL Server."
+
+DBMS → manages databases
+
+RDBMS → DBMS + relational model
+      → tables + relationships
+
+5️⃣ What is SQL? (only for RDBMS)
+=============
+"SQL stands for Structured Query Language. It is a standard language used to communicate with relational databases. We use SQL to create database objects and to insert, retrieve, update and delete data, as well as manage permissions and transactions."
+SQL
+= Structured Query Language
+= Language used to interact with RDBMS
+
+6️⃣ SQL vs MySQL
+================
+"SQL is a standard language used to interact with relational databases, whereas MySQL is a relational database management system that uses SQL to store, retrieve and manipulate data. So SQL is a language, while MySQL is database software."
+SQL   = Language
+MySQL = RDBMS
+SQL ≠ MySQL
+
+7️⃣ What is a Database? :- We already discussed this, but now understand it in the hierarchy.
+====================
+MySQL
+   ↓
+Database
+   ↓
+Tables
+   ↓
+Rows + Columns
+
+Database
+= Logical collection/container of related data
+
+8️⃣ What is a Table?
+=================
+A table is a database object used to store related data in rows and columns.
+TABLE
+= Collection of related data
+= Organized into rows + columns
+
+9️⃣ What is a Row?
+================
+A row represents one complete record or entry in a table.
+ROW
+= Record
+= One entry in a table
+Example : 1 | Raj | Dewas
+So, 1 row = 1 record
+
+🔟 What is a Column?
+=====================
+A column represents a particular attribute or property of the data.
+id | name | city
+name represents the user's name.
+city represents the user's city.
+COLUMN
+= Attribute / Field
+= Defines what type of information is stored
+
+1️⃣1️⃣ Primary Key
+================
+"A primary key is a column or combination of columns(only in junction table(many to many relationships)) that uniquely identifies each record in a table. It must contain unique and non-null values, and a table can have only one primary key constraint."
+
+PRIMARY KEY
+= Unique identification of each row
+= UNIQUE + NOT NULL
+= One PK constraint per table
+
+NOTE:- A table can have only one primary key constraint, although that key can consist of multiple columns.
+This is called a composite primary key. (only in junction table(many to many relationships))
+
+1️⃣2️⃣ Foreign Key
+================
+A foreign key is a column or combination of columns that references a primary key in another table, establishing a relationship between tables.
+Why Foreign Keys?
+--------------------
+They help maintain referential integrity.
+A foreign key maintains referential integrity by enforcing rules that ensure data in a child table always points to valid, existing records in a parent table
+
+FOREIGN KEY
+= Creates relationship between tables
+= References key in another table
+= Maintains referential integrity
+
+1️⃣3️⃣ What is Schema?
+=====================
+
+A schema describes the structure/organization of database objects such as tables, columns, relationships, constraints, views, etc.
+
+
+

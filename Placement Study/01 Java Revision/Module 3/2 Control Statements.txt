@@ -1,0 +1,139 @@
+PART 2 — CONDITIONAL STATEMENTS
+===============================
+What is a conditional statement?
+
+A conditional statement allows a program to execute different blocks of code depending on whether a condition is true or false.
+
+____________________________________________________________________________________________________________________________________________________________
+
+	if
+====================
+if (condition) {
+    // code
+}
+Example:
+if (age >= 18) {
+    System.out.println("Eligible");
+}
+
+If condition is true, body executes.
+
+____________________________________________________________________________________________________________________________________________________________
+
+	if-else
+====================
+if (condition) {
+    
+} else {
+    
+}
+
+Example:
+if (marks >= 40) {
+    System.out.println("Pass");
+} else {
+    System.out.println("Fail");
+}
+
+____________________________________________________________________________________________________________________________________________________________
+
+	else-if
+======================
+
+Used when there are multiple conditions.
+
+if (marks >= 90) {
+    System.out.println("A");
+} else if (marks >= 75) {
+    System.out.println("B");
+} else if (marks >= 60) {
+    System.out.println("C");
+} else {
+    System.out.println("D");
+}
+
+Java checks conditions from top to bottom.
+
+Once one condition becomes true, its block executes and the remaining chain is skipped.
+
+____________________________________________________________________________________________________________________________________________________________
+
+	Nested if
+=======================
+An if inside another if.
+
+if (age >= 18) {
+    if (hasLicense) {
+        System.out.println("Can drive");
+    }
+}
+
+Difference
+else-if:
+Multiple alternative conditions.
+
+Nested if:
+One condition is checked inside another condition.
+
+____________________________________________________________________________________________________________________________________________________________
+
+	Switch
+====================
+Useful when one expression is compared against multiple possible values.
+
+Example:
+
+int day = 2;
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    case 2:
+        System.out.println("Tuesday");
+        break;
+
+    default:
+        System.out.println("Invalid");
+}
+
+Why is break used in traditional switch?
+------------------------------------------
+Without break, execution can continue into the following cases.
+Example:
+int x = 1;
+switch (x) {
+    case 1:
+        System.out.println("One");
+
+    case 2:
+        System.out.println("Two");
+
+    case 3:
+        System.out.println("Three");
+}
+
+One
+Two
+Three
+
+This is called fall-through.
+With break, execution exits the switch.
+
+What is default?
+----------------
+default executes when none of the cases match.
+
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    default:
+        System.out.println("Invalid day");
+}
+
+default is optional.
+
+____________________________________________________________________________________________________________________________________________________________

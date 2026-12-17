@@ -1,0 +1,587 @@
+
+=====================================
+Software Application Architecture
+=====================================
+
+1) Frontend : User Interface (UI)
+
+2) Backend : Business logic
+
+3) Database : Storage
+
+
+=============================
+Tech Stack of Application
+=============================
+
+Frontend : Angular 18v
+
+Backend : Java 17v
+
+Database : MySQL
+
+Note: If we want to run our application code, then we need to setup all required dependencies/softwares in the machine.
+
+Note: dependencies nothing but the softwares which are required to run our application.
+
+
+==========================
+Application Environments
+==========================
+
+=> In realtime we will use several environments to test our application..
+
+1) DEV => 10 Machines
+
+2) SIT => 20 Machines
+
+3) UAT => 50 Machines
+
+4) PILOT => 100 Machines
+
+5) PROD => 200 Machines
+
+=> DEV env used by developers for code integration testing.
+
+=> SIT env used by Testers for system integration testing.
+
+=> UAT env used by client side team for acceptance testing (Go or No Go)
+
+=> Pilot env used for pre-production testing
+
+=> Prod env used for live deployment (end users can access our app)
+
+
+=> We need to install all required softwares (dependencies) to run our application
+
+Note: We need to setup dependencies in all environments to run our application.
+
+Note: There is a chance of doing mistakes in dependencies installation process (version compatability issues can occur)
+
+
+=====================
+Life without Docker
+=====================
+
+### (1) "It works on my machine" problems"
+
+- Developers would build and test apps on their laptops.
+
+- When they move the app to servers, it often breaks because of differences in OS, libraries, versions, configurations, etc.
+
+Without Docker, teams would spend hours or days debugging these environment differences.
+
+
+### (2) Complex Software Installations
+
+- installing something like a database (e.g., PostgreSQL) required manually:
+
+		- download right version of s/w
+		- install dependencies
+		- configure services properly
+
+
+***************** To resolve above probelms we can use Docker ******************
+
+
+==================
+What is Docker ?
+==================
+
+=> Docker is a free & open source software
+
+=> Docker is used for containerization
+
+	Container = Execute application as a package (code + required s/w)
+
+=> With the help of docker, we can run our application in any machine very easily.
+
+=> Docker will take care of dependencies installation required for app execution.	
+
+=> We can make our application portable using Docker.
+
+
+=====================
+Docker Architecture
+=====================
+
+1) Dockerfile
+
+2) Docker Image
+
+3) Docker Registry
+
+4) Docker Container
+
+=> Dockerfile is used to specify where is our app-code and what dependencies (softwares) are required for our application execution.
+
+=> Docker Image is a package which contains (app_code + required softwares)
+
+Note: Dockerfile is required to build docker image.
+
+=> Docker Registry is used to store Docker Images.
+
+Note: When we run docker image then Docker container will be created. Docker container is a linux virtual machine.
+
+=> Docker Container is used to run our application.
+
+Note: Using one docker image we can create multiple containers.
+
+
+==========================
+Docker Setup in Linux VM
+==========================
+
+@@ Git repo for steps : https://github.com/ashokitschool/DevOps-Documents/blob/main/02-Docker-Setup.md
+
+=================
+Docker Commands
+=================
+
+## docker images : To display docker images available in our system.
+
+## docker pull : To download docker image from docker hub
+
+	$ docker pull <image-name/image-id>
+
+## docker run : To create docker container based on docker image	
+
+	$ docker run <image-name/image-id>
+
+## docker ps : to display running docker containers
+
+## docker ps -a : To display running + stopped docker containers.
+
+## docker ps -q : To display running containers ids.
+
+## docker ps -a -f status=exited -q : To display stopped containers ids.
+
+## docker stop : To stop running container
+
+	$ docker stop <container-id>
+
+## docker rm : To delete stopped container
+
+	$ docker rm <container-id>
+
+## docker start : To start the containers which is in stopped state.
+
+	$ docker start <container-id>		
+
+## docker rmi : To delete docker image
+
+	$ docker rmi <image-name/image-id>	
+
+
+## docker logs : To display container logs
+
+	$ docker logs <container-id>	
+
+
+## docker system prune : delete stopped containers + un-used images
+
+	$ docker system prune -a
+
+
+=======================================================
+Running Real-world applications using docker images
+=======================================================	
+
+### public docker image name (java springboot app) : ashokit/spring-boot-rest-api
+
+
+$ docker pull ashokit/spring-boot-rest-api
+
+$ docker run ashokit/spring-boot-rest-api
+
+Note: If we run image like above we can't access our application directley. Because application is running inside container and we will try to access application url using our host machine browser.
+
+#### Host Machine and Container machine (where application runs) don't have any relation as of now.
+
+========================
+What is Port Mapping ?
+========================
+
+Note: By default, services running inside Docker containers are isolated and not accessible from outside.
+
+=> Docker port mapping is the process of linking container port to host machine port.
+
+=> It is used to allow external access to applications running inside the container.
+
+Syntax : docker run -p <host_port>:<container_port> image_name
+
+Note: host port and container port no need to be same.
+
+Ex : Ex: docker run -p host-port:container-port <image-name>
+
+$ docker run -p 9090:9090 ashokit/spring-boot-rest-api
+
+
+========================
+What is detached mode ?
+========================
+
+=> Detached mode in Docker means running a container in the background rather than attaching to its input/output in the terminal.
+
+=> When you run a container in detached mode, Docker starts it and then immediately gives you back control of the terminal. The container continues running in the background.
+
+	$ docker run -d -p host-port:container-port <image-name>
+
+
+### public docker image name (python app) : ashokit/python-flask-app
+
+$ docker run -d -p 5000:5000 ashokit/python-flask-app
+
+Note: Host port number we need to enable in ec2-vm security group inbound rules to allow the traffic.
+
+@@@ Python App URL : http://host-public-ip:host-port/
+
+
+=============
+Dockerfile
+=============
+
+=> Dockerfile contains set of instructions to build docker image.
+
+=> Inside Dockerfile we will specify below things
+
+	1) Where is application packaged file (jar or war)
+
+	2) Which softwares required to run the application
+
+	3) Application Execution Process
+
+=> To write dockerfile we will use below keywords
+
+	1) FROM
+	2) MAINTAINER
+	3) RUN
+	4) CMD
+	5) ENTRYPOINT
+	6) COPY
+	7) ADD
+	8) WORKDIR
+	9) EXPOSE	
+
+=====
+FROM
+=====
+
+=> It is used to specify base image required to run our application.
+
+Ex:
+
+FROM openjdk:17
+
+FROM mysql:8.5
+
+FROM node:19.5
+
+FROM python:3.3	
+
+============
+MAINTAINER
+============
+
+=> MAINTAINER is used to specify who is author of this Dockerfile.
+
+=> This is Optional in Dockerfile.
+
+Ex : MAINTAINER Ashok <ashok.b@oracle.com>
+
+=====
+RUN 
+=====
+
+=> RUN keyword is used to specify instructions (commands) to execute at the time of docker image creation.
+
+Ex:
+
+RUN 'git clone <repo-url>'
+
+RUN 'mvn clean package'
+
+Note: We can specify multiple RUN instructions in Dockerfile and all those will execute in sequential manner.
+
+========
+CMD
+========
+
+=> CMD keyword is used to specify instructions (commands) which are required to execute at the time of docker container creation.
+
+Note: CMD is used to run the application inside container.
+
+Ex:
+
+CMD 'java -jar app.jar'
+
+CMD 'python app.py'
+
+Note: If we write multiple CMD instructions in dockerfile, docker will execute only last CMD instruction.
+
+===========
+ENTRYPOINT
+===========
+
+=> It is used to execute instruction when container is getting created.
+
+Note: ENTRYPOINT is used as alternate for 'CMD' instructions.
+
+CMD "java -jar app.jar"
+
+ENTRYPOINT ["java" "-jar" "app.jar"]
+
+Note-1 :  CMD instructions we can override while creating docker container using command line args.
+
+Note-2 :  ENTRYPOINT instructions we can't override.
+
+=====
+COPY
+=====
+
+=> COPY instruction is used to copy the files from source to destination.
+
+Note: It is used to copy application code from host machine to container machine.
+
+Ex:
+
+COPY <source-path> <destination-path>
+
+COPY target/app.jar /usr/app/
+
+COPY target/webapp.war /usr/bin/tomcat/webapps/
+
+=====
+ADD
+=====
+
+=> ADD instruction is used to copy the files from source to destination.
+
+Ex : 
+
+ADD <source> <destination>
+
+ADD <URL> <destination>
+
+========
+WORKDIR
+========
+
+=> WORKDIR instruction is used to set / change working directory in container machine.
+
+Ex:
+
+COPY target/app.jar /usr/app/
+
+WORKDIR /usr/app/
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+========
+EXPOSE
+========
+
+=> EXPOSE instruction is used to specify application is running on which PORT number.
+
+Ex: 
+
+EXPOSE 8080
+
+Note: By using EXPOSE keyword we can't change application port number. It is just to provide information to the people who are reading our Dockerfile.
+
+Note: Specifing Expose keyword in Dockerfile is optional.
+
+=========================================
+Dockerizing Java Spring Boot Application
+=========================================
+
+=> Every JAVA SpringBoot application will be packaged as "jar" file only.
+
+Note: To package java application we will use 'Maven' as a build tool.
+
+=> To run spring boot application we need to execute jar file.
+
+	Syntax : java -jar <jar-file-name>
+
+Note: When we run springboot application jar file then springboot will start tomcat server with 8080 port number (embedded tomcat server).
+
+
+```
+FROM eclipse-temurin:17-jre
+
+MAINTAINER "Ashok Bollepalli <797979>"
+
+COPY target/spring-boot-docker-app.jar  /usr/app/
+
+WORKDIR /usr/app/
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "spring-boot-docker-app.jar"]
+
+```
+
+# How to create docker image
+
+Syntax : docker build -t <image-name>:<tag-name> .
+
+Example : docker build -t ashokit/sbapp:v1 .
+
+=================
+Lab Task
+=================
+
+## Step-1 : Clone git hub repo
+
+$ git clone https://github.com/ashokitschool/spring-boot-docker-app.git
+
+## Step-2 : Package the project 
+
+$ cd spring-boot-docker-app.git
+$ cd mvn clean package
+
+## Step-3 : Create Docker Image (Dockerfile already present in git repo)
+
+	$ docker build -t <docker-hub-acc-uname>/<image-name>:tagname .
+
+	$ docker images
+
+## Step-4 : Create Docker Container
+
+	$ docker run -d -p 8080:8080 <image-name>
+
+	$ docker ps
+
+	$ docker logs <container-id>
+
+=========================================
+how to push docker image to docker hub ?
+=========================================
+
+# login into your docker hub account
+
+$ docker login	
+
+Note: browser will open for authentication, enter your account credentials.	
+
+# push image to docker hub account
+
+$ docker push <docker-hub-acc-uname>/<image-name>:tagname
+
+===============
+Docker Compose
+===============
+
+=> Earlier ppl developed projects using Monolithic Architecture (everthing in single app)
+
+=> Now a days projects are developing based on Microservices architecture.
+
+=> Microservices means multiple backend apis will be avialable
+
+	Ex: 
+			hotels-api
+			flights-api
+			trains-api
+			cabs-api...
+
+=> For every API we need to create seperate container.
+
+Note: When we have multiple containers then management will become very difficult (create containers / stop containers / start containers)
+
+=> To overcome these problems we will use Docker Compose concept.
+
+=> Docker Compose is used to manage Multi - Container Based applications.
+
+=> In docker compose, using single command we can create / stop / start multiple containers at a time.
+
+===================================
+What is docker-compose.yml file ?
+===================================
+
+=> "docker-compose.yml" file is used to specify containers information.
+
+=> The default file name is "docker-compose.yml" (we can change it).
+
+=> "docker-compose.yml" file contains below 4 sections
+
+
+version : It represents compose yml version
+
+services : It represents containers information (image-name, port-mapping etc..)
+
+network : Represents docker network to run our containers
+
+volumes : Represents containers storage location
+
+
+=========================
+Docker Compose Example
+=========================
+
+---
+version: "3"
+
+services:
+
+ web:
+  image: nginx
+  container_name: my-nginx
+  ports:
+   - "8080:80"
+
+ db:
+  image: mysql
+  container_name: my-mysql
+  environment:
+   MYSQL_ROOT_PASSWORD: root
+   MYSQL_DATABASE: "ashokitdb"
+  ports:
+   - "4406:3306"
+   
+ redis:
+  image: redis
+  container_name: my-redis
+  ports:
+   - "6379:6379"  
+...
+
+
+$ docker-compose up -d
+
+$ docker ps
+
+$ docker logs <container-id>
+
+$ docker-comose stop
+
+$ docker-compose start
+
+$ docker-compose down
+
+============================
+
+---
+version: "3"
+
+services:
+
+ auth:
+  image: ashokit/auth-api
+  container_name: auth-api
+  ports:
+   - "8080:8080"
+
+ products:
+  image: ashokit/products-api
+  container_name: products-api
+  ports:
+   - "8081:8080"
+   
+ orders:
+  image: ashokit/orders-api
+  container_name: orders-api
+  ports:
+   - "8082:8080"
+...
+
+================================

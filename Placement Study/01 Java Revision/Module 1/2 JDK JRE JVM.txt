@@ -1,0 +1,45 @@
+12. what is JVM?
+================
+
+It is a runtime environment machine that loads, verifies, and executes Java bytecode (.class files) and provides a runtime environment. It acts as the bridge between your compiled code and the underlying operating system.
+---------------------------------------------------------------------------------------------------------------
+
+13. Is JVM platform independent?
+================================
+
+"Java is platform independent at the bytecode level, but the JVM itself is platform dependent because a JVM implementation must interact with the underlying operating system and hardware."
+---------------------------------------------------------------------------------------------------------------
+
+14. What is JRE?
+================
+The JRE (Java Runtime Environment) is a software package that provides the Java Virtual Machine (JVM), class libraries, and other supporting files needed to run Java programs, but it does not contain development tools like a compiler
+---------------------------------------------------------------------------------------------------------------
+
+15. What is JDK?
+================
+The JDK (Java Development Kit) is a software development kit used to write, compile, and build Java applications, containing the JRE, JVM, and developer tools like the compiler (javac)
+---------------------------------------------------------------------------------------------------------------
+
+17. What is javac?
+====================
+javac is the Java compiler.
+Suppose: you have a class Hello.java
+You run: javac Hello.java
+The compiler produces: Hello.class
+
+That .class contains JVM bytecode.
+
+18. What is java command?
+=========================
+java launches the Java application using the JVM.
+
+
+
+
+
+
+
+
+
+
+

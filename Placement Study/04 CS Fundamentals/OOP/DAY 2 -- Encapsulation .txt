@@ -1,0 +1,416 @@
+# OOP Day 2 — Encapsulation
+===========================
+
+This is an important Java interview topic. Focus especially on the difference between **encapsulation** and simply using getters/setters.
+
+____________________________________________________________________________________________________________________________________________________________
+
+## 1. Definition
+================
+
+Encapsulation is the OOP principle of bundling data and the methods that operate on that data into a class, while controlling how that data can be accessed or modified.
+
+In Java, encapsulation is commonly achieved using:
+
+* private fields
+* public or controlled methods
+* getters/setters when appropriate
+
+### Simple idea
+
+Object's internal data
+        ↓
+   private fields
+        ↓
+ Controlled methods
+        ↓
+ Outside code
+
+
+So:
+
+> Encapsulation = controlled access to an object's internal state.
+
+
+____________________________________________________________________________________________________________________________________________________________
+
+## 2. Why?
+=========
+
+### Without encapsulation
+-------------------------
+
+class BankAccount {
+    public double balance;
+}
+
+Anyone can do:
+account.balance = -50000;
+
+There is no control.
+
+### With encapsulation
+----------------------
+
+class BankAccount {
+
+    private double balance;
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+}
+
+
+Now outside code cannot directly change `balance`.
+
+account.deposit(5000);
+
+The class controls **how its state changes**.
+
+### Main reasons
+----------------
+
+1. **Protect data**
+2. **Control modifications**
+3. **Maintain validation rules**
+4. **Reduce unwanted dependencies**
+5. **Make code easier to maintain**
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 3. Types
+==========
+
+There aren't really different **types of encapsulation in Java**.
+For interviews, understand the common ways encapsulation is implemented:
+
+### 1. Private fields + getters/setters
+---------------------------------------
+
+private String name;
+
+public String getName() {
+    return name;
+}
+
+public void setName(String name) {
+    this.name = name;
+}
+
+### 2. Private fields + controlled methods
+------------------------------------------
+
+Often better when validation/business rules are required:
+
+private double balance;
+
+public void deposit(double amount) {
+    if (amount > 0) {
+        balance += amount;
+    }
+}
+
+### Important
+-------------
+
+**Encapsulation does NOT mean every private field must have a getter and setter.**
+
+Sometimes you should have:
+
+private double balance;
+
+with:
+
+public void deposit(...)
+public void withdraw(...)
+
+but **no `setBalance()`**.
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 4. Java Example
+=================
+
+class BankAccount {
+
+    private double balance;
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        }
+    }
+}
+
+Usage:
+
+BankAccount account = new BankAccount();
+
+account.deposit(5000);
+account.withdraw(1000);
+
+System.out.println(account.getBalance());
+
+But this is **not allowed**:
+account.balance = -10000;
+
+because `balance` is `private`.
+
+
+
+### Notice something important
+------------------------------
+
+We didn't create:
+
+setBalance()
+
+because allowing arbitrary balance changes would defeat the purpose of controlling the state.
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 5. Real-World Example
+=======================
+
+### ATM / Bank Account
+
+Think about your bank account.
+
+You cannot simply tell the bank:
+
+> "Set my balance to ₹1,00,000."
+
+Instead, you perform controlled operations:
+
+* Deposit money
+* Withdraw money
+* Transfer money
+
+The bank system validates these operations.
+
+Similarly:
+
+BankAccount
+│
+├── private balance
+│
+├── deposit()
+├── withdraw()
+└── getBalance()
+
+The internal balance is protected, while controlled operations are exposed.
+
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 6. Project Connection
+=======================
+
+In your **Spring Boot Smart Service Finder** project, entity classes can have private fields:
+
+@Entity
+public class User {
+
+    private Long id;
+    private String email;
+    private String password;
+    private String role;
+}
+
+Other classes should not freely modify these fields.
+
+You can expose controlled methods:
+
+public void updateEmail(String email) {
+    // validation
+    this.email = email;
+}
+
+Or use getters/setters where appropriate:
+
+public String getEmail() {
+    return email;
+}
+
+
+### Interview connection
+------------------------
+
+You can say:
+
+> "In my Spring Boot project, entity fields are kept private and accessed through methods rather than allowing direct access. This provides controlled access to the object's state and allows validation or business rules to be applied when the state changes."
+
+**Important:** Spring/JPA may use getters/setters depending on how your entity is configured, but the OOP principle remains **controlled access to state**.
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 7. Difference / Comparison
+============================
+
+## Encapsulation vs Data Hiding
+
+| Encapsulation                               | Data Hiding                                |
+| ------------------------------------------- | ------------------------------------------ |
+| Bundles data + methods together             | Restricts direct access to internal data   |
+| Broader OOP concept                         | More focused on preventing unwanted access |
+| Achieved through classes and access control | Commonly achieved using `private`          |
+| Focuses on controlled access                | Focuses on hiding implementation/state     |
+
+### Encapsulation vs Getters/Setters
+
+| Encapsulation                   | Getters/Setters                               |
+| ------------------------------- | --------------------------------------------- |
+| OOP principle                   | Technique used to implement controlled access |
+| Controls object state           | Provides access to fields                     |
+| Doesn't require getters/setters | May or may not provide real encapsulation     |
+| Can use business methods        | Often simple read/write methods               |
+
+
+
+
+### Very important interview statement
+--------------------------------------
+
+> **Getters and setters are a tool for encapsulation, not the definition of encapsulation.**
+
+For example:
+
+private int age;
+
+public void setAge(int age) {
+    this.age = age;
+}
+
+If there is no validation, you may still expose too much control.
+
+Better:
+
+public void setAge(int age) {
+    if (age >= 0) {
+        this.age = age;
+    }
+}
+
+Or expose a more meaningful operation depending on the domain.
+
+
+____________________________________________________________________________________________________________________________________________________________
+
+# 8. Common Interview Questions
+===============================
+
+### Q1. What is encapsulation?
+
+Encapsulation is the OOP principle of bundling data and methods together and controlling access to the object's internal state.
+
+### Q2. How is encapsulation achieved in Java?
+
+Primarily using:
+
+* Classes
+* private fields
+* Access modifiers
+* Public/protected methods
+* Getters/setters where appropriate
+* Controlled business methods
+
+
+### Q3. Is encapsulation the same as data hiding?
+
+**No.**
+
+Data hiding focuses on restricting access to internal data, while encapsulation is the broader concept of combining data and behavior and controlling access to that state.
+
+
+### Q4. Why should fields generally be private?
+
+Because it prevents external code from directly modifying the object's state.
+
+It allows the class to:
+
+* validate input
+* protect invariants
+* change internal implementation later
+* control how state is accessed
+
+### Q5. Does encapsulation require getters and setters?
+
+**No.**
+
+Getters/setters are only one way to provide controlled access.
+
+
+### Q6. Why shouldn't we always create setters?
+
+Because a setter may allow invalid or unwanted state changes.
+
+For example:
+
+public void setBalance(double balance)
+
+would allow arbitrary balance modification.
+
+A better design could be:
+
+deposit()
+withdraw()
+
+### Q7. What is the role of `private` in encapsulation?
+
+`private` prevents direct access to a field from outside the class.
+
+private double balance;
+
+Only the class itself can directly access it.
+
+### Q8. What are the benefits of encapsulation?
+
+Remember:
+
+**P-C-M-S**
+
+* **P** — Protection of data
+* **C** — Controlled access
+* **M** — Maintainability
+* **S** — Security/validation of state
+
+
+# 9. Your 60-Second Answer
+
+> "Encapsulation is an OOP principle where we bundle data and the methods that operate on that data inside a class and control access to the object's internal state. In Java, it is commonly implemented using private fields and controlled public methods such as getters, setters, or business methods. We use encapsulation to prevent direct modification of data, apply validation, and make the code easier to maintain. For example, in a BankAccount class, balance can be private and users can modify it only through deposit or withdraw methods. In my Spring Boot project, entity fields are kept private and accessed through controlled methods, which helps protect the object's state and maintain business rules."**
+
+
+### 🔑 Day 2 interview takeaway
+
+Remember these **3 lines**:
+
+Encapsulation ≠ getters/setters
+Encapsulation = controlled access to object state 
+private + controlled methods = common Java implementation
+
+And one especially important interview example:
+
+private double balance;
+
+// Better than setBalance()
+public void deposit(double amount) {	
+    if (amount > 0) {
+        balance += amount;
+    }
+}
+
+
+That demonstrates **real encapsulation**, not just "I used getters and setters."

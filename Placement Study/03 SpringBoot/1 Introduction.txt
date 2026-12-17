@@ -1,0 +1,585 @@
+ ===========================
+JAVA Frameworks Program
+===========================
+
+1) Who is trainer
+
+2) Pre-Requisites
+
+3) Course RoadMap
+
+4) Course Details
+
+5) Q & A
+
+
+=========
+Trainer
+=========
+
+Mr. Ashok
+
+IT Exp : 13+ Years
+
+Training Exp : 10+ Years
+
+Ashok IT started in the year of 2020
+
+===============
+Pre-Requisites
+===============
+
+1) Core JAVA
+
+2) JDBC
+
+3) SQL (Oracle / MySQL)
+
+4) Web Development (Basics)
+
+===============
+Course RoadMap
+===============
+
+Module-1 : Spring Framework (Core)
+
+Module-2 : Spring Boot
+
+Module-3 : Data JPA
+
+Module-4 : Mongo DB (NoSQL) 
+
+Module-5 : Microservices
+
+Module-6 : Spring Security
+
+Module-7 : Spring AI
+
+Module-8 : JavaScript + React JS
+
+Module-9 : Real-Time Project
+
+Module-10 : AWS Cloud Services
+
+Module-11 : DevOps Tools (20+)
+
+Module-12 : Interview Guidance
+
+===============
+Course Details
+===============
+
+Name : JAVA Frameworks Package Program
+
+Duration : 4 - 5 Months (Daily 2 classes)
+
+Course Fee : 25,000 INR only (package)
+
+** If you take below courses seperatley then below are the course prices
+
+	Spring Boot Microservices : 10,000 INR
+
+	Java Real-Time Project : 12,000 INR
+
+	React JS : 10,000 INR
+
+	Linux and AWS : 5000 INR
+
+
+Class Timings : 
+
+	** Linux + AWS + DevOps Tools + Project Development : 6:30 AM IST to 7:30 AM IST
+
+	** Spring Boot + Microservices : 7:30 AM IST to 8:30 AM IST
+
+
+** Lifetime Ashok IT LMS access
+
+** Softcopy Materials
+
+** Daily backup videos (1 year validity after course completion)
+
+
+**** Note : With same zoom link you can attend next 3 classes for free of cost.******
+
+
+1) Spring Core
+2) Spring Boot
+3) Data JPA
+4) Microservices
+5) Spring Security
+6) Spring AI
+7) Mongo DB
+8) React JS
+9) Linux Basics
+10) AWS Cloud Services
+11) DevOps Tools (20+)
+12) Live Project
+
+==========
+Core Java
+==========
+
+=> Core java means JSE (JAVA standard edition)
+
+=> Core Java is base to become java developer
+
+=> In core java, java language fundamental concepts will be available
+
+			- data types
+			- variables
+			- arrays
+			- strings
+			- oops
+			- generics
+			- collections
+			- i/o operations
+			- exceptions
+			- threads
+			- lambdas
+			- stream api
+			- sealed classes
+			- annotations
+
+-> Using core java we can develop standalone apps (CLI and GUI apps) 
+
+	Ex: Calc, notepad, eclipse, intellij Idea..
+
+Note: Standalone app can be accessed by only one user at a time in one system.	
+
+
+================
+Adv Java (JEE)  
+================
+
+JEE : Java Enterprise Edition
+
+=> Using this JEE we can develop web applications.
+
+	Ex: gmail, facebook, naukri, linkedin.. 
+
+Note: Multiple users can access web application at a time using internet.
+
+=> To develop java based web application we used below 3 technologies in olden days
+
+		1) JDBC
+		2) Servlet
+		3) JSP
+
+=> JDBC is used for Database connectivity.			
+
+=> Servlet is responsible to handle request and response (Controller).
+
+=> JSP is used to develop Presentation Logic (user interface).
+
+Note : To develop one web application by using JDBC and Servlets we need to write so many lines of code.
+
+================
+JDBC Drawbacks
+================
+
+1) PRODUCT_TBL : CRUD OPERATIONS (CREATE + RETRIEVE + UPDATE + DELETE)
+
+		4 Operations ===> 4 methods
+
+=> In each method we need to write 6 lines of code like below		
+
+		- load drive class
+		- get DB connection
+		- create statement
+		- execute query
+		- process results
+		- close the connection
+
+For one table => 4 methods * 6 lines => 24 lines of code to perform DB operations.			
+
+Note : We have 2000 DB tables in our project (banking application)
+
+	2000 * 4 Methods ==> 8000 methods
+
+	8000 methods * 6 lines of code ==> 48,000 lines of code only for DB Operations.
+
+
+Note : Lot of duplicate code we have to write using JDBC to perform CRUD Operations.
+
+Note: To overcome the problems of JDBC, Spring JDBC came into picture.
+
+===================
+Servlets Drawbacks
+===================
+
+=> When we use Servlet to handle request and response then also we have to write lot of boiler plate code.
+
+ex:
+
+	1) capture form fields data
+
+	2) validate form data
+
+	3) represent form fields data in java obj format
+
+=> The above logics we have to write for every form available in the application.
+
+
+Note: To overcome the problems of Servlets, Spring Web MVC came into picture.
+
+===============
+JSP Drawbacks
+===============
+
+=> JSP is tightly copuled with backend logic.
+
+=> Not suitable for modern frontend development
+
+=> Poor support for rich UI/UX
+
+=> Not aligned with microservices-based systems
+
+Note: JSP is required when we are developing presentation logic in java projects directly 
+(i.e Monolithic Application which is outdated).		
+
+=> In today's market we are developing projects using Microservices Architecture.
+
+=> in Microservices architecture java springboot is used to develop backend apis and presentation logic is getting developed as seperate project using Angular or React js.
+
+####### JSP got outdated in market... not using in current projects development #####
+
+=> If we use Adv Java concepts to develop a project then we should write so many lines of code which takes more time for development, more time for testing and there is a chance of getting more bugs also.
+
+=> To overcome problems of JDBC & Servlets, JAVA Frameworks came into picture.
+
+=================
+Frameworks 
+=================
+
+=> In every software project we have 2 types of logics
+
+		1) common logics
+
+		2) project specific business logics
+
+##### Common Logics Exmples ########
+
+		1) load driver
+		2) GET DB connection
+		3) Create Statement
+		4) Execute Query
+		5) Process Result
+		6) Close connection
+
+		7) Capture Form data
+		8) validate form data
+		9) Convert form data into java obj
+		10) Send email		
+
+###### Business Logics Exmples ########		
+
+		1) Interst calculation
+		2) Loan processing
+		3) Product Cart
+		4) Payment process
+		5) insurance process
+		6) Cloud Integration
+		7) Course Enrollment		
+
+
+Note : If we develop our project using "JDBC + Servlets + JSP" then we have to develop both common logics and business logics in our project.
+
+=> If we do everyting on our own it takes lot of time to develop + test and it may produce more bugs also.		
+=> To overcome above problems Frameworks came into picture.
+
+====================
+What is Framework ?
+====================
+
+=> Framework is a semi developed software.
+
+=> Frameworks are providing common logics for software application development.
+
+=> If we use frameworks then we can focus only on business logics development.
+
+=> Using frameworks we can do more work in less time (productivity).
+
+Note: Framework means they will provide set of classes and interfaces.
+
+	Ex:  jdbcTemplate.execute(sql);
+
+=> We have several frameworks in java community
+
+		1) JSF ----> outdated
+
+		2) Struts ----> outdated
+
+		3) Hibernate -------> Data JPA (extension of hibernate)
+
+		4) Spring ----------> SpringBoot (extension of spring)
+
+
+Note: The above frameworks developed by using JSE and JEE.
+		
+
+====================
+What is Hibernate ?
+====================
+
+** Hibernate is an ORM framework
+** ORM means Object relational Mapping
+** Using Hibernate we can develop persistence layer
+** Using hibernate we can perform DB operations by using objects
+
+Ex: 
+
+		hibernateTemplate.save(empObj);
+
+		hibernateTemplate.delete(empObj);
+
+		hibernateTemplate.getAll(Employee.class);
+
+** Hibernate providing common logics to perform DB operations.
+
+** Hibernate internally using JDBC
+
+Note: Our application --> Hibernate ---> JDBC ----> Database	
+
+
+============================
+What is Spring Framework ?
+============================
+
+** Spring is free & open source java based framework.
+
+** Spring is called as Application Development Framework.
+
+** By using spring framework we can develop entire application.
+
+** Spring framework provides common logics required for application development.
+
+
+** Spring framework developed by Interface 21 company
+** The author of spring framework is "Rod Johnson".
+** The first version of spring released in the year of 2003-2004.
+** The current version of spring is 7.x
+** Now spring framework is under license of VMWare company.
+
+########### Note: Spring Boot is an extension for Spring Framework. ###########
+
+
+** SpringBoot came into picture to automate common configurations in projects development (i.e Auto Configuration).
+
+** Spring Boot 1.x released in the year of 2015
+
+** The current version of springboot is 4.x
+
+
+=====================
+Spring Architecture
+=====================
+
+=> Spring Framework developed in modular fashion.
+
+=> We have several modules in spring framework like below
+
+1) Spring Core
+
+2) Spring Context
+
+3) Spring AOP
+
+4) Spring DAO / Spring JDBC
+
+5) Spring ORM
+
+6) Spring Data
+
+7) Spring Web MVC
+
+8) Spring REST
+
+9) Spring Security
+
+10) Spring Cloud
+
+11) Spring Batch
+
+12) Spring AI
+
+=> Spring Framework is loosely coupled.
+
+Note: It is not mandatory to use all modules of spring framework in one project.
+
+=> Based on project requirement we can use any module available in the spring framework.
+
+
+=====================
+Spring Core Module
+=====================
+
+=> It is base module of spring framework eco system.
+
+=> Spring Core module is providing fundamental concepts of spring framework
+
+		1) IOC Container
+		2) Dependency Injection
+		3) Auto wiring
+		4) Bean Scopes
+		5) Bean Lifecycle
+
+Note: Using spring core module we can develop our java classes with loosely coupling.		
+
+=======================
+Spring Context Module
+=======================
+
+=> It provides configuration support for spring application development.
+
+=> Configurations we can do in multiple ways
+
+		1) XML
+
+		2) JAVA Based
+
+		3) Annotations
+
+============
+Spring AOP	
+============
+
+=> AOP stands for Aspect oriented programming
+
+=> AOP is used to separate cross-cutting logics of our application.
+
+	ex: security, tx, logging, auditing...
+
+=> We can make primary logics (business logics)	and secondary logics (helpers) loosely coupled using AOP.
+
+
+=========================
+Spring JDBC / DAO module
+=========================
+
+=> It is used to simplify Database connectivity in java applications.
+
+Note: In Java JDBC, we should write so many lines of boiler plate code to perform DB operations in the project.
+
+				// load driver
+				// get conn
+				// create stmt
+				// execute query
+				// close conn
+
+=> Spring JDBC provided predefined classes to execute SQL queries directley.
+
+		JdbcTemplate.execute(query);				
+
+=============
+Spring ORM
+=============	 		
+
+=> ORM means Object Relational Mapping.
+
+=> ORM is used to map Java Objects with Relational Database tables.
+
+		java class ------> Database table
+
+		variables -----> columns in the table
+
+		object -----> row in table
+
+=> We can represent DB table data in the form of objects.
+
+=> Spring ORM provided predefined methods to perform curd operations using objects.
+		
+		Ex:	hibernateTemplate.save(empObj);		
+
+Note: When we use ORM frameworks to perform DB operations we no need to write SQL queries, Framework will generate SQL queries for us.
+
+Note: Spring ORM internally using Hibernate and Hibernate internally using JDBC api to connect with Database.
+
+
+	App --> Spring ORM --> Hibernate --> JDBC API --> JDBC Driver --> Database
+
+
+==============
+Spring WEB MVC
+==============
+
+=> It is used to develop web applications and distributed applications (REST APIs).
+
+Note: If we develop a web application using servlets, we need to write lot of boiler plate code like... 
+
+		1) capture form fields data (Ex : req.getParameter('key'))
+		2) validate form data and 
+		3) convert form fields data into object
+
+=> We can avoid boiler plate code in web app development by using Spring Web MVC Module.
+
+Note: Spring Web MVC module internally uses Servlet API.
+
+	 	Our App ------> Spring Web MVC -----> Servlets API
+
+
+==============
+Spring Cloud
+==============	 	
+
+=> It is used to develop Microservices based applications.
+
+=> It provides several services required for microservices management
+
+	1) Eureka Server
+
+	2) Config Server
+
+	3) API Gateway
+
+	4) FeignClient
+
+==================
+Spring Security			
+==================	
+
+=> It is used to implement security logics in our applications.
+
+=> By using Spring Security module we can implement Authentication and Authorization.
+
+	Authentication => checking who can login into our application.
+
+	Authorization => logged in user can access which funtionality
+
+
+=============
+Spring Batch
+=============
+
+=> Spring Batch module is used to implement bulk operations in our applications.
+
+	1) Geneate bank account statement in pdf and send to customer emails
+
+	2) Generate credit card bill statement and send to customers emails
+
+	3) Generate Insurance Plan Renewal reminder notices to customers
+
+	4) Read data from excel --> process --> store in db
+
+==================
+Spring Scheduling
+==================
+
+=> Spring Scheduling is a feature in Spring Framework that allows you to run tasks periodically or at a specific time.
+
+Ex-1 : Send email to all customers daily at 9:00 AM IST
+
+Ex-2 : Send Weekkly Sales Report to Management Team on every sunday @10:00 PM IST
+
+Ex-3 : Automate Email Notifications to users
+
+Ex-4 : Database clean up activities in the project on monthly basis
+
+
+==============
+Spring AI
+=============
+
+=> Spring AI is a new experimental project under the Spring ecosystem.
+
+=> Spring AI module helps JAVA developers to integrate AI/LLM (Large Language Model) capabilities into Spring applications.

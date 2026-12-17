@@ -1,0 +1,250 @@
+
+=============
+Apache Maven
+=============
+
+=> Maven is a build tool for java projects.
+
+=> Maven tool developed by apache org.
+
+=> Maven tool is developed using java language.
+
+Note: Maven is used only for java projects build process.
+
+=> Maven is used to automate java projects build process.
+
+
+=====================================
+What we can do by using maven tool ?
+=====================================
+
+** We can create project folder structure
+
+** Download Required libraries (ex: spring, hibernate, junit, kafka, redis...).
+
+** Compile source code of the project.
+
+** Execute unit test cases of the project.
+
+** Package our application as a jar or war file.
+
+=> stand-alone applications will be packaged as jar file (The application which executes from main method).
+
+** web-applications will be packaged as war file.
+
+** The main aim of maven is to simplify java projects build process.
+
+==================
+Maven Terminology
+==================
+
+1) Archetype : Type of the project (quick-start / web-app)
+
+2) groupId : Company Name (which company developing this project) (ex: in.ashokit, com.tcs, com.ibm)
+
+3) artifactId : Project Name (ex: products-api, orders-api, admin-api)
+
+4) Version : Represents status of the project (Ex : SNAPSHOT / RELEASE)
+
+5) Packaging : jar or war
+
+6) dependencies : libraries required for project (jars)
+
+7) repositories : Location where maven dependencies are stored (ex : central / remote / local)
+
+8) goals : To perform project build process.
+
+			- clean
+			- compile
+			- test
+			- package
+
+9) plugins : For every goal there is a plugin to perform actual operation.
+
+10) pom.xml : Project Object Model (Maven project config file).
+
+
+=========================
+Maven Setup in Windows
+=========================
+
+Step-1 : Install Java 17 or higher version + Setup JAVA_HOME + Setup Java Path (in Env variables)
+
+		JAVA_HOME = C:\Program Files\Java\jdk-17
+
+		Path = C:\Program Files\Java\jdk-17\bin
+
+Step-2 : Download maven software as zip file & extract it
+
+		URL : https://maven.apache.org/download.cgi
+
+Step-3 : Copy maven folder into C drive (optional)		
+
+Step-4 : Setup MAVEN_HOME + setup MAVEN PATH (in Env variables)
+
+			MAVEN_HOME = C:\apache-maven-3.9.8
+
+			Path = C:\apache-maven-3.9.8\bin
+
+Step-5 : Verify maven installation in cmd
+
+			$ mvn -v			
+
+============================
+Working with Maven Project	
+============================
+
+=> We create maven project in 2 ways
+
+		1) Command Prompt (cmd)
+
+		2) IDE (Eclipse / STS / IntelliJ)			
+
+
+===============================
+Maven Project Creation in CLI
+===============================		
+
+# Open cmd and execute below command to create maven project (quick-start)
+
+mvn archetype:generate -DgroupId=in.ashokit -DartifactId=my-app -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false
+
+# navigate into project directory
+
+cd my-first-app
+
+# execute maven goals
+
+mvn clean
+
+mvn compile
+
+mvn test
+
+mvn package
+
+mvn install
+
+
+Note: install goal is storing our project jar file in maven local repository
+
+		Local Repo Location : C://users/username/.m2
+
+
+===============================
+Maven Project Creation in IDE
+===============================	
+
+=> By default maven is integrated with all java based IDEs
+
+	Ex: Eclipse, STS, IntelliJ IDEA...
+
+=> We can create maven project directley in above IDEs
+
+====================
+Maven Dependencies	
+====================
+
+=> Libraries required to develop our java applications are called as Maven dependencies.
+
+Ex:
+
+	** JDBC-Driver
+	** spring-core
+	** spring-jdbc
+	** springboot
+	** jackson
+	** junit
+	** log4j
+
+=> We need to add required dependencies in maven project pom.xml file.	
+
+=> When we add dependencies in pom.xml file then maven will download those dependencies and will add to project build path.
+
+=> Maven dependencies we can find in below website
+
+			url : www.mvnrepository.com
+
+
+```
+
+<dependencies>
+
+	<dependency>
+		<groupId>org.springframework</groupId>
+		<artifactId>spring-context</artifactId>
+		<version>7.0.5</version>
+		<scope>compile</scope>
+	</dependency>
+
+</dependencies>
+
+```
+
+Note: After adding dependency in pom.xml file then right click on project -> Maven -> Reload/Update Project.
+
+
+=> Maven will take care of "transitive-dependency" management.
+
+	spring-context => core + beans + aop + jcl + context
+
+## Advantage:  downloading child dependencies automatically
+
+## Dis-advantage: downloading unwanted dependencies also (they will waste jvms memory)
+
+=> If we want remove unwanted child dependencies then we need to use dependency-exclusion concept like below
+
+<dependencies>
+	<dependency>
+		<groupId>org.springframework</groupId>
+		<artifactId>spring-context</artifactId>
+		<version>7.0.5</version>
+		<scope>compile</scope>
+
+		<exclusions>
+			<exclusion>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-aop</artifactId>
+			</exclusion>
+		</exclusions>
+
+	</dependency>
+</dependencies>
+
+
+======================
+Maven Repositories	
+======================
+
+=> Mvn Repository is a location where maven dependencies/libraries will be stored.
+
+=> Maven tool will deal with 3 types of repositories
+
+		1) Central Repository (public)
+
+		2) Remote Repository (private -> nexus/jfrog)
+
+		3) Local Repository (in our machine .m2 folder)
+
+=> Local Repository will be available in our machine
+
+			Path : C://Users/<name>/.m2
+
+
+=> Central Repository will be maintained by apache organization (public)
+
+=> Remote Repository will be maintained by our company to store shared libraries.
+
+Note: To setup remote repositories we will use Nexus / JFrog softwares.
+
+##### To connect with remote repo we will use settings.xml, need to configure our credentials ####
+
+
+=> When we add dependency in pom.xml file, maven will search for it in local repo. If not available then it will search in central repo (it will download from central to local).
+
+
+=================================================================
+
+Gradle Tutorial : https://www.youtube.com/watch?v=I84f9Q5bFBA
+
+=================================================================

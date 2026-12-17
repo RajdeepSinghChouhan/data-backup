@@ -1,0 +1,642 @@
+
+@@@@@ Git Hub Repo :: https://github.com/ashokitschool/87-SBMS.git
+
+=================
+Spring Data JPA
+=================
+
+=> We have several options to communicate with database using java applications
+		
+	1) JDBC (boiler plate code)
+
+	2) Spring JDBC (we have to write queries, data will be represented in text format, RowMappers we need to create)
+
+	3) Hibernate (ORM framework, we can perform DB Operations using Object directley)
+
+	4) Spring ORM (Internally it uses Hibernate + It reduces boiler plate code)
+
+	5) Spring Data JPA (It is developed on top of Spring ORM)
+
+
+=> JPA stands for Java Persistence API
+
+=> JPA is a specification
+
+	** It defines how ORM frameworks should work
+
+	** It is providing interfaces and annotations
+
+	** It Does NOT contain actual implementation
+
+
+=> Hibernate is an ORM framework which is implementing JPA specification
+
+	** Hibernate provides actual ORM functionality
+
+	** Hibernate implementing JPA interfaces
+
+
+==========================
+What is Spring Data JPA ?
+==========================
+
+=> Spring Data JPA is part of the Spring Data project.
+
+=> Spring Data JPA is used to simplify Database Operations.
+
+=> It reduces boiler plate code to implement data access logic.
+
+### Note: By Writing just 1 line of code we can perform CRUD operations in database table. ###
+
+=> Spring Data JPA internally uses JPA specification. Hibernate is an implementation for JPA.
+
+
+	Our Application --> Spring Data JPA --> Hibernate --> JDBC --> Driver --> Database
+
+
+=================================
+Advantages with Spring Data JPA	
+=================================
+
+1) Automatic Repository Implementation : If we create Repository interface then Data JPA will implement that in Runtime
+
+2) Query Methods : Allows you to define queries just by method names.
+		
+		ex: public List<Emp> findByEmpGender(String gender);
+
+3) JPQL & Native Queries :	You can use @Query annotation to write custom JPQL or native SQL queries.		
+
+4) Pagination and Sorting : Built-in support via Pageable and Sort parameters.
+
+5) Transaction Management : Integrates smoothly with Spring's transaction management.
+
+
+==================================
+Core Concepts of Spring Data JPA
+==================================
+
+	1) Data Source
+
+	2) Entity
+
+	3) Repository Interfaces
+
+
+=====================
+What is Datasource ?	
+=====================
+
+=> DataSource represents database server connection properties.
+
+Note: We need to configure datasource properties in "application.properties" file.
+
+		spring.datasource.url=
+		spring.datasource.username=
+		spring.datasource.password=	
+
+
+=====================
+What is Entity ?
+=====================
+
+=> Entity is a java class which is mapped with database table.
+
+=> We will use below annotations to make our java class as Entity
+
+
+@Entity : Represents java class as entity class (mandatory)
+
+
+@Table : Map class name with table name (optional).
+
+
+@Id : represents the variable mapped with PK column (mandatory)
+
+
+@Column : Map entity class variable with DB table column name (optional)
+
+
+=====================
+What is Repository ?		
+=====================
+
+=> Repository is an interface provided by Data JPA to perform CRUD operations.
+
+Note: In data jpa mainley we have 2 repository interfaces 
+
+		1) CrudRepository : Providing methods to perform CRUD Operations
+
+		2) JpaRepository : CRUD Operations + Sorting + Pagination + Query By Example (QBE)
+
+
+Ex: 
+
+public interface EmpRepository extends CrudRepository<EmpEntity, Integer> {
+
+}
+
+
+======================
+Environment Setup
+======================
+
+1) Database Setup 
+	 - MySQL DB Server 
+	 - MySQL workbench (Client s/w)
+	 
+@@ MySQL DB Installation Video : https://www.youtube.com/watch?v=EsAIXPIsyQg	 
+
+@@ Oracle DB Installation Video : https://www.youtube.com/watch?v=-RrYpn-ACAk	 
+
+@@ Data JPA First Application with Oracle DB :: https://www.youtube.com/watch?v=ZGKHCJsp4hg	
+
+
+@@ Project Lombok Tutorial : https://www.youtube.com/watch?v=8tDym-FxU0A
+
+=======================================
+Developing First Data JPA Application
+=======================================
+
+1) Create SpringBoot application with below dependencies
+
+	a) starter-data-jpa
+	b) mysql-driver	
+	c) project-lombok
+
+2) Configure datasource & ORM properties in application.properties file	
+
+3) Create Entity class (table mapping)
+
+4) Create Our Repository interface by extending CrudRepository interface.
+
+5) Create Service class and inject Repository and write required methods
+
+6) Create Service class and inject Repository and write required methods
+
+==================================
+CrudRepository interface methods
+===================================
+
+1) save (T obj) : Insert or Update single record (UPSERT)
+
+2) saveAll(List<T> objs) : Insert or update multiple records at a time (UPSERT)
+
+3) findById(ID id) : Retrieve record using primary key column value
+
+4) findAllById(List<ID> ids) : Retrieve records using multiple primary key columns.
+
+5) findAll () : Retrieve all records from table.
+
+6) existsById(ID id) : Verify record is present in table or not (true or false).
+
+7) count ( ) : To get count of total records present in table
+
+8) deleteById(ID id) : Delete record based on given primary key column value.
+
+9) deleteAllById(List<ID> ids) : Delete list of records based on given primary key values.
+
+10) delete(T obj) : Delete record based on given entity obj data
+
+11) deleteAll(List<T> objs) : Delete records based on given entities
+
+12) deleteAll() : Delete all records from table.
+
+
+==============================================
+Working with findByXXX() methods in data jpa 
+==============================================
+
+=> To retrieve table data based on primary column value(s) we have predefined methods in data jpa like 
+
+		1) findById(ID id)
+
+		2) findAllById(List<ID> ids)
+
+####### Q) How to retrive records based on non-primary column values ? ########
+
+
+=> Based on project requirement we need to retrieve records based on non-primary column values also like below
+
+Ex : 
+
+select * from user_info where gender='Male'
+
+select * from user_info where country = 'India'
+
+select * from user_info where country ='India' and gender='Fe-Male';
+
+
+=> To achieve above requirement we can use findBy<XXX>() methods in Data JPA.
+
+
+=> When we are working with findBy methods method name is very important because based on method name only DATA JPA will construct query and will execute that query.
+
+
+--------------------------------------------------------------------------
+
+@Entity
+@Table(name = "user_info")
+@Data
+public class UserInfo {
+
+	@Id
+	private Integer id;
+	private String name;
+	private String gender;
+	private Integer age;
+	private String country;
+
+}
+
+// *************************** findBy methods ********************************* //
+
+public interface UserInfoRepository extends CrudRepository<UserInfo, Integer> {
+
+	// select * from user_info where country=?
+	public List<UserInfo> findByCountry(String country);
+
+	// select * from user_info where gender=?
+	public List<UserInfo> findByGender(String gender);
+
+	// select * from user_info where age >= ?
+	public List<UserInfo> findByAgeGreaterThanEqual(Integer age);
+
+	// select * from user_info where country=? and gender=?
+	public List<UserInfo> findByCountryAndGender(String country, String gender);
+}
+------------------------------------------------------------------------------------------------
+
+Note : findBy methods are used only to retrieve records from table (will not support for DML).
+
+------------------------------------------------------------------------------------------------
+
+
+========================================
+Working with Custom Queries in data jpa 
+========================================
+
+=> We can write our own queries and we can ask Data JPA to execute our queries that is called as Custom Query.
+
+=> We will write custom queries in Repository interface using abstract methods.
+
+=> To execute custom queries we will use "@Query" annotation.
+
+=> Custom Queries we can write in 2 ways
+
+			1) Native SQL
+
+			2) HQL / JPQL
+
+
+=> SQL stands for structured query language.		
+=> HQL stands for Hibernate query language.
+
+=> SQL queries are database dependent.
+=> HQL queries are database In-dependent.
+
+=> SQL queries we can execute in database directley
+=> HQL queries can't be executed in database directley.
+
+Note-1 : HQL queries should be converted into SQL queries before execution.
+Note-2 : To convert HQL to SQL we have Dialect classes. 
+Note-3 : For every database dedicated Dialect class is available.
+
+	Ex: OracleDialect, MySQLDialect, PostGresDialect etc....			
+
+
+** Performence wise SQL is better
+** Maintenance wise HQL is better	
+
+
+=> In SQL queries we will use "table name" and "column names" directley.
+
+=> In HQL queries we will use "Entity class name and Entity class variable names".
+
+
+SQL : select * from user_info
+HQL : From UserInfo
+
+SQL : select * from user_info where user_id=?
+HQL : From UserInfo where userId=?
+
+SQL : select user_id, country from user_info
+HQL : select userId, country from UserInfo
+
+
+
+// *********************** Custom Queries (DQL) ********************************v//
+
+	@Query(value = "select * from user_info", nativeQuery = true)
+	public List<UserInfo> getData();
+
+	@Query(value = "From UserInfo")
+	public List<UserInfo> getData1();
+
+
+**** Using Custom queries we can perform DQL + DML (Insert, update and delete) operations also	****
+
+
+DML : Insert / update / delete  ==> Transaction is required
+
+DQL : Select ==> Transaction is not required
+
+=> If we want to execute custom query for "insert / update / delete" then we should use below 2 annoations
+
+			** @Transactional
+
+			** @Modifying	
+
+// *********************** Custom Queries (DML) ********************//
+
+	@Modifying
+	@Transactional
+	@Query("delete from UserInfo where id=:userId")
+	public void deleteUser(Integer userId);			
+
+
+
+===============
+JpaRepository
+===============	
+
+=> This is a predefined data jpa interface which is used to perform DB operations.
+
+=> Using JpaRepository we can perform below operations
+
+		1) CRUD Operations
+
+		2) Sorting
+
+		3) Pagination
+
+		4) QueryByExample
+
+  ~~~~~~~ JpaRepository  = CrudRepository + Pagination + Sorting + QBE	~~~~~~~
+
+==================
+What is Sorting ?
+==================
+
+=> It is used to retrieve records in ascending or descending order.
+
+Note: When we use sort in data jpa, it will add order by clause to the query.
+
+```
+public void getAllUsers() {
+
+	// Iterable<UserInfo> all = userRepo.findAll();
+
+	List<UserInfo> all = userRepo.findAll(Sort.by("age").descending());
+
+	all.forEach(System.out::println);
+
+}
+
+```	
+
+======================
+What is Pagination ?
+======================
+
+=> The process dividing records into multiple pages.
+
+Ex: If we have 1 lakh records in table it is not recommended to display one lakh records in single page.
+
+=> In realtime we need to implement pagination in our application.
+
+	flipkart --> will display 24 records in one page 
+
+	gmail ---> will display 100 records in inbox
+
+
+```
+public void getUsersWithPagination() {
+
+	Integer pageNum = 3; // we will get from UI
+	Integer pageSize = 3; // it is fixed
+
+	PageRequest pageRequest = PageRequest.of(pageNum - 1, pageSize);
+
+	Page<UserInfo> pageData = userRepo.findAll(pageRequest);
+
+	List<UserInfo> usersList = pageData.getContent();
+
+	usersList.forEach(System.out::println);
+
+}
+```	
+
+=========================
+Query By Example (QBE)
+=========================
+
+=> It is used to construct dynamic query based on filter conditions.
+
+Ex: Flipkart mobiles with filter options (Ex: brand name, ram, network type, sim type, price etc...)
+
+
+```
+public void getUsersWithQBE() {
+
+	UserInfo user = new UserInfo();
+	user.setCountry("India");
+	user.setGender("Male");
+
+	Example<UserInfo> of = Example.of(user);
+	
+	List<UserInfo> all = userRepo.findAll(of);
+
+	all.forEach(System.out::println);
+
+}
+```	
+=============
+Generators	
+=============	
+
+=> When we are working with ORM framework to perform DB Operations, primary key is mandatory in every DB table.
+
+=> Primary Key is a constraint which is used to maintain unique records in the table.
+
+=> Primary key is a combination of 2 contraints
+
+			Primary Key = NOT NULL + UNIQUE
+
+=> While inserting records in table, We shouldn't set primary key column values to entity object manually in the program.		
+
+=> Generators are used to generate values for primary key columns.
+
+=> In Data JPA we have below 5 strategies for generators
+
+	1) AUTO  (Based on DB, hiberante will decide how to generate value)
+
+	2) IDENTITY (It works for MYSQL with Auto_Increment concept)
+
+	3) SEQUENCE (It works for Oracle)
+
+	4) TABLE (It maintains seperate table to generate Primary Key value)
+
+	5) UUID (Alphanumeric values) (Ex: 446b9b23-748e-4556-9978-520e3f4c6314)
+
+@@@ Assignment : Insert Employees into DB table with Emp IDs like below 
+
+		AIT01
+		AIT02
+		AIT03
+		......
+
+@@@ Custom Generator Example Video : https://youtu.be/IijGVtT9ZPk?si=gyjATE7nMgllX_kH
+
+
+==========================
+Timestamping in Data JPA
+==========================
+
+=> Timestamping in Spring Data JPA means automatically storing & updating date-time values like created_date and last_updated date for entities.
+
+
+--------------------------------------------------
+@Data
+@Entity
+public class Employee {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer id;
+
+	private String name;
+
+	private Double salary;
+
+	@CreationTimestamp
+	@Column(updatable = false)
+	private LocalDateTime dateCreated;
+
+	@UpdateTimestamp
+	@Column(insertable = false)
+	private LocalDateTime lastUpdated;
+}
+--------------------------------------------------
+public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
+
+	public List<Employee> findByDateCreatedBetween(LocalDateTime start, LocalDateTime end);
+	
+	public List<Employee> findByDateCreated(LocalDateTime dateTime);
+
+
+}
+---------------------------------------------------------------------------
+public void getEmps() {	
+
+	LocalDate today = LocalDate.now();
+
+	LocalDateTime startOfDay = today.atStartOfDay(); // 00.00.00
+	LocalDateTime endOfDay = today.atTime(LocalTime.MAX); // 23:59:59
+
+	List<Employee> byDateCreated = empRepo.findByDateCreatedBetween(startOfDay, endOfDay);
+
+	byDateCreated.forEach(System.out::println); 
+	
+	LocalDateTime start = LocalDateTime.of(2026, 03, 31, 8, 49, 37);
+	LocalDateTime end = start.plusSeconds(1);		
+	
+	
+	List<Employee> byDateCreated = empRepo.findByDateCreatedBetween(start, end);
+	System.out.println(byDateCreated);
+}
+--------------------------------------------------------------------------
+
+
+======================
+Association Mapping
+======================
+
+=> In Real-Time project we will use multiple tables to organize the data.
+
+Example: 
+
+1) products_tbl
+
+2) cart_items_tbl
+
+3) orders_tbl
+
+4) users_tbl
+
+5) address_tbl
+
+
+~~~~~~~~~~~ One table data will have relationship with another table data like below... ~~~~~~
+
+=> Cart Items â†’ Products: Each item in the cart belongs to a product.
+
+=> Orders â†’ Users: Each order is placed by a user.
+
+=> Orders â†’ Addresses: Each order is delivered to a specific user address.
+
+=> Users â†’ Addresses: A user can have multiple addresses.
+
+Note: To establish relationships among db tables we will use FOREGIN KEY concept.
+
+
+=> Association mapping is used to represent DB tables relationships in Entity classes.
+
+
+=> Relationships we can divide into 4 types
+
+1) one to one
+
+2) one to many
+
+3) many to one
+
+4) many to many
+
+
+############  1) One To One #############
+
+	Ex: Person & Passport
+
+Note: One record in parent table will have relationship with one record in child table.
+
+		Ex: One person will have only one passport.
+
+
+Note: Here we can store person_id as a foreign_key in passport_table (or) we can store passport_id as foreign_key in person_tbl to represent relationship.		
+
+
+=> To represent one to one relationship among entities we will use @OneToOne annotation.
+
+=> To represent foregin key we will use @JoinColumn annotation.		
+
+
+############ 2) One To Many #################
+
+
+	Ex : Employee with addresses
+
+	Ex : Author with Books
+
+	Ex : Trainer with Courses
+
+	Ex : Category with Products
+
+	Ex : University with Colleges
+
+
+Note: One record in parent table will have relationship with multiple records in child table.
+
+	Ex: One employee will have multiple addresses (present & permanent)	
+
+
+Note: We should store emp_id as foregin key in address table.	
+
+=> To represent one to many relationship we will use @OneToMany annotation.	
+
+
+Note: In OneToMany relation default "FETCH_TYPE" is LAZY thats means only parent will loaded by default.
+
+If we want to load child records also along with parent record then we can set Fetch_Type as EAGER like below...
+
+
+############### 4) Many To Many ##################

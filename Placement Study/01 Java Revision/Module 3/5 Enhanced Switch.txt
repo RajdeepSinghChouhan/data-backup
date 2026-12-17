@@ -1,0 +1,82 @@
+	MODERN SWITCH
+============================
+
+Now an important modern Java topic.
+
+Traditional:
+------------
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    case 2:
+        System.out.println("Tuesday");
+        break;
+}
+
+Modern switch:
+--------------
+switch (day) {
+    case 1 -> System.out.println("Monday");
+    case 2 -> System.out.println("Tuesday");
+}
+
+Advantage
+The arrow syntax doesn't have traditional fall-through between cases.
+
+____________________________________________________________________________________________________________________________________________________________
+
+	Switch expression
+====================================
+
+Traditional switch is primarily a statement.
+
+Modern Java also supports switch as an expression, meaning it can produce a value.
+
+int day = 1;
+
+String result = switch (day) {
+    case 1 -> "Monday";
+    case 2 -> "Tuesday";
+    default -> "Invalid";
+};
+
+Now result contains:
+Monday
+
+Interview answer
+A switch expression can evaluate to a value and assign that value to a variable. This makes switch-based value selection more concise than traditional switch statements.
+
+____________________________________________________________________________________________________________________________________________________________
+
+yield in switch expressions
+===========================
+
+For a multi-statement case:
+
+String result = switch (day) {
+
+    case 1 -> {
+        String message = "Monday";
+        yield message;
+    }
+
+    default -> {
+        yield "Invalid";
+    }
+};
+
+=======================================
+	What is yield?
+=======================================
+yield returns a value from a switch expression case block.
+
+Don't confuse it with:
+
+return
+
+yield gives a value to the switch expression, while return exits the method.
+
+
+

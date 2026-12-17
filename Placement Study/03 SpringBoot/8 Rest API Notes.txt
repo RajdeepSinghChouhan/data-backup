@@ -1,0 +1,1007 @@
+
+=========================
+1) What is Webservice ?
+=========================
+
+=> Webservices are used to develop distributed applications.
+
+=> If one application is communicating with another application then we will call it as distributed application.
+
+
+		Passport <----------> AADHAR App
+
+		MakeMyTrip <--------> IRCTC App
+
+		GPay <-------------> Banking App
+
+=> Every Distributed application should maintain intereoperability.
+
+=> Intereoperability means irrespective of the platform and language if applications are communicating then we will call them as Intereoperable applications.
+
+
+		JAVA <--------> .Net App
+
+		.Net app <---------> Python
+
+		Python <---------> JAVA
+
+		Angular  <-------> JAVA
+
+		React <---------> JAVA
+
+
+====================================================
+Q)  Why we should develop Distributed application?
+====================================================		
+
+-> Distributed applications are used for Business to Business Communication ( B 2 B )
+
+-> We can resue the functionality of one project in another project.
+
+Ex-1:
+
+-> IRCTC project contains business logic to book train tickets.
+
+-> MakeMyTrip application will communicate with IRCTC to book train tickets.
+
+Note: In this scenario, MakeMyTrip application is re-using IRCTC application logic to book train tickets.
+
+
+Ex-2 :
+
+-> In olden days we used to develop presentation logic + business logic in single application.
+
+-> Now a days we are developing frontend and backend in seperate applications
+
+
+		frontend app <---------------> Backend app
+
+
+=> Distributed applications can be developed in 2 ways
+
+		1) SOAP Webservices (outdated)
+
+		2) RESTFul Services (Trending)
+
+====================
+What is REST API ?
+=====================			
+
+=> REST API means pure backend application which contains only business logic (NO UI).
+
+=> Using REST API we can provide business services to other applications.
+
+!!!  Distributed App = rest api / restful service / restful webservice / microservice   !!!!
+
+======================
+REST API Architecture
+=======================
+
+1) Provider
+
+2) Consumer
+
+=> Provider means the application which is providing business services to other applications.
+
+=> Consumer means the application which is accessing business services from other applications.
+
+		Ex: IRCTC is provider and MakeMyTrip is consmer.
+
+Note: We will use JSON to exchange data between provider & consumer.
+
+
+======
+JSON
+======
+
+=> JSON stands for Java Script Object Notation.
+
+=> JSON represents data in key-value format.
+
+Ex: 
+
+{
+	"id" : 101,
+	"name" : "Ashok",
+	"phone" : 8686868
+}
+
+=> JSON is very light weight.
+
+=> JSON is platform independent & language independent.
+
+=> JSON is used to transfer data over a network.
+
+=> Distributed applications will use JSON data for request & response.
+
+
+=========================================
+Working with JSON in Java Applications
+==========================================
+
+=> Java Applications can use JSON data
+
+=> To work with JSON data in Java app, we have third party libraries
+
+		1) JACKSON
+
+		2) GSON
+
+=> By using above libraries we can convert JSON data to Java Object and vice versa.		
+
+=> The process of converting java obj to json is called as Serialization.
+
+=> The process of converting json data to java obj is called as de-serialization.
+
+----------------------------------------------------------
+<dependency>
+	<groupId>com.fasterxml.jackson.core</groupId>
+	<artifactId>jackson-databind</artifactId>
+	<version>2.17.0</version>
+</dependency>
+----------------------------------------------------------
+@Data
+public class Customer {
+
+    private Integer id;
+    private String name;
+    private Long phno;
+}
+-----------------------------------------------------------
+public class App {
+
+	public static void main(String[] args) throws Exception {
+
+		App a = new App();
+
+		a.convertJavaToJson();
+
+		// a.convertJsonToJava();
+
+	}
+
+	public void convertJavaToJson() throws Exception {
+
+		Customer c1 = new Customer();
+		c1.setId(101);
+		c1.setName("Ashok");
+		c1.setPhno(7979799l);
+
+		ObjectMapper mapper = new ObjectMapper();
+
+		// Serialization
+		mapper.writeValue(System.out, c1);
+
+		File f = new File("customer.json");
+		mapper.writeValue(f, c1);
+
+		System.out.println("JSON created...");
+
+	}
+
+	public void convertJsonToJava() throws Exception {
+		ObjectMapper mapper = new ObjectMapper();
+
+		// De-Serialization
+		Customer customer = mapper.readValue(new File("customer.json"), Customer.class);
+		System.out.println(customer);
+	}
+}
+---------------------------------------------------------------------------------------------
+
+
+===========
+GSON API
+===========
+
+### Git Hub Rep : https://github.com/ashokitschool/GSON-JSON-APP.git
+
+-----------------------------------------------
+<dependency>
+	<groupId>com.google.code.gson</groupId>
+	<artifactId>gson</artifactId>
+	<version>2.3.1</version>
+</dependency>
+---------------------------------------------
+
+Gson gson  = new Gson ( );
+
+gson.toJson(Object obj);
+
+gson.fromJson(File file)
+
+
+
+=================
+What is HTTP
+=================
+
+=> HTTP stands for Hyper Text Transfer Protocol.
+
+=> HTTP acts as mediator between Client & Server.
+
+=> HTTP is stateless protocol (can't remember converstation happend between client & server)
+
+=> To develop REST APIs we need to know below concepts of HTTP
+
+		1) HTTP Request structure
+
+		2) HTTP Response structure
+
+		3) HTTP Methods
+
+		4) HTTP Status Codes
+
+========================
+HTTP Request Structure
+========================        
+
+=> It contains below parts
+
+        1) Request Line ( HTTP Method + Server URL )
+
+        2) Request Headers (Metadata) ==> (KEY - VALUE format)
+
+        3) Request Body (Payload ---> text  / xml / json)
+
+
+
+=============================
+HTTP Response Structure
+=============================
+
+=> It contains below parts
+
+        1) Response Line (Status Code + Status MSG)
+
+        2) Response Headers  (Metadata - K & V)
+
+        3) Response Body (Payload - text / xml / json)        
+
+
+==============
+HTTP Methods
+==============
+
+GET ---> It is used to get the data (no request body)
+
+POST ---> Send data (create record)
+
+PUT ---> Update record (complete update)
+
+PATCH ---> Partial Update
+
+DELETE ---> Delete Record        
+
+
+===================
+HTTP Status Codes
+===================
+
+
+2xx  (200 - 299) : Success
+
+4xx  (400 - 499) : Client Error
+
+5xx  (500 - 599) : Server Error
+
+
+=======================================
+Developing REST APIs using Spring Boot
+=======================================
+
+=> We will use 'spring-boot-starter-web' dependency in pom.xml
+
+=> As part of REST API development we need to learn both
+
+        1) Provider Development
+
+        2) Consumer Development
+
+=> For provider development we will use below annotations
+
+		-- @RestController
+
+		-- @GetMapping
+		-- @PostMapping
+		-- @PutMapping
+		-- @PatchMapping
+		-- @DeleteMapping
+
+		-- @RequestParam
+		-- @PathVariable
+
+		-- @RequestBody
+
+=> For Consumer development we have below 3 options
+
+        -- RestTemplate
+        -- WebClient
+        -- FeignClient (spring cloud)  
+
+Note : We will use POSTMAN to test provider functionality.        
+
+Note: We will use Swagger to generate provider documentation.
+
+
+-----------------------------------------------------------------------
+
+@RestController
+public class MsgRestController {
+
+	@GetMapping(value = "/welcome", produces = "text/plain")
+	public String welcomeMsg() {
+
+		return "Welcome to Ashok IT";
+	}
+	
+	@GetMapping(value = "/greet", produces = "text/plain")
+	public ResponseEntity<String> greetMsg() {
+
+		String msg =  "Good Morning";
+		
+		return new ResponseEntity<>(msg, HttpStatus.OK);
+	}
+}
+
+------------------------------------------------------------------------
+
+===============================
+@Controller vs @RestController
+===============================
+
+** @Controller Used to create Spring MVC Controllers
+** Returns View Names (like JSP, Thymeleaf pages)
+** Used for UI-based applications
+** In C2B applications we will use @Controller
+
+** @RestController Used to create REST APIs
+** Returns JSON/XML directly
+** Used for Microservices development
+** In B2B applications we will use @RestController
+
+
+	@RestController = @Controller + @ResponseBody
+
+============================
+What is ResponseEntity ?	
+============================
+
+ResponseEntity represents the entire HTTP response, including:
+
+Response Body (payload data)
+Response Status Code
+Response Headers
+
+-----------------------------------------------------------
+@GetMapping(value = "/greet", produces = "text/plain")
+public ResponseEntity<String> greetMsg() {
+
+String msg =  "Good Morning";
+
+// return new ResponseEntity<>(msg, HttpStatus.OK);
+
+return ResponseEntity.status(200)
+		 .header("Customer-Header", "Ashok IT")
+		 .body(msg);
+}
+-----------------------------------------------------------
+
+Normally, when you return data from a controller, SpringBoot sends default status (200 OK).
+With ResponseEntity, we can customize everything like above.
+
+
+=================
+HTTP GET Request
+=================
+
+=> GET request is used to get data from Server/Provider.
+
+=> GET request will not contain request body.
+
+----------------------------------------------------------------------
+
+@GetMapping(value="/users", produces ="application/json")
+public ResponseEntity<List<User>> getUsers(){
+	
+	List<User> usersList = userRepo.findAll();
+	
+	return ResponseEntity.status(200)
+			     .body(usersList);
+}
+----------------------------------------------------------------------	
+
+Note: If consumer want to send data to provider using GET request then we have to send in URL only.
+
+=> To send data in URL we have 2 options
+
+	1) Path Varaibles
+
+	2) Query Parameters
+
+==========================
+What is Path Variable ? 
+==========================
+
+=> Path Variables also called as URI variables and Path Parameters. 
+
+=> These are used to send data from client to server in URL. 
+
+	Ex: https://www.instagram.com/reel/{ID}/
+
+Note: Path Variables will represent data directley without any key. 
+
+Note: Path Variables position we need to represent in URL template.
+
+----------------------------------------------------------------------
+@GetMapping("/users/{userId}")
+public ResponseEntity<User> getUserById(@PathVariable Integer userId){
+
+Optional<User> user = userRepo.findById(userId);
+
+	if(user.isPresent()) {
+		return ResponseEntity.status(200)
+		 		     .body(user.get());
+	}else {
+		return ResponseEntity.status(400)
+				     .body(null);
+					 
+	}
+}
+------------------------------------------------------------------------
+
+
+============================
+What is Request Parameter ?
+============================
+
+=> Request Parameters also called as Query Parameters.
+
+=> These are used to send data from client to server in URL.
+
+=> Request Parameters will represent data in key-value format. 
+
+	Ex: https://www.youtube.com/watch?v=3AMCsAC5EwI&t=30
+
+=> Request Parameters will start with ? and will be seperated by &. 
+
+=> To read Request Parameters from the URL we will use @RequestParam annotation.
+
+------------------------------------------------------------------------------------------------
+@GetMapping("/user")
+public ResponseEntity<User> getUser(@RequestParam("userId") Integer userId){
+	
+	Optional<User> user = userRepo.findById(userId);
+	
+	if(user.isPresent()) {
+	   return ResponseEntity.status(200).body(user.get());
+	}else {
+	   return ResponseEntity.status(400).body(null);
+	}
+}
+
+
+
+==================
+HTTP Post Request
+==================
+
+=> POST method is used for creating new resource/record
+
+=> POST method contains request body
+
+=> To read the data from request body we can use @RequestBody annotation.
+
+
+---------------------------------------------------------------------------------
+
+@PostMapping(
+        value = "/customer",
+        consumes = "application/json",
+        produces = "application/json"
+)
+public ResponseEntity<Customer> createCustomer(@RequestBody Customer customer){
+
+    System.out.println(customer);
+
+    // logic to save customer in DB
+
+    return new ResponseEntity<>(customer, HttpStatus.CREATED);
+}
+
+---------------------------------------------------------------------------------    
+
+==================
+HTTP PUT Request
+==================
+
+=> PUT method is used for updating resource/record
+
+=> PUT method contains request body
+
+------------------------------------------------------------------
+
+@PutMapping(
+        value = "/customer/{cid}",
+        consumes = "application/json",
+        produces = "application/json"
+)
+public ResponseEntity<Customer> updateCustomer(@PathVariable Integer cid, @RequestBody Customer customer) {
+
+    System.out.println(customer);
+
+    // logic to update the customer in DB based on given CID
+
+    return new ResponseEntity<>(customer, HttpStatus.OK);
+}
+
+------------------------------------------------------------------------    
+
+
+==================
+HTTP DELETE Request
+==================
+
+=> DELETE method is used for deleting resource/record
+
+=> DELETE method contains request body
+
+-----------------------------------------------------------------------------------------------
+
+@DeleteMapping("/customer/{cid}")
+public ResponseEntity<String> deleteCustomer(@PathVariable Integer cid) {
+
+    // logic to delete customer in DB based on given CID
+
+    return new ResponseEntity<>("Customer Deleted", HttpStatus.OK);
+}
+
+------------------------------------------------------------------------------------------------  
+
+
+
+==================
+What is Swagger ?
+==================
+
+=> Swagger is used to generate documentation for REST API.
+
+=> Using Swagger we can test rest api. It provides beautiful user interface for testing.
+
+=> To enable swagger documentation, add below dependency in project pom.xml file
+
+```
+
+<dependency>
+	<groupId>org.springdoc</groupId>
+	<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+	<version>3.0.3</version>
+</dependency>
+
+```
+
+=> After running the application use below url to access swaager-documentation
+
+        @@@ Swagger UI URL : http://localhost:8080/swagger-ui/index.html
+
+        @@@ Swagger Doc JSON URL : http://localhost:8080/v3/api-docs
+
+
+===================
+What is xml ?
+===================
+
+-> XML stands for extensible markup language
+
+-> xml is free and open source
+
+-> xml governed by w3c org
+
+-> xml represents data in the form of elements
+
+Ex:  <id>101</id>
+
+-> XML is intereoperable (language independent)
+
+----------
+syntax:
+----------
+
+<person>
+    <id>101</id>
+    <name>Ashok</name>
+</person>
+
+=> To deal with xml data in spring boot rest api we need to add below dependency in pom.xml file
+
+```
+<dependency>
+    <groupId>com.fasterxml.jackson.dataformat</groupId>
+    <artifactId>jackson-dataformat-xml</artifactId>
+</dependency>
+```
+
+-------------------------------------------------------------------
+@GetMapping(
+        value = "/customer",
+        produces = { "application/json", "application/xml" }
+)
+public ResponseEntity<Customer> getCustomer() {
+
+    Customer c1 = new Customer(1, "John", "john@gmail.com");
+
+    return new ResponseEntity<>(c1, HttpStatus.OK);
+}
+-------------------------------------------------------------------    
+
+
+
+===============================================
+what is consumes and produces in REST API ?
+===============================================
+
+=> In REST APIs, consumes and produces define the data formats that an API can accept and return.
+
+
+~~ consumes (Request Format) : This tells the server what type of data it can receive from the client.
+
+In simple terms: â€œIn which format request body data should comeâ€
+
+~~ produces (Response Format) : This tells the client what format the server will send back in the response.
+
+In simple terms: â€œIn which format response body data should goâ€
+
+```
+@PutMapping(
+		value="/user/{userId}", 
+		consumes={"application/xml", "application/json"}, 
+		produces={"application/xml", "application/json"}
+)
+```
+
+=============================================
+What is Content-Type and Accept headers ?
+=============================================
+
+*** Content-Type : What you are sending to REST API in request body
+
+Ex : Content-Type = application/json 
+
+** Request body is in JSON format
+** Server should parse this as JSON
+** It should match with "consumes" in REST API
+
+*** Aceept : What you want back
+
+** This header tells the server "consumer want response in this format"
+
+Ex: Accept : application/json
+
+** Client expects JSON response
+** It should match with "produces" in REST API
+
+
+If request format doesnâ€™t match consumes (Content-Type and consumes mismatch) :
+ðŸ‘‰ 415 Unsupported Media Type
+
+
+If server can't produce requested format (Accept and Produces mismatch):
+ðŸ‘‰ 406 Not Acceptable
+
+
+ðŸ§  Easy Way to Remember
+Content-Type â†’ â€œWhat I sendâ€
+Accept â†’ â€œWhat I want backâ€
+
+--------------------------------------------------------------------------------------------------
+
+REST API Mini Project To perform CRUD Operations : https://youtu.be/_rOUDhCE-x4?si=6tQR5piVUQV75h4C
+
+--------------------------------------------------------------------------------------------------
+
+
+
+================================
+Exception Handling in REST API
+================================
+
+=> In Spring Boot applications we can handle exceptions in 2 ways
+
+	1) Controller Based Exception Handling
+
+	2) Global exception handling
+
+
+** Controller-Based Exception Handling :: Handling exceptions within individual controller classes using methods like @ExceptionHandler.	
+
+--------------------------------------------------------------------------
+```
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+
+    @GetMapping("/{id}")
+    public Student getStudent(@PathVariable Integer id) {
+        if (id != 101) {
+            throw new StudentNotFoundException("Student not found with id: " + id);
+        }
+        return new Student(101, "John");
+    }
+
+    @ExceptionHandler(StudentNotFoundException.class)
+    public ResponseEntity<String> handleException(StudentNotFoundException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    }
+}
+```
+------------------------------------------------------------------------------------------------------------
+
+** Global Exception Handling :: Handling exceptions across the entire application using @ControllerAdvice or @RestControllerAdvice for centralized and reusable error handling.
+
+-----------------------------------------------------------------------------------------------------------
+
+public class NoUserFoundException extends RuntimeException {
+
+	public NoUserFoundException() {
+		super();
+	}
+
+	public NoUserFoundException(String msg) {
+		super(msg);
+	}
+
+}
+----------------------------------------------------------------------
+@RestControllerAdvice
+public class AppExHandler {
+
+	@ExceptionHandler(value = NoUserFoundException.class)
+	public ResponseEntity<String> handleUserNotFoundException(NoUserFoundException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(value = Exception.class)
+	public ResponseEntity<String> handleException(Exception ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+}
+---------------------------------------------------------------------------
+@DeleteMapping(value = "/user/{userId}", produces = { "application/xml", "application/json" })
+public ResponseEntity<User> deleteUser(@PathVariable Integer userId) {
+
+	Optional<User> user = userRepo.findById(userId);
+
+	if (user.isPresent()) {
+		userRepo.delete(user.get());
+	} else {
+		throw new NoUserFoundException("Invalid User ID : " + userId);
+	}
+
+	return ResponseEntity.status(200).body(user.get());
+}
+
+---------------------------------------------------------------------------
+
+1) What is Webservice and Why ?
+
+2) What is intereoperability
+
+3) REST API Architecture (Provider & Consumer)
+
+4) JSON with Jackson API
+
+5) HTTP Protocol
+
+	-- HTTP Request
+	-- HTTP Response
+	-- HTTP Methods
+	-- HTTP Status Codes
+
+6) REST API Development
+
+	- @RestController	
+
+	- @GetMapping
+	- @PostMapping
+	- @PutMapping
+	- @DeleteMapping
+
+	-- @PathVariable
+	-- @RequestParam
+	-- @RequestBody
+
+	-- ResponseEntity
+
+7) Working with JSON and XML data in REST API
+
+8) consumes and produces
+
+9) Content-Type and Accept headers
+
+10) POSTMAN & Swagger
+
+11) REST API Exception Handling (pre-defined & user-defined)
+
+	-- @RestControllerAdvice
+	-- @ExceptionHandler
+
+12) SpringBoot REST API with Data JPA to perform CRUD Operations using MYSQL DB.
+
+
+======================
+Consumer Development
+======================
+
+=> The application which is accessing other applications is called as Consumer application.
+
+    Ex-1: MakeMyTrip app accessing services from IRCTC application.
+
+    Ex-2: Gpay/Phonepay accessing banking application servervices.
+
+=> Using Spring Boot we can develop Consumer in 3 ways
+
+	1) RestTemplate (outdated)
+
+	2) WebClient
+
+	3) FeignClient
+
+=> RestTemplate is a predefined class in "spring-web-mvc" and it is used to send HTTP request programatically. It supports Synchronus communication.
+
+=> WebClient is a pre-defined interface in "spring-web-flux" module and it is also used to send HTTP request programatically. It supports both synchronus and asynchronus communication. It is available from spring 5.x version.
+
+=> FeignClient is part of "spring cloud". It is used for Inter service communication in Microservices.
+
+
+===================================
+What is Synchronus Communication ?
+===================================
+
+=> After sending request to provider if consumer is waiting for the response then it is called as Synchronus communication.
+
+===================================
+What is Asynchronus Communication ?
+===================================
+
+=> After sending request to provider if consumer is not waiting for the response then it is called as asynchronus communication.
+
+
+================
+Third Party API
+================
+
+URL : https://api.restful-api.dev/objects/1
+
+GET Request 
+
+Output : application/json
+
+----------------------------------------------------------------------------------------
+
+@Service
+public class ProductService {
+
+    public void getProductById_1(int id) {
+
+        String url = "https://api.restful-api.dev/objects/{id}";
+
+        RestTemplate rt = new RestTemplate();
+
+        ResponseEntity<String> forEntity = rt.getForEntity(url, String.class, id);
+
+        String body = forEntity.getBody();
+
+        System.out.println(body);
+    }
+
+    public void getProductById_2(int id) {
+
+        String url = "https://api.restful-api.dev/objects/{id}";
+
+        RestTemplate rt = new RestTemplate();
+
+        ResponseEntity<Product> forEntity = rt.getForEntity(url, Product.class, id);
+
+        Product p = forEntity.getBody();
+
+        System.out.println(p);
+    }
+}
+
+---------------------------------------------------------------------------------------------
+
+
+======================
+What is WebClient ?
+======================
+
+=> It is pre-defined interface which is part of 'spring-webflux-starter' (reactive-web) 
+
+=> Using WebClient interface we can send HTTP requests to provider applications. 
+
+=> WebClient supports both sync & async communications.
+
+
+--------------------------------------------------------------
+
+@Service
+public class ProductService {
+    
+    private String apiUrl = "https://api.restful-api.dev/objects/{id}";
+    
+    private String addProductURL = "https://api.restful-api.dev/objects";
+    
+    public void getProductJson(int id) {
+        
+        WebClient webClient = WebClient.create(); // it will give impl cls obj
+        
+          Mono<String> bodyToMono = webClient.get()
+                                             .uri(apiUrl, 1)
+                                             .retrieve()
+                                             .bodyToMono(String.class);
+          
+        String block = bodyToMono.block(); //sync call
+        System.out.println(block);
+    }
+    
+    public void getProductObj(int id) {
+        
+        WebClient webClient = WebClient.create(); // it will give impl cls obj
+        
+          Mono<Product> bodyToMono = webClient.get()
+                                             .uri(apiUrl, 1)
+                                             .retrieve()
+                                             .bodyToMono(Product.class);
+          
+          Product p = bodyToMono.block(); //sync call
+          
+          System.out.println(p);
+    }
+    
+    public void getProductObjAsync(int id) {
+        
+        WebClient webClient = WebClient.create(); // it will give impl cls obj
+        
+            webClient.get()
+                     .uri(apiUrl, 1)
+                     .retrieve()
+                     .bodyToMono(Product.class)
+                     .subscribe(response -> { // async call
+                         handleResponse(response);
+                     });      
+                  
+        System.out.println("========= Request sending completed =============");
+    }
+    
+    
+    private void handleResponse(Product p) {
+        System.out.println(p);
+    }
+    
+    
+    public void addProduct() {
+        
+        Data d = new Data();
+        d.setColor("Blue");
+        d.setCapacity("512 GB");
+        
+        Product p = new Product();
+        p.setName("Apple 19 Pro");
+        p.setData(d);
+        
+        WebClient webClient = WebClient.create(); // it will give impl cls obj
+        
+          Mono<String> bodyToMono = webClient.post()
+                                             .uri(addProductURL)
+                                             .header("Content-Type", "application/json")
+                                             .header("Accept", "application/json")
+                                             .body(BodyInserters.fromValue(p)) // payload in req body
+                                             .retrieve()
+                                             .bodyToMono(String.class);
+          String block = bodyToMono.block();
+          System.out.println(block);
+    }
+
+---------------------------------------------------------------------------------------------
+    

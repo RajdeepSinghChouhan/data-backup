@@ -1,0 +1,152 @@
+WRAPPER CLASSES
+===============
+
+Every primitive has a corresponding wrapper class.
+
+Primitive	Wrapper
+
+byte		Byte
+short		Short
+int		Integer
+long		Long
+float		Float
+double		Double
+char		Character
+boolean		Boolean
+
+
+Why do we need wrapper classes?
+==============================
+Because many Java APIs work with objects, not primitives.
+Example:
+List<Integer> numbers = new ArrayList<>();
+
+____________________________________________________________________________________________________________________________________________________________
+
+AUTOBOXING & UNBOXING
+=====================
+
+Autoboxing
+==========
+Primitive → Wrapper
+
+int x = 10;
+
+Integer obj = x;
+
+Java automatically converts int into Integer.
+
+Unboxing
+========
+
+Wrapper → Primitive
+
+Integer obj = 10;
+
+int x = obj;
+
+Java automatically converts Integer into int.
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+TYPE CASTING
+============
+
+Type casting means converting a value from one data type to another compatible type.
+
+There are two major types:
+Widening
+Narrowing
+
+
+1. Widening Casting
+===================
+Smaller compatible type → larger compatible type.
+Example:
+int x = 10;
+double y = x;
+
+int → double
+
+No explicit cast is required.
+
+byte → short → int → long → float → double
+
+Interview answer
+Widening conversion happens when a value is converted from a smaller compatible numeric type to a larger range type. Java generally performs it automatically because there is normally no loss of the original integer value.
+
+
+2. Narrowing Casting
+====================
+Larger type → smaller type.
+Example:
+double x = 10.5;
+int y = (int)x;
+
+Output:
+10
+.5 is lost.
+
+Interview answer
+
+Narrowing conversion converts a value to a type with a smaller range or precision. Java requires explicit casting because information may be lost.
+Data Loss Example
+
+double x = 10.99;
+int y = (int)x;
+System.out.println(y);
+
+Output: 10
+
+The fractional part is discarded.
+
+Another Important Example
+
+int x = 130;
+byte y = (byte)x;
+System.out.println(y);
+
+You may get: -126
+Why?
+Because byte has a range:
+
+-128 to 127
+
+130 cannot be represented directly as a signed byte, so conversion wraps according to the binary representation.
+
+____________________________________________________________________________________________________________________________________________________________
+
+Implicit vs Explicit Casting
+============================
+Implicit
+Compiler performs it automatically.
+
+int x = 10;
+double y = x;
+
+Explicit
+Developer specifies the conversion.
+
+double x = 10.5;
+int y = (int)x;
+
+____________________________________________________________________________________________________________________________________________________________
+
+
+Q4. Does widening always mean no loss?
+======================================
+Be careful.
+For integer-to-integer widening, the integer value is preserved.
+
+But:
+
+long → float
+
+can lose precision because float cannot represent every long value exactly.
+
+So the better interview answer is:
+
+Widening generally doesn't lose magnitude for the usual integral conversions, but it does not guarantee exact precision for every conversion, especially when converting large integral values to floating-point types.
+
+

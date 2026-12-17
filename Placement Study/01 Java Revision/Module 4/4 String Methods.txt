@@ -1,0 +1,216 @@
+PART 4 — STRING METHODS
+=======================
+
+28. length()
+============
+String s = "Java";
+s.length();
+
+Result:
+4
+
+
+29. charAt()
+============
+Gets the character at an index.
+String s = "Java";
+System.out.println(s.charAt(1));
+
+Output:
+a
+
+
+30. substring()
+===============
+Extracts part of a String.
+
+String s = "JavaDeveloper";
+System.out.println(s.substring(4));
+
+Output:
+Developer
+
+And:
+s.substring(0, 4);
+Java
+
+Important
+Start index is inclusive.
+End index is exclusive.
+
+
+
+31. indexOf()
+=============
+Finds the first occurrence.
+
+String s = "Java Developer";
+s.indexOf("a");
+
+Returns the index of the first a.
+If not found:
+-1
+
+
+32. lastIndexOf()
+=================
+Finds the last occurrence.
+
+s.lastIndexOf("a");
+
+
+
+33. contains()
+==============
+Checks whether a sequence exists.
+
+"Java Developer".contains("Java")
+→ true
+
+
+34. startsWith()
+================
+"Java Developer".startsWith("Java")
+→ true
+
+
+35. endsWith()
+==============
+"Java Developer".endsWith("Developer")
+→ true
+
+
+
+36. compareTo()
+===============
+Used for lexicographical comparison.
+
+"Apple".compareTo("Banana")
+
+Returns a negative value because "Apple" comes before "Banana" lexicographically.
+
+General rule:
+0       → equal
+negative → first String comes before second
+positive → first String comes after second
+
+Interview answer
+compareTo() compares two Strings lexicographically and returns zero if they are equal, a negative value if the first comes before the second, and a positive value if it comes after.
+
+
+
+37. concat()
+============
+String a = "Java";
+String b = a.concat(" Developer");
+
+Result:
+Java Developer
+
+Remember:
+String remains immutable.
+
+
+
+
+38. replace()
+=============
+String s = "Java Java";
+s.replace("Java", "Python");
+
+Result:
+Python Python
+
+It performs literal replacement.
+
+
+39. replaceAll()
+================
+Uses a regular expression.
+
+String s = "Java123";
+s.replaceAll("\\d", "");
+
+Result:
+Java
+Important interview difference
+replace()    → literal replacement
+replaceAll() → regex-based replacement
+
+
+40. split()
+===========
+Splits a String into an array.
+
+String s = "Java,Spring,SQL";
+String[] arr = s.split(",");
+
+Result conceptually:
+["Java", "Spring", "SQL"]
+
+
+
+
+41. trim() vs strip()
+=====================
+trim()
+Removes leading/trailing characters up to ASCII space (U+0020).
+
+strip()
+Uses Unicode-aware whitespace handling.
+
+Example:
+String s = "  Java  ";
+s.trim();
+s.strip();
+
+Both remove the normal spaces.
+
+Interview answer
+strip() is the more modern Unicode-aware method, while trim() uses the older definition based on characters up to ASCII space.
+strip() was introduced in Java 11.
+
+
+
+
+42. toLowerCase()
+=================
+"JAVA".toLowerCase()
+→
+java
+
+
+43. toUpperCase()
+=================
+"java".toUpperCase()
+→
+JAVA
+
+
+44. isEmpty()
+=============
+Checks whether length is exactly zero.
+"".isEmpty()
+→ true
+
+But:
+" ".isEmpty()
+→ false
+
+because there is one space.
+
+
+45. isBlank()
+=============
+Checks whether the String is empty or contains only whitespace.
+"".isBlank()
+→ true
+
+"   ".isBlank()
+→ true
+
+"Java".isBlank()
+→ false
+
+Important
+isBlank() was introduced in Java 11.
